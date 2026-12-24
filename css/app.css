@@ -68,8 +68,8 @@ main.entre { animation: entre .32s cubic-bezier(.2, .8, .2, 1); }
 .trajet { display: grid; gap: 18px; justify-items: center; text-align: center; }
 .champ-neuro { position: relative; width: min(100%, 400px); aspect-ratio: 1; }
 .champ-neuro canvas { width: 100%; height: 100%; display: block; }
-.champ-neuro div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; pointer-events: none; }
-.champ-neuro b { font: 300 3.7rem/1 var(--titre); letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .champ-neuro span { color: var(--doux); font-size: .92rem; }
+.champ-neuro > div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; pointer-events: none; }
+.champ-neuro b { font: 300 2.5rem/1 var(--titre); letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .champ-neuro span { color: var(--doux); font-size: .92rem; }
 .route { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; width: 100%; }
 .route i { height: 5px; border-radius: 5px; background: var(--creux); overflow: hidden; } .route i::after { content: ""; display: block; height: 100%; width: var(--p); background: var(--or); border-radius: 5px; }
 .route + .ligne { width: 100%; justify-content: space-between; font-size: .92rem; } .route + .ligne b { font-weight: 550; }
@@ -163,6 +163,28 @@ mark { background: var(--or); color: var(--sur-or); border-radius: 3px; }
 @media (min-width: 1000px) {
   .double #haut { max-width: 1140px; } .double main { max-width: 1140px; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 32px; }
 }
+/* Cerveau vivant : transform et opacity seulement. body[data-humeur] déclenche les réactions. */
+.vivant { position: relative; display: grid; place-items: center; height: 104px; width: 100%; max-width: 340px; justify-self: center; margin: -6px 0 -8px; }
+.vivant img { position: relative; width: 78px; height: 78px; animation: respire 3.8s ease-in-out infinite; }
+.vivant .onde { position: absolute; inset: 24px 0; overflow: hidden; transform: scaleY(.3); opacity: .55; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .4s; -webkit-mask: linear-gradient(90deg, #0000, #000 22%, #000 78%, #0000); mask: linear-gradient(90deg, #0000, #000 22%, #000 78%, #0000); }
+.vivant .onde svg { display: block; height: 100%; width: 200%; animation: defile 5s linear infinite; }
+.vivant .onde path { fill: none; stroke: var(--or); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.vivant.attentif .onde { transform: scaleY(.8); opacity: .9; }
+.vivant .orbite { position: absolute; left: calc(50% - 48px); top: calc(50% - 48px); width: 96px; height: 96px; animation: orbite 7s linear infinite; }
+.vivant .orbite::before { content: ""; position: absolute; left: 45px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--or); transition: transform .3s; }
+.vivant .orbite.deux { animation-duration: 11s; animation-direction: reverse; } .vivant .orbite.deux::before { width: 5px; height: 5px; background: var(--encre); }
+.champ-neuro .vivant { height: 96px; width: 150px; margin: -8px 0 0; } .champ-neuro .vivant img { width: 64px; height: 64px; }
+[data-humeur=juste] .vivant img, [data-humeur=juste] .marque img { animation: saute .9s cubic-bezier(.3, .7, .4, 1); }
+[data-humeur=juste] .vivant .onde { transform: scaleY(1.25); opacity: 1; } [data-humeur=juste] .vivant .orbite::before { transform: scale(2.1); }
+[data-humeur=faux] .vivant img, [data-humeur=faux] .marque img { animation: secoue .6s ease-in-out; }
+[data-humeur=faux] .vivant .onde { transform: scaleY(.14); opacity: 1; }
+[data-humeur=question] .vivant img, [data-humeur=question] .marque img { animation: appelle 1.3s ease-in-out; } [data-humeur=question] .vivant .onde { transform: scaleY(1); opacity: 1; }
+@keyframes respire { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) scale(1.05); } }
+@keyframes defile { to { transform: translateX(-50%); } }
+@keyframes orbite { to { transform: rotate(1turn); } }
+@keyframes saute { 0%, 100% { transform: none; } 14% { transform: scale(1.12, .84); } 42% { transform: translateY(-15px) rotate(-7deg) scale(.97, 1.07); } 68% { transform: translateY(0) scale(1.08, .92); } 84% { transform: translateY(-4px); } }
+@keyframes secoue { 0%, 100% { transform: none; } 18% { transform: translateX(-7px) rotate(-6deg); } 40% { transform: translateX(6px) rotate(5deg); } 62% { transform: translateX(-4px) rotate(-3deg); } 82% { transform: translateX(2px); } }
+@keyframes appelle { 0%, 100% { transform: none; } 20%, 60% { transform: scale(1.16) rotate(-5deg); } 40%, 80% { transform: scale(1.02) rotate(5deg); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* Animation d'ouverture : seulement transform et opacity, pour rester fluide sur un petit téléphone. */

@@ -26,6 +26,13 @@
   const item = (href, titre, detail, icone = 'suite') => `<a class="item" href="${href}"><span><b>${esc(titre)}</b>${detail ? `<small>${esc(detail)}</small>` : ''}</span>${ico(icone)}</a>`;
   const puces = (action, options, actif) => options.map(([id, nom]) => `<button class="puce" data-a="${action}" data-v="${esc(id)}" aria-pressed="${Array.isArray(actif) ? actif.includes(id) : id === actif}">${esc(nom)}</button>`).join('');
 
+  /* ---------- Cerveau vivant : respire au repos, réagit aux réponses (voir css, « Cerveau vivant ») ---------- */
+  const vivant = (etat = '') => `<div class="vivant ${etat}" aria-hidden="true"><i class="onde"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20.0 4 15.6 8 12.1 12 11.1 16 13.1 20 17.1 24 21.1 28 23.3 32 23.5 36 23.1 40 23.7 44 25.3 48 26.3 52 24.6 56 19.6 60 13.0 64 8.4 68 8.3 72 12.9 76 19.9 80 26.2 84 29.6 88 29.9 92 27.8 96 24.3 100 20.0 104 15.6 108 12.1 112 11.1 116 13.1 120 17.1 124 21.1 128 23.3 132 23.5 136 23.1 140 23.7 144 25.3 148 26.3 152 24.6 156 19.6 160 13.0 164 8.4 168 8.3 172 12.9 176 19.9 180 26.2 184 29.6 188 29.9 192 27.8 196 24.3 200 20.0 204 15.6 208 12.1 212 11.1 216 13.1 220 17.1 224 21.1 228 23.3 232 23.5 236 23.1 240 23.7 244 25.3 248 26.3 252 24.6 256 19.6 260 13.0 264 8.4 268 8.3 272 12.9 276 19.9 280 26.2 284 29.6 288 29.9 292 27.8 296 24.3 300 20.0 304 15.6 308 12.1 312 11.1 316 13.1 320 17.1 324 21.1 328 23.3 332 23.5 336 23.1 340 23.7 344 25.3 348 26.3 352 24.6 356 19.6 360 13.0 364 8.4 368 8.3 372 12.9 376 19.9 380 26.2 384 29.6 388 29.9 392 27.8 396 24.3 400 20.0"/></svg></i><i class="orbite"></i><i class="orbite deux"></i><img src="icons/logo.svg" alt=""></div>`;
+  function humeur(h) {
+    clearTimeout(humeur.t); delete document.body.dataset.humeur; void document.body.offsetWidth;
+    document.body.dataset.humeur = h; humeur.t = setTimeout(() => { delete document.body.dataset.humeur; }, 1500);
+  }
+
   /* ---------- Carte question, commune à tous les modes ---------- */
   const poser = (q) => ({ qid: q.id, ordre: Core.melanger(q.options.map((_, i) => i)), choix: null });
   function carteQuestion(it, { haut = '', bas = '', examen = false, jauge = null } = {}) {
@@ -56,7 +63,7 @@
       document.body.classList.add('double');
       return `<div class="col"><section class="trajet">
           <h1>${profil.prenom ? `Salut ${esc(profil.prenom)}` : 'Prêt à réviser ?'}</h1>
-          <div class="champ-neuro"><canvas id="neuro" role="img" aria-label="${vues.length} questions vues sur ${total}, une lumière par question"></canvas><div><b>${vues.length}</b><span>sur ${total} questions</span></div></div>
+          <div class="champ-neuro"><canvas id="neuro" role="img" aria-label="${vues.length} questions vues sur ${total}, une lumière par question"></canvas><div>${vivant()}<b>${vues.length}</b><span>sur ${total} questions</span></div></div>
           <div class="route" aria-hidden="true">${[...Array(7)].map((_, i) => `<i style="--p:${Math.max(0, Math.min(100, 100 * (vues.length - i * pas) / pas))}%"></i>`).join('')}</div>
           <div class="ligne"><b>${vues.length >= total ? 'Trajet terminé' : `Étape ${etape} sur 7`}</b><span class="doux">Aujourd'hui ${auj} sur ${pas}</span></div>
           <button class="btn plein large" data-a="quiz" data-v="${vues.length >= total ? '' : 'trajet'}">${vues.length >= total ? 'Consolider mes acquis' : vues.length ? 'Continuer le trajet' : 'Commencer le trajet'}</button></section>
@@ -79,6 +86,7 @@
       document.body.classList.add('focus');
       $('#vue').classList.add('plein-ecran');
       return `<div class="tete"><a class="rond" href="#/" aria-label="Fermer">${ico('croix')}</a><span class="chapo">Question flash</span></div>
+        ${vivant(f.choix === null ? 'attentif' : '')}
         ${carteQuestion(f, { bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${qid}">Défier sur WhatsApp</button></div>` })}
         ${f.choix === null ? `<button class="btn" data-a="defi" data-v="${qid}">${ico('partage')}Partager le défi sur WhatsApp</button>` : ''}`;
     },
@@ -210,7 +218,8 @@
     },
     async bienvenue() {
       document.body.classList.add('focus');
-      return `<div class="ligne" style="padding-top:16px"><img src="icons/logo.svg" width="44" height="44" alt=""><b style="font:500 1.3rem var(--titre)">Cortex</b></div>
+      return `<div class="ligne" style="padding-top:16px"><b style="font:500 1.3rem var(--titre)">Cortex</b></div>
+        ${vivant('attentif')}
         <h1 style="font-size:2.5rem">Révise ton droit depuis l'écran verrouillé</h1>
         <div class="qcm"><div class="demo"><div class="de"><img src="icons/icon-192.png" alt="">Cortex, maintenant</div><b>Un tribunal rend un arrêt ou un jugement ?</b><div class="duo"><button data-a="demo" data-v="0">Un arrêt</button><button data-a="demo" data-v="1">Un jugement</button></div></div><p id="demo">Essaie : c'est exactement ce que tu recevras dans la journée.</p></div>
         <form class="groupe" data-f="demarrer"><label class="champ">Ton prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" required></label>
@@ -240,7 +249,7 @@
     const x = c.getContext('2d'); x.scale(d, d);
     const rang = Object.fromEntries(E.matieres.map((m, i) => [m.id, i]));
     const qs = [...E.questions].sort((a, b) => rang[a.matiere] - rang[b.matiere]);
-    const pts = [...Array(N)].map((_, i) => { const a = i * 2.399963, r = Math.sqrt(.2 + .8 * (i + .5) / N); return { a: a % (2 * Math.PI), r }; }).sort((p, q) => p.a - q.a);
+    const pts = [...Array(N)].map((_, i) => { const a = i * 2.399963, r = Math.sqrt(.33 + .67 * (i + .5) / N); return { a: a % (2 * Math.PI), r }; }).sort((p, q) => p.a - q.a);
     const couleurs = { vide: k('--point'), juste: k('--or'), sur: k('--lumiere'), faux: k('--ko') };
     const image = (t) => {
       x.clearRect(0, 0, cote, cote);
@@ -312,6 +321,7 @@
     const bas = ex ? `<div class="rangee">${s.i ? '<button class="btn second" data-a="avant">Précédente</button>' : ''}<button class="btn" data-a="${der ? 'rendre' : 'apres'}">${der ? 'Rendre ma copie' : it.choix === null ? 'Passer' : 'Suivante'}</button></div>`
       : it.choix === null ? '' : `<button class="btn" data-a="apres">${der ? 'Voir mon score' : 'Question suivante'}</button>`;
     return `<div class="tete"><button class="rond" data-a="quitter" aria-label="Quitter">${ico('croix')}</button><h2 style="flex:1">${esc(s.titre)}</h2>${ex ? `<span class="jeton">${ico('chrono')}<span id="chrono">${reste(s)}</span></span>` : ''}</div>
+      ${ex ? '' : vivant(it.choix === null ? 'attentif' : '')}
       ${carteQuestion(it, { haut: `${s.i + 1} sur ${s.items.length}`, bas, examen: ex, jauge: 100 * (s.i + (it.choix !== null)) / s.items.length })}`;
   }
   function resultat(s) {
@@ -423,6 +433,7 @@
       it.choix = o;
       const jeton = !serie && it.jeton && it.jeton !== 'lien' ? it.jeton : undefined;
       it.gain = (await Core.repondre({ qid: it.qid, juste: o === question(it.qid).bonne, source: serie ? 'quiz' : 'flash', jeton })).gain;
+      humeur(o === question(it.qid).bonne ? 'juste' : 'faux');
       await afficher(true);
     },
     async flashSuivante() { const [q] = await Core.choisir([], 1, [E.flash.qid]); E.flash = poser(q); if (route()[0] === 'flash') { E.flash.jeton = 'lien'; location.replace('#/flash/' + q.id); } else afficher(true); },
@@ -487,7 +498,7 @@
     theme(v) { localStorage.setItem('droitci_theme', v); document.documentElement.dataset.theme = v; afficher(true); },
     exporter,
     async installer() { E.invite.prompt(); await E.invite.userChoice; E.invite = null; afficher(true); },
-    demo(v) { $('#demo').innerHTML = v === '1' ? '<b>Exact ! +10 XP.</b> Un tribunal rend un jugement, une cour rend un arrêt.' : '<b>Raté !</b> Un tribunal rend un jugement. L\'arrêt vient d\'une cour.'; },
+    demo(v) { humeur(v === '1' ? 'juste' : 'faux'); $('#demo').innerHTML = v === '1' ? '<b>Exact ! +10 XP.</b> Un tribunal rend un jugement, une cour rend un arrêt.' : '<b>Raté !</b> Un tribunal rend un jugement. L\'arrêt vient d\'une cour.'; },
   };
   const FORMULAIRES = {
     async demarrer(d, f, bouton) {
@@ -562,7 +573,7 @@
     const s = E.session;
     if (s?.type === 'examen' && !s.fini) { const c = $('#chrono'); if (c) c.textContent = reste(s); if (Date.now() >= s.fin) await rendreCopie(); }
     const eta = $('#eta'); if (eta && eta.textContent !== dans(+eta.dataset.t)) eta.textContent = dans(+eta.dataset.t);
-    if (Date.now() - (battre.t || 0) > 15000) { battre.t = Date.now(); const r = await reg(); if (r?.active && await Core.tic(r) === 'envoyee' && ['accueil', 'notifs'].includes(route()[0]) && !document.hidden) afficher(true); }
+    if (Date.now() - (battre.t || 0) > 15000) { battre.t = Date.now(); const r = await reg(); if (r?.active && await Core.tic(r) === 'envoyee' && ['accueil', 'notifs'].includes(route()[0]) && !document.hidden) { humeur('question'); afficher(true); } }
   }
   async function demarrer() {
     if ('serviceWorker' in navigator) {

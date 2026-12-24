@@ -133,7 +133,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   if (CLE) { await p2.goto(base + '#/premium'); await p2.waitForSelector('text=Ton accès Premium est actif'); } await ctx2.close(); ok('sauvegarde chiffrée, restaurée ailleurs');
 
   // Défi ouvert par un ami sans compte
-  const ctx3 = await b.newContext(); const p3 = await ctx3.newPage(); await p3.goto(base + '#/flash/' + qid); assert.equal(await p3.locator('#ouverture').count(), 0); await p3.click('.opt >> nth=0'); await p3.waitForSelector('.verdict'); await ctx3.close(); ok('défi WhatsApp jouable sans inscription');
+  const ctx3 = await b.newContext(); const p3 = await ctx3.newPage(); await p3.goto(base + '#/flash/' + qid); assert.equal(await p3.locator('#ouverture').count(), 0); await p3.click('.opt >> nth=0'); await p3.waitForSelector('.verdict'); assert.match(await p3.evaluate(() => document.body.dataset.humeur || ''), /^(juste|faux)$/); await p3.waitForFunction(() => !document.body.dataset.humeur && document.querySelector('.vivant')); await ctx3.close(); ok('défi WhatsApp jouable sans inscription');
 
   if (CAP) { await p.emulateMedia({ colorScheme: 'light' }); await aller('#/profil'); await p.click('[data-a=theme][data-v=light]'); await aller('#/'); await p.waitForTimeout(3500); await cap('08-clair', true); await aller('#/profil'); await p.click('[data-a=theme][data-v=dark]'); await aller('#/'); await p.waitForTimeout(800); await p.setViewportSize({ width: 1280, height: 800 }); await cap('09-ordinateur'); await p.setViewportSize({ width: 390, height: 844 }); }
   // Vrai hors-ligne : serveur éteint
