@@ -4,6 +4,9 @@ self.CONFIG = {
   // S'il est vide, WhatsApp s'ouvre mais l'étudiant doit choisir lui-même le contact.
   WHATSAPP: '2250502357312',
 
+  // Numéro Wave qui reçoit les paiements, tel que l'étudiant le tape dans Wave.
+  WAVE: '05 02 35 73 12',
+
   // Prix en FCFA. PRIX_VIE à 0 affiche « prix sur demande ».
   PRIX_MENSUEL: 500,
   PRIX_VIE: 5000,

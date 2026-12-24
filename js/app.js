@@ -15,7 +15,7 @@
   const ico = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACES[n]}"/></svg>`;
   const toast = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); };
 
-  const E = { matieres: [], questions: [], fiches: [], ateliers: [], lexique: {}, examens: [], prem: { premium: false }, session: null, flash: null, filtre: {}, achat: { formule: 'mois', moyen: 'Wave' } };
+  const E = { matieres: [], questions: [], fiches: [], ateliers: [], lexique: {}, examens: [], prem: { premium: false }, session: null, flash: null, filtre: {}, achat: { formule: 'mois' } };
   const nomMatiere = (id) => E.matieres.find((m) => m.id === id)?.nom || id;
   const question = (id) => E.questions.find((q) => q.id === id);
   const reg = async () => ('serviceWorker' in navigator ? navigator.serviceWorker.ready : null);
@@ -175,7 +175,8 @@
         <ul class="points"><li>${ico('cloche')}<span><b>Questions illimitées</b>, au lieu de ${CONFIG.QUOTA_GRATUIT} par jour</span></li><li>${ico('chrono')}<span><b>Ton rythme</b> : 30 min, 1 h ou 2 h</span></li><li>${ico('cible')}<span><b>Tes matières</b> : cible celle du prochain partiel</span></li><li>${ico('plume')}<span><b>Tous les examens blancs</b>, avec correction détaillée</span></li></ul>
         <section class="groupe"><h2>1. Choisis et paie</h2>
           <div class="duo" role="radiogroup" aria-label="Formule">${[['mois', '30 jours', `${CONFIG.PRIX_MENSUEL} FCFA`], ['vie', 'À vie', CONFIG.PRIX_VIE ? `${CONFIG.PRIX_VIE} FCFA` : 'Prix sur demande']].map(([v, t, d]) => `<button class="radio" role="radio" aria-checked="${a.formule === v}" data-a="formule" data-v="${v}">${t}<small>${d}</small></button>`).join('')}</div>
-          <div class="duo" role="radiogroup" aria-label="Paiement">${['Wave', 'Orange Money'].map((v) => `<button class="radio" role="radio" aria-checked="${a.moyen === v}" data-a="moyen" data-v="${v}">${v}</button>`).join('')}</div>
+          <p>Envoie ${a.formule === 'vie' ? (CONFIG.PRIX_VIE ? `<b>${CONFIG.PRIX_VIE} FCFA</b>` : 'le montant convenu') : `<b>${CONFIG.PRIX_MENSUEL} FCFA</b>`} par <b>Wave</b> au numéro <b style="white-space:nowrap">${CONFIG.WAVE}</b>, puis demande ton code.</p>
+          <button class="btn" data-a="copierwave">Copier le numéro Wave</button>
           <button class="btn orange large" data-a="acheter">Demander mon code sur WhatsApp</button>
           <p class="chapo petit">Ton identifiant <span class="code" style="font-size:1rem">${id.slice(0, 4)}-${id.slice(4)}</span> est déjà dans le message.</p></section>
         ${champCode('2. Active ton code')}`;
@@ -477,10 +478,10 @@
       const t = at.etapes.map((e, i) => [e.titre, br[`${v}/${i}`]]).filter((x) => x[1]?.trim()).map((x) => `${x[0]}\n${x[1]}`).join('\n\n');
       if (!t) return toast("Écris d'abord une étape"); partager(`${at.titre} : ${at.sujet.titre}\n\n${t}`);
     },
-    formule(v) { E.achat.formule = v; afficher(true); }, moyen(v) { E.achat.moyen = v; afficher(true); },
+    formule(v) { E.achat.formule = v; afficher(true); }, async copierwave() { try { await navigator.clipboard.writeText(CONFIG.WAVE.replace(/\D/g, '')); toast('Numéro Wave copié'); } catch { toast(`Numéro Wave : ${CONFIG.WAVE}`); } },
     async acheter() {
       const id = await Core.appareil(), p = await DB.lire('profil', {}), vie = E.achat.formule === 'vie';
-      const t = `Bonjour${p.prenom ? `, c'est ${p.prenom}` : ''}. Je veux DroitCI Premium ${vie ? 'à vie' : 'pour 30 jours'}${vie && !CONFIG.PRIX_VIE ? ' (quel est le prix ?)' : ` (${vie ? CONFIG.PRIX_VIE : CONFIG.PRIX_MENSUEL} FCFA)`}. Je paie par ${E.achat.moyen}.\nMon identifiant : ${id.slice(0, 4)}-${id.slice(4)}`;
+      const t = `Bonjour${p.prenom ? `, c'est ${p.prenom}` : ''}. Je veux DroitCI Premium ${vie ? 'à vie' : 'pour 30 jours'}${vie && !CONFIG.PRIX_VIE ? ' (quel est le prix ?)' : ` (${vie ? CONFIG.PRIX_VIE : CONFIG.PRIX_MENSUEL} FCFA)`}. Je paie par Wave.\nMon identifiant : ${id.slice(0, 4)}-${id.slice(4)}`;
       window.open(Core.lienWhatsApp(t, CONFIG.WHATSAPP.replace(/\D/g, '')), '_blank', 'noopener');
     },
     theme(v) { localStorage.setItem('droitci_theme', v); document.documentElement.dataset.theme = v; afficher(true); },

@@ -99,7 +99,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   await p.waitForSelector('text=Correction détaillée'); await cap('06-correction'); assert.equal((await sw.evaluate(() => DB.all('examens'))).length, 1); ok('examen chronométré et corrigé');
 
   // WhatsApp
-  await aller('#/premium'); await p.click('text=Demander mon code'); await p.waitForFunction(() => window.__ouvert);
+  await aller('#/premium'); await p.waitForSelector('text=05 02 35 73 12'); assert.equal(await p.locator('text=Orange Money').count(), 0); await p.click('text=Demander mon code'); await p.waitForFunction(() => window.__ouvert);
   const id = await sw.evaluate(() => Core.appareil());
   assert.match(await p.evaluate(() => window.__ouvert), /^https:\/\/wa\.me\/225\d{10}\?text=/);
   assert.ok(decodeURIComponent(await p.evaluate(() => window.__ouvert)).includes(`${id.slice(0, 4)}-${id.slice(4)}`)); ok('demande de code pré-remplie');
