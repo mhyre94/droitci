@@ -17,7 +17,11 @@
 
   const E = { matieres: [], questions: [], fiches: [], ateliers: [], lexique: {}, examens: [], prem: { premium: false }, session: null, flash: null, combo: 0, filtre: {}, achat: { formule: 'mois' } };
   const nomMatiere = (id) => E.matieres.find((m) => m.id === id)?.nom || id;
-  const question = (id) => E.questions.find((q) => q.id === id);
+  const refaites = new Map(); // questions recomposées par le moteur, gardées le temps de la visite
+  const question = (id) => { if (!refaites.has(id)) refaites.set(id, Core.retrouver(id, E.questions)); return refaites.get(id); };
+  const maClasse = () => E.questions.filter((q) => Core.deMaClasse(q, E.classe));
+  const mesMatieres = () => { const m = new Set(maClasse().map((q) => q.matiere)); return [E.matieres.filter((x) => m.has(x.id) && (!E.classe || x.niveau === E.classe)), E.matieres.filter((x) => m.has(x.id) && E.classe && x.niveau !== E.classe), E.matieres.filter((x) => !m.has(x.id))]; };
+  const nomClasse = () => ({ L1: 'L1', L2: 'L2', L3: 'L3', M: 'Master' }[E.classe] || 'Toutes les classes');
   const reg = async () => ('serviceWorker' in navigator ? navigator.serviceWorker.ready : null);
   const installee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -46,7 +50,7 @@
     return `<section class="qcm" aria-live="polite">
       <div class="haut"><span>${esc(nomMatiere(q.matiere))}</span><span>${haut}</span></div>
       ${jauge === null ? '' : `<div class="jauge"><i style="width:${jauge}%"></i></div>`}
-      <h2>${esc(q.question)}</h2>
+      <h2>${esc(q.question.replace(/« /g, '«\u00a0').replace(/ ([»?!:])/g, '\u00a0$1'))}</h2>
       <div class="choix">${it.ordre.map((o, i) => {
         const c = fait ? (o === q.bonne ? 'bon' : o === it.choix ? 'faux' : '') : it.choix === o ? 'choisi' : '';
         return `<button class="opt ${c}" data-a="repondre" data-v="${o}" ${fait ? 'disabled' : ''} ${examen ? `aria-pressed="${it.choix === o}"` : ''}><b>${'ABCD'[i]}</b><span>${esc(q.options[o])}</span></button>`;
@@ -75,16 +79,16 @@
       const f = E.flash;
       const sem = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const c = st.jours[Core.cleJour(d)] || 0;
         return `<div class="${c ? 'fait' : ''} ${i === 6 ? 'auj' : ''}">${'DLMMJVS'[d.getDay()]}<i>${c || ''}</i></div>`; }).join('');
-      const vues = prog.filter((x) => question(x.qid)), total = E.questions.length, pas = Math.ceil(total / 7), etape = Math.min(7, Math.floor(vues.length / pas) + 1), auj = st.jours[Core.cleJour()] || 0;
-      const niveaux = E.matieres.map((m) => { const qs = E.questions.filter((q) => q.matiere === m.id); const pts = qs.reduce((s, q) => s + (prog.find((p) => p.qid === q.id)?.boite || 0), 0);
+      E.classe = Core.classe(profil.niveau); const miennes = maClasse(), ids = new Set(miennes.map((q) => q.id)), vues = prog.filter((x) => ids.has(x.qid)), total = miennes.length, pas = Math.ceil(total / 7), etape = Math.min(7, Math.floor(vues.length / pas) + 1), auj = st.jours[Core.cleJour()] || 0;
+      const niveaux = mesMatieres().slice(0, 2).flat().map((m) => { const qs = E.questions.filter((q) => q.matiere === m.id); const pts = qs.reduce((s, q) => s + (prog.find((p) => p.qid === q.id)?.boite || 0), 0);
         return { ...m, pct: Math.round(100 * Math.min(1, pts / (qs.length * 3))) }; });
       document.body.classList.add('double');
       return `<div class="col"><section class="trajet">
           ${saluts()}<h1>${profil.prenom ? `Salut ${esc(profil.prenom)}` : 'Prêt à réviser ?'}</h1>
-          <div class="champ-neuro"><canvas id="neuro" role="img" aria-label="${vues.length} questions vues sur ${total}, une lumière par question"></canvas><div>${vivant()}</div></div>
-          <p class="compte"><b>${vues.length}</b> sur ${total} questions</p>
+          <div class="champ-neuro"><canvas id="neuro" role="img" aria-label="${vues.length} notions vues sur ${total}, une lumière par notion"></canvas><div>${vivant()}</div></div>
+          <p class="compte"><b>${vues.length}</b> sur ${total} notions vues</p>
           <div class="route" aria-hidden="true">${[...Array(7)].map((_, i) => `<i style="--p:${Math.max(0, Math.min(100, 100 * (vues.length - i * pas) / pas))}%"></i>`).join('')}</div>
-          <div class="ligne"><b>${vues.length >= total ? 'Trajet terminé' : `Étape ${etape} sur 7`}</b><span class="doux">Aujourd'hui ${auj} sur ${pas}</span></div>
+          <div class="ligne"><b>${vues.length >= total ? 'Trajet terminé' : `Étape ${etape} sur 7`}</b><span class="doux">${auj ? `Aujourd'hui : ${pl(auj, 'réponse')}` : nomClasse()}</span></div>
           <button class="btn plein large" data-a="quiz" data-v="${vues.length >= total ? '' : 'trajet'}">${vues.length >= total ? 'Consolider mes acquis' : vues.length ? 'Continuer le trajet' : 'Commencer le trajet'}</button></section>
         ${carteNotifs(n)}
         <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div><div class="rang"><b>${rang(st.xp).nom}</b><div class="jauge" aria-hidden="true"><i style="width:${rang(st.xp).pct}%"></i></div><small>${rang(st.xp).suivant ? `Encore ${rang(st.xp).reste} XP pour devenir « ${rang(st.xp).suivant} »` : 'Tu es tout en haut. Respect.'}</small></div></section></div>
@@ -158,12 +162,14 @@
       const s = E.session;
       if (s && !s.fini) { if (s.type === 'quiz') return vueSerie(s); return VUES.examen(s.id); }
       if (s?.fini && s.type === 'quiz') return resultat(s);
+      E.classe = Core.classe((await DB.lire('profil', {})).niveau); const groupes = mesMatieres();
       const erreurs = (await DB.all('progres')).filter((p) => p.dernier === false && question(p.qid)).length;
       return `${tete("S'entraîner")}
         <section class="groupe"><h2>Série de 10 questions</h2>
           <div class="liste"><button class="item phare" data-a="quiz" data-v="trajet"><span><b>Continuer le trajet</b><small>Uniquement des questions jamais vues</small></span>${ico('suite')}</button><button class="item" data-a="quiz" data-v=""><span><b>Mélange intelligent</b><small>Tes erreurs d'abord, puis du nouveau</small></span>${ico('suite')}</button>
           ${erreurs ? `<button class="item" data-a="quiz" data-v="erreurs"><span><b>Revoir mes erreurs</b><small>${pl(erreurs, 'question')} à corriger</small></span>${ico('suite')}</button>` : ''}
-          ${E.matieres.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><small>${pl(E.questions.filter((q) => q.matiere === m.id).length, 'question')}</small></span>${ico('suite')}</button>`).join('')}</div></section>
+          </div></section>
+        ${[E.classe ? `Ta classe : ${nomClasse()}` : 'Toutes les matières', 'Pour tout le monde', 'Les autres classes'].map((t, i) => (groupes[i].length ? `<section class="groupe"><h2>${t}</h2><div class="liste">${groupes[i].map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><small>${pl(E.questions.filter((q) => q.matiere === m.id).length, 'notion')}</small></span>${ico('suite')}</button>`).join('')}</div></section>` : '')).join('')}
         <section class="groupe"><h2>Examens blancs chronométrés</h2><div class="liste">${await listeExamens()}</div></section>`;
     },
     async examen(id) {
@@ -190,8 +196,8 @@
     },
 
     async lexique() {
-      return `${tete('Lexique et adages')}<input type="search" data-i="chercheMot" placeholder="Dol, pourvoi, nemo auditur…" aria-label="Chercher un mot" value="${esc(E.filtre.mot)}">
-        <div class="puces">${puces('filtreMot', [['', 'Tout'], ['termes', 'Termes'], ['adages', 'Adages latins']], E.filtre.sorte || '')}</div><div id="res">${resMots()}</div>`;
+      return `${tete('Lexique')}<input type="search" data-i="chercheMot" placeholder="Dol, pourvoi, nemo auditur…" aria-label="Chercher un mot" value="${esc(E.filtre.mot)}">
+        <div class="puces">${puces('filtreMot', [['', 'Tout'], ['adages', 'Latin juridique'], ['grecs', 'Racines grecques'], ['termes', 'Termes'], ['anglais', 'Anglais'], ['dates', 'Dates']], E.filtre.sorte || '')}</div><div id="res">${resMots()}</div>`;
     },
 
     async notifs() {
@@ -203,7 +209,7 @@
         <section class="groupe"><h2>Horaires</h2><div class="duo"><label class="champ">De${heures(5, 18, n.de, 'de')}</label><label class="champ">À${heures(Math.max(8, n.de + 3), 23, n.a, 'a')}</label></div></section>
         <section class="groupe"><div class="ligne"><h2 class="pousse">Fréquence</h2>${P ? '' : `<a class="jeton feu" href="#/premium">${ico('cadenas')}Premium</a>`}</div>
           <div class="puces libre">${puces('freq', [[30, '30 min'], [60, '1 h'], [120, '2 h']], P ? n.freq : 0)}</div>${P ? '' : `<p class="chapo petit">En gratuit : ${CONFIG.QUOTA_GRATUIT} questions par jour, réparties sur tes horaires.</p>`}</section>
-        <section class="groupe"><h2>Matières ciblées</h2><div class="puces libre">${puces('cibler', [['', 'Toutes'], ...E.matieres.map((m) => [m.id, m.nom])], P && n.matieres.length ? n.matieres : [''])}</div></section>
+        <section class="groupe"><h2>Matières ciblées</h2><div class="puces libre">${puces('cibler', [['', `Ma classe (${nomClasse()})`], ...mesMatieres().flat().map((m) => [m.id, m.nom])], P && n.matieres.length ? n.matieres : [''])}</div></section>
         <section class="groupe"><h2>État sur ce téléphone</h2><ul class="points">${diagnostic(rel).map(([ok, t]) => `<li class="${ok ? '' : 'non'}">${ico(ok ? 'ok' : 'croix')}<span>${t}</span></li>`).join('')}</ul></section>`;
     },
 
@@ -214,7 +220,7 @@
       return `${tete('Révision Intensive', '#/')}
         ${p.expire ? `<p class="avis ko">Ton accès a pris fin le ${dateFr(p.expire)}. Ta progression est intacte.</p>` : ''}
         <section class="offre"><p class="prix">${CONFIG.PRIX_MENSUEL} FCFA</p><p>pour 30 jours</p><h2>${CONFIG.RELAIS_URL ? "Une question toutes les 30 minutes, sans ouvrir l'app." : 'Révise sans limite, à ton rythme.'}</h2><p>Environ ${Math.max(1, Math.round(CONFIG.PRIX_MENSUEL / 30))} FCFA par jour. Tu ne paies que si tu renouvelles.</p></section>
-        <ul class="points"><li>${ico('cloche')}<span><b>Questions illimitées</b>, au lieu de ${CONFIG.QUOTA_GRATUIT} par jour</span></li><li>${ico('chrono')}<span><b>Ton rythme</b> : 30 min, 1 h ou 2 h</span></li><li>${ico('cible')}<span><b>Tes matières</b> : cible celle du prochain partiel</span></li><li>${ico('plume')}<span><b>Tous les examens blancs</b>, avec correction détaillée</span></li></ul>
+        <ul class="points"><li>${ico('cloche')}<span><b>Questions illimitées</b>, fabriquées à partir de ${E.questions.length} notions et questions, au lieu de ${CONFIG.QUOTA_GRATUIT} par jour</span></li><li>${ico('chrono')}<span><b>Ton rythme</b> : 30 min, 1 h ou 2 h</span></li><li>${ico('cible')}<span><b>Tes matières</b> : cible celle du prochain partiel</span></li><li>${ico('plume')}<span><b>Tous les examens blancs</b>, avec correction détaillée</span></li></ul>
         <section class="groupe"><h2>1. Choisis et paie</h2>
           <div class="duo" role="radiogroup" aria-label="Formule">${[['mois', '30 jours', `${CONFIG.PRIX_MENSUEL} FCFA`], ['vie', 'À vie', CONFIG.PRIX_VIE ? `${CONFIG.PRIX_VIE} FCFA` : 'Prix sur demande']].map(([v, t, d]) => `<button class="radio" role="radio" aria-checked="${a.formule === v}" data-a="formule" data-v="${v}">${t}<small>${d}</small></button>`).join('')}</div>
           <p>Envoie ${a.formule === 'vie' ? (CONFIG.PRIX_VIE ? `<b>${CONFIG.PRIX_VIE} FCFA</b>` : 'le montant convenu') : `<b>${CONFIG.PRIX_MENSUEL} FCFA</b>`} par <b>Wave</b> au numéro <b style="white-space:nowrap">${CONFIG.WAVE}</b>, puis demande ton code.</p>
@@ -280,11 +286,11 @@
     const c = $('#neuro');
     if (!c) return;
     const prog = Object.fromEntries((await DB.all('progres')).map((p) => [p.qid, p])), css = getComputedStyle(document.documentElement), k = (n) => css.getPropertyValue(n).trim();
-    const N = Orbe.nb = E.questions.length, cote = c.clientWidth, d = Math.min(3, devicePixelRatio || 1), R = cote / 2;
+    const miennes = maClasse(), N = Orbe.nb = miennes.length, cote = c.clientWidth, d = Math.min(3, devicePixelRatio || 1), R = cote / 2;
     c.width = c.height = cote * d;
     const x = c.getContext('2d'); x.scale(d, d);
     const rang = Object.fromEntries(E.matieres.map((m, i) => [m.id, i]));
-    const qs = [...E.questions].sort((a, b) => rang[a.matiere] - rang[b.matiere]);
+    const qs = [...miennes].sort((a, b) => rang[a.matiere] - rang[b.matiere]);
     const pts = Orbe.points(N);
     const couleurs = { vide: k('--point'), juste: k('--or'), sur: k('--lumiere'), faux: k('--ko') };
     const image = (t) => {
@@ -337,10 +343,17 @@
   function resMots() {
     const brut = (E.filtre.mot || '').trim(), q = simple(brut), s = E.filtre.sorte || '';
     const ok = (o) => !q || simple(Object.values(o).join(' ')).includes(q);
-    const t = s === 'adages' ? [] : E.lexique.termes.filter(ok).sort((a, b) => !!q && simple(b.terme).startsWith(q) - simple(a.terme).startsWith(q) || a.terme.localeCompare(b.terme, 'fr'));
-    const a = s === 'termes' ? [] : E.lexique.adages.filter(ok);
-    if (!t.length && !a.length) return `<div class="vide"><p>Rien pour « ${esc(brut)} ». Vérifie l'orthographe ou essaie un synonyme.</p></div>`;
-    return `<div class="groupe">${a.length ? `<h2>Adages</h2><dl class="carte">${a.map((x) => `<div><dt lang="la">${surligner(x.latin, brut)}</dt><dd><em>${surligner(x.traduction, brut)}.</em> ${esc(x.explication)}</dd></div>`).join('')}</dl>` : ''}${t.length ? `<h2>Termes</h2><dl class="carte">${t.map((x) => `<div><dt>${surligner(x.terme, brut)}</dt><dd>${esc(x.definition)}</dd></div>`).join('')}</dl>` : ''}</div>`;
+    const de = (n) => (!s || s === n ? E.lexique[n].filter(ok) : []), parNom = (l) => l.sort((a, b) => (!!q && simple(b.terme).startsWith(q) - simple(a.terme).startsWith(q)) || a.terme.localeCompare(b.terme, 'fr'));
+    const ligne = (x) => `<div><dt>${surligner(x.terme, brut)}</dt><dd>${esc(x.definition)}${x.matiere && x.matiere !== 'vocabulaire' ? ` <small class="doux">${esc(nomMatiere(x.matiere))}</small>` : ''}</dd></div>`;
+    const blocs = [
+      ['Latin juridique', de('adages').sort((a, b) => a.latin.localeCompare(b.latin, 'fr')), (x) => `<div><dt lang="la">${surligner(x.latin, brut)}</dt><dd><em>${surligner(x.traduction, brut)}.</em> ${esc(x.explication)}</dd></div>`],
+      ['Racines grecques', parNom(de('grecs')), (x) => `<div><dt>${surligner(x.terme, brut)}</dt><dd><em>${esc(x.racines)}.</em> ${esc(x.definition)}</dd></div>`],
+      ['Termes', parNom(de('termes')), ligne], ['Anglais juridique', parNom(de('anglais')), ligne], ['Dates à connaître', de('dates'), ligne],
+    ].filter((b) => b[1].length);
+    if (!blocs.length) return `<div class="vide"><p>Rien pour « ${esc(brut)} ». Vérifie l'orthographe ou essaie un synonyme.</p></div>`;
+    const max = s || q ? 1e4 : 12; // sans recherche ni filtre, on montre un aperçu de chaque partie
+    const cle = { 'Latin juridique': 'adages', 'Racines grecques': 'grecs', Termes: 'termes', 'Anglais juridique': 'anglais', 'Dates à connaître': 'dates' };
+    return `<div class="groupe">${blocs.map(([t, l, f]) => `<h2>${t} <small class="doux">${l.length}</small></h2><dl class="carte lexique">${l.slice(0, max).map(f).join('')}</dl>${l.length > max ? `<button class="btn" data-a="filtreMot" data-v="${cle[t]}">Tout voir (${l.length})</button>` : ''}`).join('')}</div>`;
   }
   async function listeExamens() {
     const res = await DB.all('examens');
@@ -460,7 +473,7 @@
     if (navigator.share) try { await navigator.share({ text: texte }); return; } catch (e) { if (e.name === 'AbortError') return; }
     window.open(Core.lienWhatsApp(texte), '_blank', 'noopener');
   };
-  async function recharger() { const q = await Core.chargerQuestions(); E.matieres = q.matieres; E.questions = q.questions; }
+  async function recharger() { const q = await Core.chargerQuestions(); E.matieres = q.matieres; E.questions = q.questions; refaites.clear(); }
   const allerA = (h) => (location.hash === h ? afficher() : (location.hash = h));
   const ACTIONS = {
     async repondre(v, b) {
@@ -479,8 +492,8 @@
     defi: (v) => window.open(Core.lienWhatsApp(Core.texteDefi(question(v))), '_blank', 'noopener'),
     async quiz(v) {
       let qs;
-      if (v === 'trajet') { const vus = new Set((await DB.all('progres')).map((x) => x.qid)); qs = Core.melanger(E.questions.filter((q) => !vus.has(q.id))).slice(0, 10); if (!qs.length) return ACTIONS.quiz(''); }
-      else if (v === 'erreurs') { const p = await DB.all('progres'); qs = Core.melanger(p.filter((x) => x.dernier === false && question(x.qid))).slice(0, 10).map((x) => question(x.qid)); }
+      if (v === 'trajet') { const vus = new Set((await DB.all('progres')).map((x) => x.qid)); qs = Core.melanger(maClasse().filter((q) => !vus.has(q.id))).slice(0, 10).map((q) => Moteur.varier(q, E.questions)); if (!qs.length) return ACTIONS.quiz(''); }
+      else if (v === 'erreurs') { const p = await DB.all('progres'); qs = Core.melanger(p.filter((x) => x.dernier === false && question(x.qid))).slice(0, 10).map((x) => Moteur.varier(E.questions.find((q) => q.id === x.qid), E.questions)); }
       else qs = await Core.choisir(v ? [v] : [], 10);
       if (!qs.length) return toast('Plus aucune erreur à revoir');
       E.session = { type: 'quiz', id: v, titre: v === 'trajet' ? 'Trajet' : v === 'erreurs' ? 'Mes erreurs' : v ? nomMatiere(v) : 'Mélange intelligent', items: Core.melanger(qs).map(poser), i: 0 };
@@ -489,7 +502,7 @@
     lancerExamen(v) {
       const x = E.examens.find((e) => e.id === v);
       if (x.premium && !E.prem.premium) return allerA('#/premium');
-      const qs = Core.melanger(E.questions.filter((q) => !x.matieres.length || x.matieres.includes(q.matiere))).slice(0, x.nombre);
+      const qs = Core.melanger(E.questions.filter((q) => !x.matieres.length || x.matieres.includes(q.matiere))).slice(0, x.nombre).map((q) => Moteur.varier(q, E.questions));
       E.session = { type: 'examen', id: v, titre: x.titre, items: qs.map(poser), i: 0, fin: Date.now() + x.minutes * 60000 };
       afficher();
     },
@@ -558,7 +571,7 @@
       allerA(E.apresAccueil || '#/'); // d'abord entrer dans l'app : une notification refusée ne doit pas bloquer
       if (active) await premiereQuestion();
     },
-    async profil(d) { await DB.ecrire('profil', { ...(await DB.lire('profil', {})), prenom: d.prenom.trim(), niveau: d.niveau }); toast('Profil enregistré'); },
+    async profil(d) { await DB.ecrire('profil', { ...(await DB.lire('profil', {})), prenom: d.prenom.trim(), niveau: d.niveau }); E.classe = Core.classe(d.niveau); toast('Profil enregistré'); },
     async enregistrerFiche(d, f) { const id = f.dataset.v || 'p' + Date.now(); await DB.put('mesfiches', { id, titre: d.titre.trim(), matiere: d.matiere, texte: d.texte, le: Date.now() }); location.replace('#/fiche/' + id); },
     async activerCode(d) {
       const r = await Core.activer(d.code);
@@ -637,7 +650,7 @@
     }
     const json = (f) => fetch(`data/${f}.json`).then((r) => r.json());
     const [q, f, a, l, x] = await Promise.all([Core.chargerQuestions(), json('fiches'), json('ateliers'), json('lexique'), json('examens')]);
-    Object.assign(E, { matieres: q.matieres, questions: q.questions, fiches: f.fiches, ateliers: a.ateliers, lexique: l, examens: x.examens, prem: await Core.licence() });
+    Object.assign(E, { classe: Core.classe((await DB.lire('profil', {})).niveau), matieres: q.matieres, questions: q.questions, fiches: f.fiches, ateliers: a.ateliers, lexique: l, examens: x.examens, prem: await Core.licence() });
     Clavier.mots = l.termes.map((t) => t.terme);
     await reprendreAncienneVersion();
     // Question en retard à l'ouverture : on la décale de 2 min pour ne pas notifier quelqu'un qui est déjà là.

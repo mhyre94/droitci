@@ -1,12 +1,18 @@
 {
   "examens": [
-    { "id": "decouverte", "titre": "Examen blanc découverte", "detail": "Un tour des matières de L1", "matieres": ["intro", "personnes", "consti", "institutions"], "nombre": 10, "minutes": 8, "premium": false },
-    { "id": "civil-l1", "titre": "Introduction et personnes", "detail": "Le socle du premier semestre", "matieres": ["intro", "personnes"], "nombre": 30, "minutes": 22, "premium": true },
-    { "id": "consti-l1", "titre": "Constitutionnel et institutions", "detail": "Régimes politiques et justice ivoirienne", "matieres": ["consti", "institutions"], "nombre": 30, "minutes": 22, "premium": true },
-    { "id": "civil-l2", "titre": "Famille et obligations", "detail": "Le droit civil de L2", "matieres": ["famille", "obligations"], "nombre": 30, "minutes": 22, "premium": true },
-    { "id": "public-l2", "titre": "Administratif et pénal", "detail": "L'action publique et la sanction", "matieres": ["admin", "penal"], "nombre": 30, "minutes": 22, "premium": true },
-    { "id": "ohada", "titre": "Droit des affaires OHADA", "detail": "Commerçants, sociétés, entreprises en difficulté", "matieres": ["affaires"], "nombre": 20, "minutes": 15, "premium": true },
-    { "id": "culture", "titre": "Culture juridique", "detail": "Histoire, relations internationales, anglais, latin", "matieres": ["histoire", "ri", "anglais", "adages"], "nombre": 30, "minutes": 20, "premium": true },
-    { "id": "marathon", "titre": "Marathon", "detail": "Toutes les matières, comme un vrai partiel", "matieres": ["intro", "personnes", "famille", "consti", "institutions", "obligations", "admin", "penal", "affaires", "methodo", "histoire", "ri", "anglais"], "nombre": 80, "minutes": 60, "premium": true }
+    {"id": "decouverte", "titre": "Examen blanc découverte", "detail": "Un tour des matières de L1", "matieres": ["intro", "personnes", "consti", "institutions"], "nombre": 10, "minutes": 8, "premium": false},
+    {"id": "civil-l1", "titre": "Introduction et personnes", "detail": "Le socle du premier semestre", "matieres": ["intro", "personnes"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "consti-l1", "titre": "Constitutionnel et institutions", "detail": "Régimes politiques et justice ivoirienne", "matieres": ["consti", "institutions"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "civil-l2", "titre": "Famille et obligations", "detail": "Le droit civil de L2", "matieres": ["famille", "obligations"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "public-l2", "titre": "Administratif et pénal", "detail": "L'action publique et la sanction", "matieres": ["admin", "penal"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "ohada", "titre": "Droit des affaires OHADA", "detail": "Commerçants, sociétés, entreprises en difficulté", "matieres": ["affaires"], "nombre": 20, "minutes": 15, "premium": true},
+    {"id": "culture", "titre": "Culture juridique", "detail": "Histoire, relations internationales, anglais, latin", "matieres": ["histoire", "ri", "anglais", "adages"], "nombre": 30, "minutes": 20, "premium": true},
+    {"id": "marathon", "titre": "Marathon", "detail": "Toutes les matières, comme un vrai partiel", "matieres": ["intro", "personnes", "famille", "consti", "institutions", "obligations", "admin", "penal", "affaires", "methodo", "histoire", "ri", "anglais"], "nombre": 80, "minutes": 60, "premium": true},
+    {"id": "biens-l2", "titre": "Biens et finances publiques", "detail": "Propriété et budget de l'État", "matieres": ["biens", "finances"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "prive-l3", "titre": "Droit privé de L3", "detail": "Sociétés, contrats, travail et procédure", "matieres": ["societes", "speciaux", "travail", "procivile"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "public-l3", "titre": "Fiscal et libertés", "detail": "Impôts et libertés publiques", "matieres": ["fiscal", "libertes"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "affaires-m", "titre": "Affaires, niveau Master", "detail": "Sûretés, faillite, arbitrage et banque", "matieres": ["suretes", "collectives", "arbitrage", "bancaire"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "specialites-m", "titre": "Spécialités, niveau Master", "detail": "International privé, propriété intellectuelle, numérique", "matieres": ["dip", "intellectuelle", "numerique", "publique"], "nombre": 30, "minutes": 22, "premium": true},
+    {"id": "langues", "titre": "Latin et grec du juriste", "detail": "Formules latines et racines grecques", "matieres": ["adages", "grec"], "nombre": 30, "minutes": 22, "premium": true}
   ]
 }

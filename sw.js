@@ -2,11 +2,11 @@
    Si tu AJOUTES un fichier à l'app, mets-le dans FICHIERS et change VERSION.
    Pour modifier un fichier existant, rien à faire : il se met à jour tout seul. */
 const VERSION = 'v1';
-importScripts('js/config.js', 'js/db.js', 'js/core.js');
+importScripts('js/config.js', 'js/db.js', 'js/moteur.js', 'js/core.js');
 
 const CACHE = 'cortex-' + VERSION;
 const FICHIERS = [
-  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/core.js', 'js/orbe.js', 'js/ouverture.js', 'js/cours.js', 'js/clavier.js', 'js/app.js', 'fonts/display.woff2', 'fonts/sans.woff2',
+  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/moteur.js', 'js/core.js', 'js/orbe.js', 'js/ouverture.js', 'js/cours.js', 'js/clavier.js', 'js/app.js', 'fonts/display.woff2', 'fonts/sans.woff2',
   'data/questions.json', 'data/fiches.json', 'data/ateliers.json', 'data/lexique.json', 'data/examens.json',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png',
 ];
@@ -67,13 +67,13 @@ async function traiter(action, d) {
   if (d.type === 'premium' || action === 'premium') return ouvrir('#/premium');
   if (d.type === 'qcm' && (action === 'A' || action === 'B')) return corriger(action, d);
   if (action === 'suivante') return Core.notifier(self.registration, 'suite');
-  const q = d.qid && await DB.get('questions', d.qid);
+  const q = d.qid && await Core.question(d.qid);
   if (action === 'defi' && q) return self.clients.openWindow(Core.lienWhatsApp(Core.texteDefi(q)));
   return ouvrir(q ? `#/flash/${d.qid}/${d.jeton}` : '#/');
 }
 
 async function corriger(action, d) {
-  const q = await DB.get('questions', d.qid);
+  const q = await Core.question(d.qid);
   if (!q) return ouvrir('#/');
   const juste = d.choix[action] === q.bonne;
   const lettre = d.choix.A === q.bonne ? 'A' : 'B';

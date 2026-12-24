@@ -1,0 +1,738 @@
+# matiere|niveau  puis  terme|définition[|groupe,groupe]. Deux termes d'un même groupe ne servent jamais de piège l'un à l'autre.
+@intro|L1
+Règle de droit|Règle générale, abstraite et obligatoire dont le respect est assuré par l'État
+Droit objectif|Ensemble des règles qui organisent la vie en société|do
+Droits subjectifs|Prérogatives reconnues à une personne et dont elle peut se prévaloir
+Droit positif|Ensemble des règles en vigueur dans un pays à un moment donné|do
+Droit naturel|Idéal de justice supérieur aux lois écrites et tiré de la nature humaine
+Règle impérative|Règle que les particuliers ne peuvent pas écarter par un accord
+Règle supplétive|Règle qui s'applique seulement si les parties n'ont rien prévu
+Hiérarchie des normes|Classement des textes selon lequel chaque norme doit respecter celle qui lui est supérieure
+Codification|Rassemblement organisé, dans un même recueil, de textes portant sur une matière
+Droits patrimoniaux|Prérogatives évaluables en argent et en principe cessibles
+Droits extrapatrimoniaux|Prérogatives hors du commerce, attachées à la personne
+Droit réel|Pouvoir direct exercé sur une chose
+Droit personnel|Pouvoir d'exiger une prestation d'une personne déterminée
+Présomption|Conséquence tirée d'un fait connu pour établir un fait inconnu
+Présomption simple|Déduction légale que l'on peut renverser par la preuve contraire
+Présomption irréfragable|Déduction légale contre laquelle aucune preuve contraire n'est admise
+Charge de la preuve|Règle désignant celui qui doit établir les faits au procès
+Aveu judiciaire|Reconnaissance d'un fait faite par une partie devant le juge
+Acte sous seing privé|Écrit rédigé et signé par les parties sans intervention d'un officier public
+Commencement de preuve par écrit|Document émanant de l'adversaire et qui rend vraisemblable le fait allégué
+Rétroactivité|Application d'une loi nouvelle à des faits antérieurs à son entrée en vigueur
+Droits acquis|Avantages définitivement entrés dans le patrimoine avant la loi nouvelle
+Syllogisme juridique|Raisonnement qui applique une règle générale à des faits pour en tirer une solution
+Interprétation exégétique|Méthode qui recherche avant tout la volonté du législateur dans le texte
+Raisonnement par analogie|Extension d'une solution à un cas voisin non prévu par le texte
+Raisonnement a contrario|Déduction, à partir d'une règle posée pour un cas, d'une solution inverse pour le cas opposé
+Vide juridique|Situation qu'aucune règle existante ne prévoit
+Abus de droit|Exercice d'une prérogative dans le but de nuire à autrui
+Équité|Recherche d'une solution juste adaptée au cas particulier, au-delà de la règle stricte
+Droit privé|Branche qui régit les rapports entre particuliers
+Droit public|Branche qui régit l'État, les collectivités et leurs rapports avec les particuliers
+@personnes|L1
+Personnalité juridique|Aptitude à être titulaire de droits et d'obligations
+Personne physique|Être humain considéré comme sujet de droit
+Personne morale|Groupement ou organisme doté d'une existence juridique propre
+État civil|Situation de la personne établie par les actes de naissance, de mariage et de décès
+Acte de naissance|Écrit qui constate officiellement la venue au monde d'une personne
+Domicile|Lieu du principal établissement d'une personne
+Résidence|Lieu où une personne vit effectivement et de façon assez stable
+Capacité de jouissance|Aptitude à avoir des droits
+Capacité d'exercice|Aptitude à mettre en œuvre soi-même ses droits
+Incapable majeur|Adulte protégé parce qu'il ne peut veiller seul à ses intérêts
+Curatelle|Régime d'assistance d'un adulte, qui agit lui-même mais avec le contrôle d'un tiers|protec
+Sauvegarde de justice|Protection temporaire et légère d'un adulte, qui conserve l'exercice de ses droits|protec
+Disparition|Événement où une personne a cessé de paraître dans des circonstances mettant sa vie en danger, sans corps retrouvé
+Jugement supplétif|Décision qui remplace un acte d'état civil jamais dressé
+Prénom|Élément du nom servant à distinguer les membres d'une même famille
+Pseudonyme|Nom de fantaisie choisi pour exercer une activité en masquant son identité
+Droits de la personnalité|Prérogatives protégeant l'être humain, comme l'honneur, l'image et la vie privée
+Droit à l'image|Pouvoir de s'opposer à la diffusion de sa photographie sans accord
+Droit à la vie privée|Protection de l'intimité contre les intrusions et divulgations
+Inviolabilité du corps humain|Principe interdisant de porter atteinte à l'intégrité physique sans consentement ni nécessité médicale
+Indisponibilité de l'état des personnes|Principe interdisant de modifier librement les éléments de son identité civile
+Représentation|Mécanisme par lequel une personne agit à la place de l'incapable
+Assistance|Mécanisme par lequel une personne intervient aux côtés de l'incapable, qui agit lui-même
+Administration légale|Gestion des biens du mineur par ses parents
+Conseil de famille|Assemblée de parents ou proches chargée de surveiller la tutelle
+Association|Groupement de personnes réunies dans un but autre que le partage de bénéfices
+Fondation|Affectation irrévocable de biens à une œuvre d'intérêt général
+@famille|L2
+Fiançailles|Promesse réciproque de se marier, sans force obligatoire
+Concubinage|Union de fait stable entre deux personnes non mariées
+Bigamie|Fait de contracter une seconde union avant la dissolution de la première
+Empêchement à mariage|Obstacle légal à la célébration, comme la parenté proche
+Opposition à mariage|Acte par lequel une personne habilitée signale un obstacle à la célébration
+Mariage posthume|Union célébrée après le décès d'un des futurs époux
+Mariage putatif|Union annulée dont les effets sont maintenus au profit de l'époux de bonne foi
+Régime matrimonial|Ensemble des règles gouvernant les biens des époux
+Communauté de biens|Régime où les acquisitions faites pendant l'union appartiennent aux deux époux
+Séparation de biens|Régime où chaque époux garde la propriété et la gestion de ce qu'il acquiert
+Biens propres|Biens appartenant à un seul époux dans un régime communautaire
+Acquêts|Biens acquis par les époux pendant l'union
+Récompense|Somme due entre la communauté et un époux pour rétablir l'équilibre au partage
+Devoir de fidélité|Obligation conjugale interdisant l'adultère
+Devoir de secours|Obligation d'aider financièrement son conjoint
+Devoir d'assistance|Obligation d'apporter à son conjoint un soutien moral et des soins
+Divorce|Dissolution de l'union prononcée du vivant des époux
+Séparation de corps|Relâchement du lien conjugal qui dispense de vivre ensemble sans rompre l'union
+Prestation compensatoire|Somme destinée à corriger la baisse de niveau de vie causée par la rupture
+Droit de garde|Pouvoir de fixer la résidence de l'enfant et de veiller sur lui
+Droit de visite|Faculté pour le parent non gardien de rencontrer l'enfant
+Autorité parentale|Ensemble des droits et devoirs des parents envers l'enfant mineur
+Reconnaissance d'enfant|Acte par lequel une personne déclare être le parent d'un enfant né hors mariage
+Adoption simple|Lien créé par jugement qui laisse subsister les liens avec la famille d'origine
+Adoption plénière|Lien créé par jugement qui rompt les liens avec la famille d'origine
+Possession d'état|Apparence d'un lien familial, faite du nom, du traitement et de la réputation
+Souche|Ensemble des descendants d'un même auteur appelés à hériter par son intermédiaire
+Représentation successorale|Fiction permettant aux enfants d'un héritier prédécédé de prendre sa place
+Option successorale|Choix de l'héritier entre accepter la succession ou y renoncer
+Quotité disponible|Part du patrimoine dont le défunt peut disposer librement
+Testament olographe|Dernières volontés écrites entièrement, datées et signées de la main de leur auteur
+Testament authentique|Dernières volontés reçues par un notaire
+Donation entre vifs|Contrat par lequel une personne se dépouille immédiatement et gratuitement au profit d'une autre
+Indignité successorale|Exclusion d'un héritier coupable de faits graves envers le défunt
+@consti|L1
+État|Entité réunissant un territoire, une population et un pouvoir souverain
+Nation|Groupe humain uni par une histoire, une culture ou une volonté de vivre ensemble
+Souveraineté|Pouvoir suprême qui n'est soumis à aucun autre
+État unitaire|Pays où un seul centre d'impulsion politique fait la loi pour tout le territoire
+État fédéral|Pays composé d'entités ayant chacune leur constitution et leurs lois, sous une constitution commune
+Confédération|Association d'États souverains fondée sur un traité
+Constitution souple|Texte fondamental modifiable selon la procédure des lois ordinaires
+Constitution rigide|Texte fondamental dont la révision exige une procédure particulière
+Pouvoir constituant originaire|Autorité qui établit une constitution entièrement nouvelle
+Pouvoir constituant dérivé|Autorité chargée de réviser la constitution selon les formes prévues
+Séparation des pouvoirs|Répartition des fonctions législative, exécutive et judiciaire entre organes distincts
+Régime parlementaire|Système fondé sur la responsabilité politique du gouvernement devant l'assemblée et le droit de dissolution
+Régime présidentiel|Système de séparation stricte, sans censure du gouvernement ni dissolution de l'assemblée
+Régime d'assemblée|Système où l'organe législatif domine l'exécutif
+Dissolution|Acte mettant fin au mandat d'une assemblée avant son terme
+Question de confiance|Demande du gouvernement à l'assemblée d'approuver sa politique
+Référendum|Vote direct des citoyens sur un texte ou une question
+Démocratie directe|Système où les citoyens votent eux-mêmes les lois
+Démocratie représentative|Système où les citoyens élisent ceux qui décident en leur nom
+Mandat impératif|Fonction d'élu lié par les instructions de ses électeurs
+Mandat représentatif|Fonction d'élu libre de ses votes au nom de la nation entière
+Scrutin majoritaire|Mode d'élection attribuant le siège à celui qui obtient le plus de voix
+Représentation proportionnelle|Mode d'élection répartissant les sièges selon la part des voix de chaque liste
+Quotient électoral|Nombre de voix nécessaires pour obtenir un siège
+Contrôle a priori|Examen de la loi par le juge constitutionnel avant sa promulgation
+Contrôle a posteriori|Examen de la loi par le juge constitutionnel après son entrée en vigueur
+Bloc de constitutionnalité|Ensemble des normes de valeur suprême auxquelles la loi est confrontée
+Loi organique|Texte voté pour préciser l'organisation des pouvoirs publics, selon une procédure renforcée
+Loi ordinaire|Texte voté par le Parlement selon la procédure habituelle
+Projet de loi|Texte soumis au Parlement par le pouvoir exécutif
+Proposition de loi|Texte soumis au Parlement par un ou plusieurs de ses membres
+Session parlementaire|Période pendant laquelle une assemblée se réunit
+Abstention|Fait pour un électeur de ne pas participer au scrutin
+État de droit|Système où les pouvoirs publics sont eux-mêmes soumis à la règle juridique
+Alternance|Remplacement au pouvoir d'une majorité par une autre à la suite d'une élection
+@institutions|L1
+Magistrature du siège|Juges qui tranchent les litiges, assis à l'audience
+Magistrature debout|Membres du ministère public, qui se lèvent pour requérir
+Greffier|Officier public qui assiste le juge, authentifie et conserve les actes de la juridiction
+Avocat|Auxiliaire de justice qui conseille, assiste et représente les plaideurs
+Notaire|Officier public chargé de recevoir les actes auxquels on veut donner l'authenticité
+Ressort|Étendue géographique de la compétence d'une juridiction
+Compétence matérielle|Aptitude d'une juridiction à juger selon la nature de l'affaire
+Compétence territoriale|Aptitude d'une juridiction à juger selon le lieu
+Double degré de juridiction|Principe permettant de faire rejuger une affaire par des juges supérieurs
+Collégialité|Principe selon lequel l'affaire est jugée par plusieurs magistrats
+Juge unique|Magistrat statuant seul
+Dernier ressort|Qualité d'une décision contre laquelle la voie ordinaire de recours est fermée
+Premier ressort|Qualité d'une décision encore susceptible d'être rejugée en fait et en droit
+Juridiction de droit commun|Juridiction compétente pour toute affaire qui n'est pas attribuée à une autre
+Juridiction d'exception|Juridiction ne pouvant juger que les affaires qu'un texte lui attribue
+Juge d'instruction|Magistrat chargé de rassembler les preuves à charge et à décharge
+Procureur de la République|Magistrat qui dirige l'action publique auprès du tribunal
+Gratuité de la justice|Principe selon lequel les plaideurs ne paient pas leurs juges
+Publicité des débats|Principe selon lequel chacun peut assister à l'audience
+Assistance judiciaire|Prise en charge par l'État des frais de procès des plus démunis
+Impartialité|Absence de préjugé ou de parti pris du juge
+Déni de justice|Refus par un juge de trancher l'affaire qui lui est soumise
+Conseil supérieur de la magistrature|Organe qui intervient dans la carrière et la discipline des juges
+Médiateur|Tiers qui aide les parties à trouver elles-mêmes un accord
+Arbitre|Personne privée choisie par les parties pour trancher leur litige
+Attendu|Paragraphe d'une décision exposant les faits ou les raisons
+Dispositif|Partie finale du jugement contenant la solution
+@obligations|L2
+Consensualisme|Principe selon lequel l'accord des volontés suffit à former le contrat
+Offre|Proposition ferme et précise de conclure un contrat
+Acceptation|Accord pur et simple donné à une proposition de contracter
+Pourparlers|Discussions préalables à la conclusion d'un contrat
+Promesse unilatérale|Engagement d'une seule partie à conclure, l'autre restant libre
+Pacte de préférence|Engagement de proposer d'abord le contrat à une personne déterminée si l'on décide de contracter
+Vices du consentement|Défauts altérant la volonté : erreur, tromperie ou contrainte
+Erreur|Représentation inexacte de la réalité par celui qui contracte
+Violence|Contrainte exercée pour pousser une personne à s'engager
+Contrat unilatéral|Convention où une seule partie s'oblige, comme la donation
+Contrat commutatif|Convention où l'étendue des prestations est connue dès la conclusion
+Contrat aléatoire|Convention dont les effets dépendent d'un événement incertain, comme l'assurance
+Contrat d'adhésion|Convention dont les conditions sont fixées d'avance par une partie, sans discussion
+Contrat réel|Convention qui ne se forme que par la remise de la chose
+Contrat solennel|Convention soumise à une forme exigée pour sa validité
+Effet relatif des contrats|Principe selon lequel une convention n'oblige que ceux qui l'ont conclue
+Stipulation pour autrui|Contrat par lequel on fait promettre un avantage au profit d'un tiers
+Force obligatoire|Principe selon lequel les conventions s'imposent à ceux qui les ont faites
+Théorie de l'imprévision|Doctrine admettant la révision du contrat bouleversé par un changement de circonstances
+Obligation de moyens|Engagement de faire tout son possible sans garantir le succès
+Obligation de résultat|Engagement d'atteindre un but précis
+Exception d'inexécution|Droit de suspendre sa prestation tant que l'autre ne fournit pas la sienne
+Clause pénale|Stipulation fixant d'avance la somme due en cas d'inexécution
+Clause résolutoire|Stipulation prévoyant la fin automatique du contrat en cas de manquement
+Résiliation|Fin du contrat pour l'avenir seulement
+Responsabilité délictuelle|Obligation de réparer un dommage causé en dehors de tout contrat
+Responsabilité contractuelle|Obligation de réparer le dommage né de l'inexécution d'une convention
+Lien de causalité|Rapport exigé entre la faute et le dommage
+Préjudice moral|Atteinte aux sentiments, à l'honneur ou à l'affection
+Perte de chance|Disparition d'une éventualité favorable
+Fait d'autrui|Source de responsabilité pour le dommage causé par une personne dont on répond
+Fait des choses|Source de responsabilité pour le dommage causé par un objet que l'on garde
+Gestion d'affaires|Intervention spontanée et utile dans les intérêts d'autrui, sans en être chargé|quasi
+Répétition de l'indu|Restitution de ce qui a été payé par erreur|quasi
+Enrichissement sans cause|Avantage obtenu au détriment d'autrui sans justification|quasi
+Solidarité passive|Situation où chaque débiteur peut être contraint de payer toute la dette
+Compensation|Extinction de deux dettes réciproques jusqu'à la plus faible
+Novation|Remplacement d'une obligation par une nouvelle, qui éteint l'ancienne
+Confusion|Réunion sur une même personne des qualités de créancier et de débiteur
+Remise de dette|Renonciation volontaire du créancier à son droit
+Action oblique|Droit du créancier d'agir à la place de son débiteur négligent
+Action paulienne|Droit du créancier d'attaquer les actes faits par son débiteur en fraude de ses droits
+@biens|L2
+Meubles|Biens que l'on peut déplacer
+Immeubles|Biens fixes, comme le sol et les constructions
+Immeuble par destination|Meuble affecté au service d'un fonds et juridiquement rattaché à lui
+Choses fongibles|Choses interchangeables, qui se comptent, se pèsent ou se mesurent
+Corps certain|Chose individualisée, qu'on ne peut remplacer par une autre
+Choses consomptibles|Choses que le premier usage détruit
+Fruits|Ce que la chose produit périodiquement sans altérer sa substance
+Produits|Ce qui est tiré de la chose en diminuant sa substance
+Abusus|Droit de disposer de la chose
+Usus|Droit de se servir de la chose
+Fructus|Droit de percevoir les revenus de la chose
+Droit de propriété|Droit de jouir et de disposer d'une chose de la manière la plus absolue dans les limites de la loi
+Démembrement|Répartition entre plusieurs personnes des attributs du propriétaire
+Droit d'usage et d'habitation|Droit limité aux besoins de son titulaire et de sa famille
+Détention|Maîtrise matérielle d'une chose que l'on sait devoir restituer
+Copropriété|Répartition d'un immeuble en lots avec des parties communes
+Action en revendication|Demande par laquelle le propriétaire réclame sa chose
+Trouble anormal de voisinage|Gêne dépassant les inconvénients ordinaires entre personnes habitant à proximité
+Fonds dominant|Terrain au profit duquel existe une servitude
+Fonds servant|Terrain qui supporte une servitude
+Expropriation|Cession forcée d'un bien pour cause d'utilité publique contre indemnité
+Titre foncier|Document établissant de façon définitive le droit sur un terrain immatriculé
+Immatriculation foncière|Procédure qui inscrit un terrain au livre public et purge les droits antérieurs
+Droit de superficie|Droit sur les constructions distinct de celui sur le sol
+Occupation|Mode d'acquisition d'une chose sans maître par la prise de possession
+Trésor|Chose cachée découverte par hasard et dont nul ne peut prouver être propriétaire
+Alluvion|Accroissement insensible d'un terrain par les dépôts d'un cours d'eau
+@admin|L2
+Service public|Activité d'intérêt général assurée ou contrôlée par une personne publique
+Police administrative|Activité visant à prévenir les troubles à l'ordre public
+Acte administratif unilatéral|Décision qui s'impose sans le consentement de ses destinataires
+Acte réglementaire|Décision générale et impersonnelle de l'exécutif
+Acte individuel|Décision visant une ou plusieurs personnes nommément désignées
+Contrat administratif|Convention conclue par une personne publique et soumise à un régime particulier
+Clause exorbitante|Stipulation inhabituelle dans les rapports entre particuliers
+Principe de légalité|Obligation pour l'administration d'agir conformément au droit
+Pouvoir discrétionnaire|Liberté d'appréciation laissée à l'administration
+Compétence liée|Obligation pour l'administration de prendre une décision donnée lorsque les conditions sont réunies
+Recours pour excès de pouvoir|Demande au juge d'annuler une décision administrative illégale
+Recours de plein contentieux|Demande permettant au juge de condamner l'administration à une indemnité
+Recours gracieux|Demande adressée à l'auteur même de la décision
+Recours hiérarchique|Demande adressée au supérieur de l'auteur de la décision
+Déconcentration|Transfert de décisions à des agents locaux de l'État restant soumis à leurs supérieurs
+Décentralisation|Transfert de compétences à des collectivités dotées d'autorités élues
+Pouvoir hiérarchique|Autorité du supérieur sur les actes et la personne de ses subordonnés
+Établissement public|Personne morale de droit public chargée de gérer une activité spécialisée
+Concession de service public|Contrat confiant à un tiers une activité, à ses risques, contre redevances des usagers
+Continuité|Principe imposant un fonctionnement régulier et sans interruption du service
+Mutabilité|Principe permettant d'adapter le service aux besoins nouveaux
+Égalité devant le service|Principe interdisant de traiter différemment des usagers placés dans la même situation
+Domaine public|Biens d'une personne publique affectés à l'usage de tous ou à un service
+Inaliénabilité|Interdiction de vendre un bien tant qu'il est affecté à l'utilité publique
+Faute de service|Manquement non détachable des fonctions et engageant l'administration
+Faute personnelle|Manquement détachable des fonctions et engageant l'agent
+Responsabilité sans faute|Obligation pour l'administration de réparer un dommage même en l'absence de manquement
+Voie de fait|Atteinte grave à la propriété ou à une liberté par un acte manifestement insusceptible de se rattacher aux pouvoirs de l'administration
+Privilège du préalable|Caractère immédiatement obligatoire des décisions de l'administration, sans passer par le juge
+Circonstances exceptionnelles|Situation de crise permettant d'écarter temporairement la légalité ordinaire
+Vice de forme|Irrégularité dans la présentation ou la procédure d'un acte
+@penal|L2
+Infraction|Comportement interdit par la loi et puni d'une peine
+Contravention|Catégorie d'actes punissables la moins grave
+Délit|Catégorie d'actes punissables de gravité intermédiaire
+Crime|Catégorie d'actes punissables la plus grave
+Élément légal|Texte qui prévoit et punit le comportement
+Élément matériel|Acte ou omission extérieurs constituant le comportement puni
+Élément moral|Intention ou faute de l'auteur du comportement puni
+Tentative|Commencement d'exécution interrompu par une cause indépendante de la volonté de l'auteur
+Infraction impossible|Acte dont le résultat ne pouvait être atteint, comme tirer sur un cadavre
+Désistement volontaire|Renonciation de l'auteur, de son plein gré, avant l'achèvement
+Complicité|Aide ou provocation apportée sciemment à l'auteur principal
+Coauteur|Personne qui accomplit avec une autre les actes constitutifs
+Récidive|Nouvelle infraction commise après une condamnation définitive
+Concours réel|Commission de plusieurs infractions sans condamnation définitive entre elles
+État de nécessité|Fait d'enfreindre la loi pour échapper à un danger plus grave
+Contrainte|Force à laquelle l'auteur n'a pu résister
+Démence|Trouble mental privant l'auteur de discernement au moment des faits
+Circonstance aggravante|Élément prévu par la loi qui augmente la peine
+Amnistie|Loi qui efface le caractère délictueux de certains faits
+Grâce|Mesure du chef de l'État dispensant d'exécuter tout ou partie de la peine
+Réhabilitation|Effacement d'une condamnation après un certain temps de bonne conduite
+Libération conditionnelle|Mise en liberté anticipée du condamné, sous certaines obligations
+Vol|Soustraction frauduleuse de la chose d'autrui
+Escroquerie|Obtention d'un bien au moyen de manœuvres trompeuses
+Abus de confiance|Détournement d'un bien remis à charge de le rendre
+Recel|Détention d'une chose en sachant qu'elle provient d'une infraction
+Meurtre|Fait de donner volontairement la mort
+Assassinat|Fait de donner la mort avec préméditation ou guet-apens
+Homicide involontaire|Mort causée par imprudence ou négligence
+Diffamation|Allégation d'un fait portant atteinte à l'honneur
+Injure|Expression outrageante ne contenant l'imputation d'aucun fait
+Corruption|Fait de proposer ou d'accepter un avantage pour accomplir ou non un acte de sa fonction
+Concussion|Fait pour un agent public d'exiger des sommes qu'il sait non dues
+Action publique|Poursuite exercée au nom de la société pour l'application d'une peine
+Action civile|Demande de réparation du dommage causé par l'infraction
+Flagrance|Situation où l'infraction est en train ou vient de se commettre
+Détention provisoire|Incarcération d'une personne avant son jugement
+Présomption d'innocence|Principe selon lequel toute personne est réputée non coupable jusqu'à sa condamnation
+@finances|L2
+Budget de l'État|Document prévoyant et autorisant les ressources et les charges publiques d'une année
+Loi de finances|Texte voté qui détermine les ressources et les charges publiques
+Loi de finances rectificative|Texte voté en cours d'année pour modifier les prévisions initiales
+Loi de règlement|Texte voté qui constate les résultats définitifs de l'année écoulée
+Annualité|Principe selon lequel l'autorisation est donnée pour douze mois
+Unité budgétaire|Principe selon lequel les recettes et dépenses figurent dans un document unique
+Universalité budgétaire|Principe interdisant de compenser recettes et dépenses ou d'affecter une recette à une dépense
+Spécialité budgétaire|Principe selon lequel les crédits sont ouverts pour un objet déterminé
+Sincérité budgétaire|Principe imposant des prévisions exactes et complètes
+Ordonnateur|Autorité qui prescrit l'exécution des recettes et des dépenses
+Comptable public|Agent qui manie les fonds et procède au paiement
+Engagement|Acte créant ou constatant une obligation d'où résultera une charge
+Liquidation|Vérification de la réalité de la dette et calcul de son montant exact
+Ordonnancement|Ordre donné au comptable de payer
+Paiement|Acte par lequel l'organisme public se libère de sa dette
+Cour des comptes|Juridiction chargée de contrôler la gestion des deniers publics
+Gestion de fait|Maniement de fonds publics par une personne qui n'y est pas habilitée
+Déficit budgétaire|Situation où les charges dépassent les ressources
+Dette publique|Ensemble des emprunts contractés par les administrations et non remboursés
+Impôt|Prélèvement obligatoire sans contrepartie directe, destiné aux charges publiques
+Taxe|Prélèvement perçu à l'occasion d'un service rendu, sans équivalence avec son coût
+Redevance|Somme payée par l'usager en contrepartie directe d'un service
+@affaires|L2
+Commerçant|Personne qui accomplit des actes de commerce par nature et en fait sa profession
+Acte de commerce par nature|Opération par laquelle on s'entremet dans la circulation des biens avec l'intention d'en tirer profit
+Acte de commerce par la forme|Opération soumise au droit commercial quel que soit son auteur, comme la lettre de change
+Acte mixte|Opération commerciale pour une partie et civile pour l'autre
+RCCM|Registre où s'immatriculent les commerçants et les sociétés de l'espace OHADA
+Fonds de commerce|Ensemble de moyens permettant d'attirer et de conserver une clientèle
+Clientèle|Ensemble des personnes attachées à un professionnel ou à son établissement
+Achalandage|Personnes attirées par la situation de l'établissement
+Enseigne|Signe apposé sur un local pour le désigner
+Nom commercial|Dénomination sous laquelle une entreprise exerce son activité
+Droit au bail|Droit de continuer à occuper le local où l'on exploite
+Bail à usage professionnel|Location d'un local destiné à une activité commerciale, industrielle ou artisanale
+Droit au renouvellement|Avantage de l'exploitant locataire remplissant la durée d'exploitation exigée
+Location-gérance|Contrat par lequel le propriétaire d'un fonds en confie l'exploitation à un tiers à ses risques|loc
+Gérant salarié|Personne exploitant un fonds pour le compte du propriétaire, dans un lien de subordination
+Commissionnaire|Intermédiaire agissant en son propre nom pour le compte d'autrui
+Courtier|Intermédiaire qui met en rapport des personnes en vue d'un contrat
+Agent commercial|Intermédiaire indépendant chargé de façon permanente de négocier au nom d'un mandant
+Lettre de change|Écrit par lequel une personne donne ordre à une autre de payer une somme à un bénéficiaire
+Billet à ordre|Écrit par lequel une personne promet elle-même de payer une somme à un bénéficiaire
+Chèque|Écrit ordonnant à une banque de payer à vue
+Endossement|Signature au dos d'un titre pour le transmettre
+Aval|Garantie donnée sur un effet de commerce par un signataire
+Provision|Créance ou fonds permettant le paiement du titre
+Protêt|Acte constatant le refus de paiement ou d'acceptation d'un effet
+Concurrence déloyale|Procédés contraires aux usages employés pour détourner la clientèle
+Dénigrement|Fait de jeter le discrédit sur un concurrent ou ses produits
+Acte uniforme|Texte OHADA directement applicable dans les États parties
+@histoire|L1
+Loi des Douze Tables|Premier grand texte écrit du droit romain, au milieu du Ve siècle avant notre ère
+Digeste|Recueil d'extraits des jurisconsultes romains, publié en 533 sous Justinien
+Corpus juris civilis|Ensemble des compilations de l'empereur Justinien
+Préteur|Magistrat romain chargé d'organiser le procès
+Jus civile|Droit réservé aux citoyens romains
+Pater familias|Chef de la maison romaine, investi de la puissance sur ses descendants
+Mos majorum|Coutume des ancêtres chez les Romains
+Ordalie|Épreuve physique par laquelle on demandait à Dieu de désigner le coupable
+Vendetta|Vengeance privée exercée par la famille de la victime
+Loi du talion|Principe de riposte égale au dommage subi, « œil pour œil »
+Code de Hammurabi|Célèbre texte babylonien gravé sur une stèle, vers 1750 avant notre ère
+Loi salique|Texte du peuple franc fixant surtout des tarifs de compensation
+Wergeld|Somme versée à la famille de la victime pour éteindre la vengeance, chez les Germains
+Droit canonique|Droit de l'Église catholique
+Féodalité|Organisation fondée sur les liens entre seigneurs et vassaux
+Fief|Terre concédée par un seigneur à son vassal
+Lettre de cachet|Ordre du roi permettant d'emprisonner sans jugement
+Remontrances|Observations des parlements d'Ancien Régime au roi avant l'enregistrement d'une loi
+Code civil de 1804|Œuvre d'unification du droit privé français voulue par Bonaparte
+Code de l'indigénat|Régime répressif spécial appliqué aux sujets des colonies françaises
+Loi-cadre Defferre|Texte de 1956 ouvrant la voie à l'autonomie des territoires d'outre-mer français
+Conférence de Berlin|Réunion de 1884-1885 fixant les règles du partage colonial de l'Afrique
+Palabre|Discussion publique traditionnelle visant à régler un conflit par le consensus
+@ri|L1
+Droit international public|Ensemble des règles régissant les rapports entre États et organisations internationales
+Traité|Accord écrit conclu entre sujets du droit international
+Organisation internationale|Association d'États créée par traité et dotée d'organes propres
+Reconnaissance|Acte par lequel un État admet l'existence d'un autre État ou d'un gouvernement
+Réserve|Déclaration par laquelle un État écarte pour lui certaines clauses d'un accord
+Adhésion|Acte par lequel un État devient partie à un accord déjà conclu par d'autres
+Immunité diplomatique|Protection de l'envoyé d'un État contre les poursuites dans le pays d'accueil
+Consul|Agent chargé de protéger les ressortissants et leurs intérêts à l'étranger
+Ambassadeur|Chef de mission représentant son État auprès d'un autre
+Persona non grata|Qualification d'un diplomate dont l'État d'accueil exige le départ
+Asile|Protection accordée par un État à une personne persécutée ailleurs
+Réfugié|Personne ayant fui son pays par crainte fondée de persécution
+Apatride|Personne qu'aucun État ne considère comme son ressortissant
+Non-ingérence|Principe interdisant d'intervenir dans les affaires intérieures d'un État
+Autodétermination|Droit des peuples de choisir librement leur statut politique
+Sanctions internationales|Mesures de contrainte prises contre un État violant ses obligations
+Conseil de sécurité|Organe de l'ONU chargé à titre principal du maintien de la paix
+Droit de veto|Pouvoir d'un membre permanent d'empêcher une décision de fond
+Assemblée générale de l'ONU|Organe où chaque État membre dispose d'une voix
+Cour internationale de justice|Organe judiciaire principal de l'ONU, siégeant à La Haye
+CEDEAO|Organisation régionale de l'Afrique de l'Ouest créée en 1975
+UEMOA|Organisation regroupant les pays ouest-africains partageant le franc CFA
+Union africaine|Organisation continentale ayant succédé à l'OUA en 2002
+Haute mer|Espace maritime ne relevant de la souveraineté d'aucun État
+Mer territoriale|Zone de souveraineté de l'État côtier s'étendant jusqu'à 12 milles
+Zone économique exclusive|Espace maritime allant jusqu'à 200 milles où l'État côtier exploite les ressources
+Bons offices|Intervention d'un tiers pour rapprocher des États en conflit, sans proposer de solution
+@societes|L3
+Contrat de société|Convention par laquelle des personnes affectent des biens ou leur travail à une activité pour en partager les gains
+Apport en numéraire|Somme d'argent versée par l'associé
+Apport en nature|Bien autre que de l'argent remis par l'associé
+Apport en industrie|Travail ou savoir-faire promis par l'associé
+Capital social|Montant total des apports en argent et en biens inscrit dans les statuts
+Statuts|Acte fondateur fixant les règles de fonctionnement du groupement
+Objet social|Activité que le groupement se propose d'exercer
+Siège social|Lieu de direction du groupement, mentionné dans les statuts
+SARL|Forme où les associés détiennent des parts sociales et ne supportent les pertes qu'à hauteur des apports
+Société anonyme|Forme de capitaux dont les actionnaires ne sont tenus qu'à concurrence des apports et dirigée par un conseil ou un administrateur général
+SNC|Forme où tous les associés sont commerçants et répondent indéfiniment et solidairement des dettes
+Société en commandite simple|Forme réunissant des associés tenus de toutes les dettes et d'autres limités à leurs apports
+Commandité|Associé tenu indéfiniment et solidairement, aux côtés d'associés à responsabilité limitée
+Commanditaire|Associé tenu dans la limite de son apport et exclu de la gestion externe
+GIE|Groupement destiné à faciliter ou développer l'activité économique de ses membres
+Société en participation|Groupement que les associés conviennent de ne pas immatriculer|fait
+Société de fait|Situation où des personnes se comportent comme des associés sans avoir accompli les formalités|fait
+Action|Titre négociable représentant une fraction du capital
+Obligation|Titre négociable constatant une créance sur le groupement émetteur
+Part sociale|Droit non librement négociable de l'associé d'une SARL ou d'une SNC
+Dividende|Part de bénéfice distribuée aux associés
+Commissaire aux comptes|Professionnel indépendant chargé de certifier les états financiers
+Assemblée générale ordinaire|Réunion des associés statuant notamment sur les comptes annuels
+Assemblée générale extraordinaire|Réunion des associés compétente pour modifier les statuts
+Abus de majorité|Décision contraire à l'intérêt commun prise pour favoriser les plus nombreux
+Abus de minorité|Blocage injustifié d'une décision essentielle par les moins nombreux
+Abus de biens sociaux|Usage par un dirigeant, à des fins personnelles, des moyens du groupement
+Fusion|Opération réunissant deux groupements en un seul
+Scission|Division du patrimoine d'un groupement entre plusieurs autres
+Pacte d'actionnaires|Convention entre certains détenteurs de titres, distincte des statuts
+@travail|L3
+Contrat de travail|Convention par laquelle une personne fournit une prestation à une autre, sous sa subordination, contre rémunération
+Lien de subordination|Pouvoir de l'employeur de donner des ordres, de contrôler et de sanctionner
+CDI|Engagement salarié sans terme fixé
+CDD|Engagement salarié conclu pour une période limitée
+Période d'essai|Phase initiale où chacun peut rompre facilement l'engagement
+Préavis|Délai à respecter avant que la rupture prenne effet
+Licenciement|Rupture à l'initiative de l'employeur
+Démission|Rupture à l'initiative du salarié
+Faute lourde|Manquement d'une particulière gravité privant notamment du délai avant rupture
+Motif économique|Cause de rupture non liée à la personne du salarié, comme des difficultés de l'entreprise
+Convention collective|Accord négocié entre syndicats et employeurs fixant les conditions d'emploi d'une branche
+Règlement intérieur|Document de l'employeur fixant l'hygiène, la sécurité et la discipline
+Délégué du personnel|Représentant élu présentant les réclamations des salariés
+Syndicat|Groupement défendant les intérêts matériels et moraux d'une profession
+Grève|Cessation concertée du travail pour appuyer des revendications
+Lock-out|Fermeture temporaire de l'entreprise par l'employeur lors d'un conflit
+SMIG|Rémunération minimale légale en dessous de laquelle nul ne peut être payé
+Heures supplémentaires|Temps accompli au-delà de la durée légale
+Congés payés|Période annuelle de repos rémunérée
+Accident du travail|Lésion survenue par le fait ou à l'occasion de l'activité salariée
+Maladie professionnelle|Affection causée par l'exposition habituelle à un risque du métier
+Suspension du contrat|Interruption temporaire des obligations sans rupture
+Clause de non-concurrence|Stipulation interdisant à l'ancien salarié d'exercer une activité rivale
+Certificat de travail|Document remis au départ et attestant l'emploi occupé
+Solde de tout compte|Reçu récapitulant les sommes versées lors du départ
+Travail forcé|Tâche exigée sous la menace d'une peine et sans consentement
+Inspection du travail|Administration qui contrôle l'application de la législation sociale
+Harcèlement|Agissements répétés dégradant les conditions de travail ou la dignité
+@fiscal|L3
+Assiette|Base sur laquelle le prélèvement est calculé
+Fait générateur|Événement qui fait naître la dette envers le Trésor
+Recouvrement|Phase de perception des sommes dues
+Contribuable|Personne légalement tenue de la charge envers le Trésor
+Redevable légal|Personne qui verse la somme au Trésor, même si un autre la supporte
+Impôt direct|Prélèvement supporté par celui-là même qui le verse
+Impôt indirect|Prélèvement répercuté sur le consommateur par celui qui le verse
+Impôt proportionnel|Prélèvement dont le taux reste le même quelle que soit la base
+Impôt progressif|Prélèvement dont le taux augmente avec la base
+TVA|Prélèvement sur la consommation, collecté à chaque stade de la production et de la vente
+Droits d'enregistrement|Sommes dues lors de l'accomplissement d'une formalité sur certains actes
+Exonération|Dispense légale de tout ou partie de la charge
+Fraude fiscale|Violation intentionnelle de la loi pour échapper au prélèvement
+Évasion fiscale|Recours à des montages, souvent internationaux, pour réduire sa charge
+Double imposition|Situation où un même revenu est taxé par deux États
+Convention fiscale|Accord entre États répartissant leur droit de taxer
+Vérification de comptabilité|Contrôle sur place des écritures d'une entreprise
+Avis à tiers détenteur|Procédé permettant au Trésor de saisir les fonds détenus par un tiers pour le débiteur
+Taxation d'office|Évaluation unilatérale par l'administration en l'absence de déclaration
+Prescription fiscale|Délai après lequel l'administration ne peut plus réclamer
+Retenue à la source|Prélèvement opéré par celui qui verse le revenu
+Contentieux fiscal|Ensemble des litiges entre l'administration des impôts et les assujettis
+@procivile|L3
+Intérêt à agir|Avantage que la demande est susceptible de procurer au plaideur
+Qualité à agir|Titre légal permettant de soumettre une prétention au juge
+Capacité à agir|Aptitude à figurer personnellement dans un procès
+Demande reconventionnelle|Prétention par laquelle le défendeur réclame à son tour un avantage
+Demande additionnelle|Prétention par laquelle une partie modifie ses réclamations antérieures
+Intervention volontaire|Entrée spontanée d'un tiers dans le procès
+Intervention forcée|Mise en cause d'un tiers par l'une des parties
+Appel en garantie|Mise en cause d'un tiers tenu de supporter la condamnation à la place d'une partie
+Défense au fond|Moyen tendant à faire rejeter la prétention comme injustifiée
+Exception de procédure|Moyen contestant la régularité de l'instance ou la compétence
+Connexité|Lien étroit entre deux affaires justifiant de les juger ensemble
+Mise en état|Phase de préparation de l'affaire avant l'audience
+Jugement contradictoire|Décision rendue alors que les parties ont comparu ou été représentées
+Jugement par défaut|Décision rendue en l'absence du défendeur non touché personnellement
+Opposition|Voie de recours de celui qui a été jugé en son absence
+Appel incident|Recours formé par l'intimé en réponse à celui de son adversaire
+Appelant|Partie qui saisit la juridiction du second degré
+Intimé|Partie contre laquelle est exercé le recours devant le second degré
+Effet dévolutif|Conséquence transférant au second juge la connaissance du litige
+Effet suspensif|Conséquence empêchant l'exécution pendant le délai et l'examen du recours
+Exécution provisoire|Mise en œuvre immédiate d'une décision malgré un recours
+Titre exécutoire|Acte permettant de recourir à la contrainte pour obtenir son dû
+Injonction de payer|Procédure simplifiée de recouvrement d'une somme certaine, liquide et exigible
+Saisie conservatoire|Mesure rendant indisponibles des biens en attendant un titre
+Saisie-attribution|Procédure attribuant immédiatement au créancier les sommes dues par un tiers à son débiteur
+Saisie-vente|Procédure aboutissant à la cession forcée des meubles du débiteur
+Saisie immobilière|Procédure aboutissant à la cession forcée d'un terrain ou d'un bâtiment
+Astreinte|Condamnation à payer une somme par jour de retard dans l'exécution
+Révision|Recours exceptionnel contre une décision définitive entachée notamment de fraude
+Commandement de payer|Acte d'huissier ordonnant le règlement avant toute saisie
+@libertes|L3
+Libertés publiques|Prérogatives reconnues et aménagées par l'État au profit des individus
+Droits de l'homme|Droits inhérents à tout être humain, du seul fait de son humanité
+Habeas corpus|Garantie d'origine anglaise contre la détention arbitraire
+Liberté d'aller et venir|Droit de se déplacer sans autorisation
+Liberté de réunion|Droit de se rassembler temporairement pour échanger des idées
+Liberté d'association|Droit de créer un groupement ou d'y adhérer
+Liberté de la presse|Droit de publier des informations et opinions dans les médias
+Liberté de conscience|Droit de croire ou de ne pas croire
+Régime répressif|Système où l'exercice est libre, seuls les abus étant punis ensuite
+Régime préventif|Système subordonnant l'exercice à une autorisation préalable
+Régime de déclaration|Système exigeant seulement d'informer l'administration avant d'agir
+Dignité humaine|Principe interdisant de traiter l'être humain comme un objet
+Non-discrimination|Principe interdisant les distinctions fondées sur l'origine, le sexe ou la religion
+Torture|Souffrance aiguë infligée intentionnellement, notamment pour obtenir des aveux
+Charte africaine de 1981|Texte continental proclamant les droits de l'homme et des peuples
+Déclaration universelle de 1948|Texte de l'ONU proclamant des droits pour tous les êtres humains
+Pacte sur les droits civils et politiques|Traité de l'ONU de 1966 protégeant notamment la vie et le procès équitable
+Droits de première génération|Droits civils et politiques, opposables à l'État
+Droits de deuxième génération|Droits économiques, sociaux et culturels, exigeant une action de l'État
+Droits de troisième génération|Droits de solidarité, comme la paix, le développement et l'environnement sain
+Procès équitable|Droit d'être jugé par un tribunal indépendant, dans un délai raisonnable
+État d'urgence|Régime de crise étendant temporairement les pouvoirs de police
+État de siège|Régime de crise transférant des pouvoirs à l'autorité militaire
+Dérogation|Faculté de suspendre certains droits en cas de danger public exceptionnel
+@speciaux|L3
+Vente|Contrat transférant la propriété d'une chose contre un prix
+Échange|Contrat où les parties se donnent réciproquement une chose pour une autre
+Prêt de consommation|Contrat où l'emprunteur rend une chose de même espèce et qualité
+Contrat d'entreprise|Convention par laquelle une personne réalise un ouvrage de façon indépendante contre un prix
+Sous-traitance|Opération confiant à un autre l'exécution d'une partie du marché
+Sous-location|Contrat par lequel le locataire donne à son tour la chose en jouissance
+Obligation de délivrance|Devoir du vendeur de mettre la chose à la disposition de l'acheteur
+Garantie d'éviction|Protection de l'acheteur contre les troubles de droit venant du vendeur ou d'un tiers
+Obligation de conseil|Devoir du professionnel d'orienter le choix de son client
+Vente à réméré|Contrat permettant au vendeur de reprendre la chose en remboursant le prix
+Vente en l'état futur d'achèvement|Contrat portant sur un immeuble à construire
+Clause de réserve de propriété|Stipulation retardant le transfert jusqu'au complet paiement
+Viager|Contrat où le prix consiste en une rente versée jusqu'au décès du vendeur
+Crédit-bail|Location assortie d'une option d'achat au terme
+Séquestre|Remise d'une chose litigieuse à un tiers jusqu'à la décision
+Assurance|Contrat par lequel, contre une prime, une partie promet une prestation si un risque se réalise
+Franchise|Contrat autorisant à exploiter une marque et un savoir-faire contre redevance
+Mandat apparent|Situation où un tiers a pu légitimement croire aux pouvoirs de l'intermédiaire
+Promesse synallagmatique|Avant-contrat où chacun s'engage définitivement à conclure
+Transfert des risques|Règle désignant qui supporte la perte fortuite de la chose
+@suretes|M
+Sûreté personnelle|Garantie résultant de l'engagement d'une autre personne aux côtés du débiteur
+Sûreté réelle|Garantie résultant de l'affectation d'un bien au paiement
+Cautionnement|Contrat par lequel un tiers promet au créancier de payer si le débiteur ne le fait pas
+Garantie autonome|Engagement de payer une somme à première demande, sans pouvoir opposer les exceptions de la dette de base
+Bénéfice de discussion|Droit d'exiger que le créancier poursuive d'abord les biens du débiteur
+Bénéfice de division|Droit d'exiger que le créancier partage ses poursuites entre les garants
+Caractère accessoire|Dépendance de la garantie à l'égard de la dette garantie
+Nantissement|Garantie portant sur un meuble incorporel, comme des parts sociales
+Privilège|Droit d'être payé avant les autres, accordé par la loi en raison de la nature de la créance
+Droit de préférence|Avantage d'être payé avant d'autres sur le prix du bien
+Droit de suite|Avantage permettant de saisir le bien en quelque main qu'il passe
+Créancier chirographaire|Celui qui ne dispose d'aucune garantie particulière
+Mainlevée|Acte mettant fin aux effets d'une garantie ou d'une saisie
+Purge|Procédure libérant l'immeuble acquis des inscriptions qui le grèvent
+Radiation|Suppression d'une inscription au registre
+Rang|Ordre de paiement entre ceux qui ont une garantie sur le même bien
+Pacte commissoire|Clause attribuant au créancier impayé le bien donné en garantie
+Fiducie-sûreté|Transfert d'une propriété ou d'une somme à titre de garantie
+Agent des sûretés|Personne qui gère les garanties pour le compte de plusieurs créanciers
+Contre-garantie|Engagement couvrant celui qui a lui-même garanti la dette
+Lettre d'intention|Document par lequel une société promet de soutenir sa filiale face au créancier
+@collectives|M
+Cessation des paiements|Impossibilité de faire face au passif exigible avec l'actif disponible
+Conciliation|Procédure amiable et confidentielle ouverte avant que l'entreprise soit en défaut
+Règlement préventif|Procédure destinée à éviter le défaut grâce à un accord négocié sous contrôle du juge
+Redressement judiciaire|Procédure visant à sauver l'entreprise en défaut par un accord avec ses créanciers
+Liquidation des biens|Procédure visant à réaliser l'actif pour apurer le passif, l'entreprise étant perdue
+Concordat|Accord entre le débiteur et ses créanciers sur des délais et des remises
+Syndic|Organe représentant les créanciers et assistant ou remplaçant le débiteur
+Juge-commissaire|Magistrat qui veille au déroulement rapide de la procédure
+Masse des créanciers|Groupement réunissant ceux dont le droit est né avant le jugement d'ouverture
+Période suspecte|Temps séparant le défaut du jugement d'ouverture, où certains actes peuvent être annulés
+Suspension des poursuites|Interdiction faite aux créanciers antérieurs d'agir individuellement
+Production des créances|Déclaration faite par chacun de ce qui lui est dû
+Inopposabilité de droit|Sanction automatique frappant certains actes anormaux passés avant le jugement
+Dessaisissement du débiteur|Perte par le chef d'entreprise de l'administration de ses biens
+Continuation des contrats en cours|Poursuite des conventions utiles malgré le jugement
+Comblement du passif|Condamnation du dirigeant fautif à supporter les dettes de la société
+Faillite personnelle|Sanction interdisant de diriger ou d'exercer le commerce
+Banqueroute|Infraction du commerçant ayant provoqué ou aggravé sa ruine par des agissements frauduleux
+Plan de cession|Transmission de l'entreprise à un repreneur pour sauver activité et emplois
+Clôture pour insuffisance d'actif|Fin de la procédure lorsqu'il ne reste plus rien à distribuer
+Revendication|Demande du propriétaire de reprendre son bien resté chez le débiteur
+Passif|Ensemble des dettes de l'entreprise
+@arbitrage|M
+Clause compromissoire|Accord inséré dans un contrat pour soumettre à l'arbitrage les litiges futurs
+Compromis d'arbitrage|Accord soumettant à des arbitres un litige déjà né
+Arbitrage ad hoc|Procédure organisée par les parties elles-mêmes, sans centre permanent
+Arbitrage institutionnel|Procédure administrée par un centre permanent selon son règlement
+Sentence arbitrale|Décision par laquelle les arbitres tranchent le litige
+Compétence-compétence|Principe permettant à l'arbitre de statuer sur son propre pouvoir de juger
+Autonomie de la convention d'arbitrage|Principe selon lequel la nullité du contrat principal n'atteint pas l'accord de recourir aux arbitres
+Amiable compositeur|Arbitre autorisé par les parties à statuer en équité
+Recours en annulation|Voie ouverte contre la décision des arbitres devant le juge étatique
+Obligation de révélation|Devoir de l'arbitre de signaler toute circonstance pouvant faire douter de son indépendance
+Siège de l'arbitrage|Lieu juridique de la procédure, qui détermine notamment le juge d'appui
+Juge d'appui|Magistrat étatique aidant à constituer le tribunal des arbitres en cas de difficulté
+Tiers financeur|Personne extérieure qui prend en charge les frais du procès contre une part du gain
+Règlement CNUDCI|Règles de procédure proposées par une commission des Nations unies
+Convention de New York de 1958|Traité facilitant la reconnaissance des décisions d'arbitres étrangers
+CIRDI|Centre réglant les différends entre États et investisseurs étrangers
+Arbitrabilité|Aptitude d'un litige à être soumis à des arbitres
+Tribunal arbitral|Formation d'une ou plusieurs personnes privées chargée de juger
+@dip|M
+Conflit de lois|Situation où les règles de plusieurs États peuvent s'appliquer à un même rapport privé
+Conflit de juridictions|Question de savoir quel État a ses tribunaux compétents pour un litige international
+Élément d'extranéité|Donnée rattachant une situation à un pays étranger
+Règle de conflit|Norme désignant l'État dont le droit s'applique
+Rattachement|Critère reliant la situation à un pays, comme la nationalité ou le domicile
+Qualification|Classement d'une situation dans une catégorie juridique
+Renvoi|Mécanisme où le droit étranger désigné attribue lui-même compétence à un autre droit
+Loi de police|Règle si importante qu'elle s'applique quel que soit le droit désigné
+Exception d'ordre public international|Mécanisme écartant le droit étranger contraire aux valeurs essentielles du for
+Fraude à la loi|Modification volontaire du critère de rattachement pour échapper à une règle
+Conflit mobile|Difficulté née du déplacement dans le temps du critère de rattachement
+Question préalable|Point à résoudre avant de trancher la question principale
+Lex rei sitae|Loi du lieu où se trouve le bien
+Lex loci delicti|Loi du lieu où le dommage a été causé
+Loi d'autonomie|Droit choisi par les parties pour régir leur contrat
+Statut personnel|Ensemble des règles touchant l'état et la capacité de l'individu
+Nationalité|Lien juridique et politique unissant un individu à un État
+Jus sanguinis|Attribution de la nationalité par la filiation
+Jus soli|Attribution de la nationalité par le lieu de naissance
+Naturalisation|Octroi de la nationalité par décision de l'autorité publique, sur demande
+Clause attributive de juridiction|Stipulation désignant le tribunal compétent
+Forum shopping|Fait de choisir le tribunal étranger le plus favorable à ses intérêts
+@intellectuelle|M
+Droit d'auteur|Protection des œuvres de l'esprit originales
+Brevet|Titre donnant un monopole temporaire sur une invention
+Marque|Signe distinguant les produits ou services d'une entreprise
+Dessin ou modèle|Protection de l'apparence d'un produit
+Indication géographique|Signe liant la qualité d'un produit à son lieu d'origine
+Droit moral|Prérogatives liant l'œuvre à son créateur : nom, respect, divulgation
+Droit patrimonial de l'auteur|Prérogatives permettant de tirer un revenu de l'œuvre
+Originalité|Empreinte de la personnalité du créateur, condition de la protection
+Nouveauté|Absence de l'invention dans l'état de la technique
+Activité inventive|Caractère de ce qui ne découle pas de façon évidente de la technique connue
+Contrefaçon|Atteinte au monopole du titulaire
+Licence|Autorisation d'exploiter donnée par le titulaire sans céder son droit
+Domaine public en propriété intellectuelle|État d'une création devenue libre d'utilisation à la fin de la protection
+Droits voisins|Protection des artistes-interprètes et des producteurs
+Copie privée|Reproduction permise pour l'usage personnel
+OAPI|Organisation africaine délivrant des titres valables dans tous ses États membres, à Yaoundé
+Accord de Bangui|Texte commun régissant les titres dans l'espace de l'organisation de Yaoundé
+OMPI|Agence des Nations unies consacrée aux créations et inventions
+BURIDA|Organisme ivoirien de gestion collective des droits des créateurs
+Savoir-faire|Ensemble d'informations techniques secrètes et utiles, non brevetées
+Épuisement du droit|Règle empêchant le titulaire de contrôler la revente d'un produit déjà commercialisé avec son accord
+@numerique|M
+Donnée à caractère personnel|Information permettant d'identifier directement ou non un individu
+Traitement|Toute opération portant sur des informations : collecte, conservation, diffusion
+Responsable du traitement|Celui qui décide des buts et des moyens de l'utilisation des informations
+Sous-traitant|Celui qui utilise les informations pour le compte d'un autre
+Consentement|Accord libre, éclairé et spécifique de l'intéressé
+Finalité|But déterminé et légitime pour lequel les informations sont recueillies
+Minimisation|Principe limitant la collecte à ce qui est nécessaire
+Donnée sensible|Information touchant à la santé, aux opinions ou à la religion
+Droit d'accès|Faculté de connaître les informations détenues sur soi
+Droit d'opposition|Faculté de refuser l'utilisation de ses informations
+Anonymisation|Procédé empêchant définitivement de relier l'information à une personne
+Chiffrement|Transformation d'un message pour le rendre illisible sans clé
+Signature électronique|Procédé fiable d'identification liant un signataire à un document dématérialisé
+Hameçonnage|Message trompeur imitant un organisme connu pour voler des informations
+Rançongiciel|Programme bloquant les fichiers jusqu'au paiement d'une somme
+Accès frauduleux|Fait de s'introduire sans droit dans un système informatique
+Hébergeur|Celui qui stocke des contenus fournis par des utilisateurs
+Neutralité du Net|Principe interdisant de favoriser ou de ralentir certains contenus
+Contrat intelligent|Programme exécutant automatiquement des engagements sur une chaîne de blocs
+Logiciel libre|Programme dont la licence permet d'étudier, modifier et redistribuer le code
+@bancaire|M
+Établissement de crédit|Organisme habilité à recevoir des dépôts et à prêter
+BCEAO|Institution émettant la monnaie des États de l'UEMOA, à Dakar
+Commission bancaire|Organe surveillant les banques de l'UEMOA
+Compte courant|Convention fondant les opérations réciproques dans un solde unique
+Découvert|Solde débiteur toléré par le banquier
+Ouverture de crédit|Engagement de tenir des fonds à disposition pendant un temps
+Virement|Transfert de fonds d'un compte à un autre par simple écriture
+Prélèvement|Paiement déclenché par le créancier avec l'accord du débiteur
+Secret bancaire|Devoir de ne pas révéler les informations relatives au client
+Devoir de mise en garde|Obligation d'alerter l'emprunteur non averti sur le risque d'endettement excessif
+Affacturage|Transfert de factures à un établissement qui les paie et en assure le recouvrement
+Escompte|Paiement anticipé d'un effet non échu contre rémunération
+Crédit documentaire|Engagement du banquier de payer le vendeur contre remise des papiers prévus, en commerce international
+Taux d'usure|Plafond légal au-delà duquel l'intérêt d'un prêt est interdit
+TEG|Coût total du prêt, intérêts et frais compris
+Blanchiment|Opération donnant une apparence légale à des fonds d'origine criminelle
+Déclaration de soupçon|Signalement d'une opération douteuse à la cellule spécialisée
+Monnaie électronique|Valeur stockée sous forme numérique, représentant une créance sur l'émetteur
+Microfinance|Services financiers destinés aux personnes exclues des banques classiques
+BRVM|Bourse commune aux pays de l'UEMOA, à Abidjan
+@publique|M
+Marché public|Contrat conclu à titre onéreux par une personne publique pour ses besoins en travaux, fournitures ou services
+Autorité contractante|Personne publique qui passe la commande
+Appel d'offres ouvert|Procédure où tout candidat peut soumissionner|ao
+Appel d'offres restreint|Procédure où seuls les candidats présélectionnés peuvent soumissionner|ao
+Gré à gré|Attribution directe sans mise en concurrence
+Partenariat public-privé|Contrat de longue durée confiant à un opérateur le financement, la réalisation et l'exploitation d'un ouvrage
+Cahier des charges|Document décrivant les besoins et les conditions d'exécution
+Soumissionnaire|Candidat qui présente une offre
+Offre économiquement la plus avantageuse|Critère combinant prix et qualité
+Fractionnement|Division artificielle d'une commande pour échapper à la concurrence
+Avenant|Acte modifiant un contrat en cours d'exécution
+Garantie de bonne exécution|Sûreté fournie par le titulaire pour couvrir ses manquements
+Réception des travaux|Acte par lequel le maître d'ouvrage accepte l'ouvrage
+Pénalités de retard|Sommes dues par le titulaire qui dépasse les délais
+Maître d'ouvrage|Personne pour laquelle l'ouvrage est construit
+Maître d'œuvre|Professionnel qui conçoit l'ouvrage et en dirige la construction
+Égalité des candidats|Principe imposant les mêmes informations et chances à tous
+Transparence des procédures|Principe imposant publicité et règles connues d'avance
+Résiliation pour motif d'intérêt général|Pouvoir de mettre fin au contrat sans faute du titulaire, contre indemnité
+Révision des prix|Mécanisme adaptant la rémunération aux variations économiques

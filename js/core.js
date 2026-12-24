@@ -55,9 +55,10 @@
 
   /* ---------- Questions ---------- */
   async function chargerQuestions() {
-    const txt = await (await fetch('data/questions.json')).text();
-    const empreinte = b64.ecrire(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)));
+    const [txt, lex] = await Promise.all(['data/questions.json', 'data/lexique.json'].map(async (f) => (await fetch(f)).text()));
+    const empreinte = b64.ecrire(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt + lex)));
     const j = JSON.parse(txt), mes = (await DB.lire('mesqcm')) || []; // questions tirées des cours importés
+    j.questions.push(...Moteur.notions(JSON.parse(lex)));
     if ((await DB.lire('empreinte')) !== empreinte) {
       await DB.tx(['questions', 'kv'], 'readwrite', async (s, a) => {
         await a(s('questions').clear());
@@ -65,27 +66,53 @@
         s('kv').put({ cle: 'empreinte', v: empreinte });
       });
     }
-    if (mes.length) { j.matieres.push({ id: 'moi', nom: 'Mes cours' }); j.questions.push(...mes); }
+    if (mes.length) { j.matieres.push({ id: 'moi', nom: 'Mes cours', niveau: 'T' }); j.questions.push(...mes); }
     await DB.tx(['questions', 'kv'], 'readwrite', async (s) => { for (const q of mes) s('questions').put(q); s('kv').put({ cle: 'matieres', v: j.matieres }); });
     return j;
   }
-  /* Priorité : erreurs à revoir, puis questions jamais vues, puis les plus anciennes. */
-  async function choisir(matieres = [], n = 1, exclure = []) {
-    let qs = await DB.all('questions');
-    if (!qs.length) { await chargerQuestions(); qs = await DB.all('questions'); }
-    const prog = Object.fromEntries((await DB.all('progres')).map((p) => [p.qid, p]));
-    const t = Date.now();
-    let lot = qs.filter((q) => !matieres.length || matieres.includes(q.matiere));
-    if (!lot.length) lot = qs;
-    const frais = lot.filter((q) => !exclure.includes(q.id));
-    if (frais.length) lot = frais;
-    const rang = (q) => { const p = prog[q.id]; return !p ? 1 : p.due <= t ? 0 : 2 + (p.due - t) / JOUR; };
-    return melanger(lot).map((q) => [rang(q), q]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+  /* Retrouve une question par son identifiant ; une notion est recomposée à l'identique. */
+  function retrouver(id, tous) {
+    const q = tous.find((x) => x.id === Moteur.socle(id));
+    return q && (q.n ? Moteur.composer(q, tous, id) : q);
+  }
+  const question = async (id) => retrouver(id, await DB.all('questions'));
+
+  /* ---------- Le tirage ----------
+     1. La classe : L1, L2, L3 ou Master, plus les matières communes (latin, vocabulaire…). « Concours » ouvre tout.
+     2. Les ratés : dès qu'une question ratée est à revoir, elle a une chance sur deux de tomber.
+     3. Sinon une matière au hasard, puis une notion au hasard, surtout parmi celles jamais vues ou à revoir. */
+  const classe = (niveau) => (/^(L[123]|M)/.exec(niveau || '') || [''])[0];
+  const deMaClasse = (q, c) => !c || !['L1', 'L2', 'L3', 'M'].includes(q.niveau) || q.niveau === c;
+  function auSort(l) { let x = Math.random() * l.reduce((s, y) => s + y[0], 0); for (const [p, v] of l) if ((x -= p) < 0) return v; return l[l.length - 1][1]; }
+  async function choisir(matieres = [], n = 1, exclure = [], courtes = false) {
+    let tous = await DB.all('questions');
+    if (!tous.length) { await chargerQuestions(); tous = await DB.all('questions'); }
+    const prog = Object.fromEntries((await DB.all('progres')).map((p) => [p.qid, p])), t = Date.now(), c = classe((await DB.lire('profil'))?.niveau);
+    let lot = tous.filter((q) => (matieres.length ? matieres.includes(q.matiere) : deMaClasse(q, c)));
+    if (!lot.length) lot = tous;
+    const non = new Set(exclure.map(Moteur.socle)), choisies = [];
+    const rate = (q) => { const p = prog[q.id]; return p && !p.dernier && p.due <= t; };
+    const poids = (q) => { const p = prog[q.id]; return !p ? 6 : p.due <= t ? 8 : 1; };
+    const ratees = melanger((matieres.length ? lot : tous).filter(rate)), parMatiere = {};
+    for (const q of lot) (parMatiere[q.matiere] ||= []).push(q);
+    while (choisies.length < n) {
+      let q, i = ratees.findIndex((x) => !non.has(x.id));
+      if (i >= 0 && Math.random() < .5) q = ratees[i];
+      else {
+        const ms = Object.entries(parMatiere).map(([m, l]) => [m, l.filter((x) => !non.has(x.id))]).filter(([, l]) => l.length);
+        if (!ms.length) { if (!choisies.length) choisies.push(lot[Math.floor(Math.random() * lot.length)]); break; }
+        const l = auSort(ms.map(([, l]) => [l[0].niveau === c ? 3 : 1, l])); // sa classe passe avant les matières communes
+        q = auSort(l.map((x) => [poids(x), x]));
+      }
+      non.add(q.id); choisies.push(q);
+    }
+    return choisies.map((q) => Moteur.varier(q, tous, courtes));
   }
 
   /* ---------- Réponses, XP, série ---------- */
   const DELAIS = [10 * MIN, JOUR, 3 * JOUR, 7 * JOUR, 21 * JOUR];
   function repondre({ qid, juste, source, jeton }) {
+    const socle = Moteur.socle(qid); // on mémorise la notion, quelle que soit la forme de la question
     const id = jeton || `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     return DB.tx(['kv', 'reponses', 'progres'], 'readwrite', async (s, a) => {
       const stats = { ...STATS, ...(await a(s('kv').get('stats')))?.v };
@@ -97,7 +124,7 @@
       stats.record = Math.max(stats.record, stats.serie);
       stats.xp += gain; stats.total++; stats.justes += juste ? 1 : 0;
       stats.jours = { ...stats.jours, [j]: (stats.jours[j] || 0) + 1 };
-      const p = (await a(s('progres').get(qid))) || { qid, boite: 0, vues: 0, justes: 0 };
+      const p = (await a(s('progres').get(socle))) || { qid: socle, boite: 0, vues: 0, justes: 0 };
       p.boite = juste ? Math.min(p.boite + 1, 4) : 0;
       p.vues++; p.justes += juste ? 1 : 0; p.dernier = juste; p.due = Date.now() + DELAIS[p.boite];
       s('progres').put(p);
@@ -178,8 +205,8 @@
     });
     if (etat === 'envoyee') {
       const recentes = await DB.lire('recentes', []);
-      const [q] = await choisir(premium ? n.matieres : [], 1, recentes);
-      await DB.ecrire('recentes', [q.id, ...recentes].slice(0, 12));
+      const [q] = await choisir(premium ? n.matieres : [], 1, recentes, true);
+      await DB.ecrire('recentes', [q.id, ...recentes].slice(0, 40));
       await afficherQuestion(reg, q);
     } else if (etat === 'quota' && source === 'push') {
       // Un push reçu doit toujours afficher quelque chose, sinon le navigateur coupe l'abonnement.
@@ -235,7 +262,7 @@
   self.Core = {
     MIN, JOUR, XP_JUSTE, b64, cleJour, melanger, court, image, lien, boutonsPossibles,
     appareil, messageLicence, verifierCode, activer, licence,
-    chargerQuestions, choisir, repondre, stats,
+    chargerQuestions, choisir, retrouver, question, classe, deMaClasse, repondre, stats,
     notifs, regler, intervalle, calculerProchaine, quotaAtteint, notifier, tic, synchroniserRelais,
     texteDefi, lienWhatsApp,
   };

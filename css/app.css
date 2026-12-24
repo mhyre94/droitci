@@ -233,3 +233,5 @@ main.entre > *, main.entre .col > * { animation: bulle .55s cubic-bezier(.25, 1.
   .double #haut { max-width: 1140px; } .double main { max-width: 1140px; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.lexique > div { content-visibility: auto; contain-intrinsic-size: auto 90px; }

@@ -41,7 +41,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   const push = () => sw.evaluate(async () => { let f; const e = new Event('push'); e.waitUntil = (x) => { f = x; }; self.dispatchEvent(e); await f; });
 
   let n; for (let i = 0; i < 40 && !n; i++) { [n] = await affichees(); await p.waitForTimeout(100); } assert.deepEqual(n.actions, ['A', 'B']); assert.match(n.body, /\nA\. .+\nB\. /); ok('notification avec boutons A et B');
-  const bonne = async (n) => { const q = await sw.evaluate((id) => DB.get('questions', id), n.data.qid); return n.data.choix.A === q.bonne ? 'A' : 'B'; };
+  const bonne = async (n) => { const q = await sw.evaluate((id) => Core.question(id), n.data.qid); return n.data.choix.A === q.bonne ? 'A' : 'B'; };
   let L = await bonne(n); await toucher(L);
   let st = await lire('stats'); assert.equal(st.xp, 10); assert.equal(st.serie, 1);
   [n] = await affichees(); assert.equal(n.title, '✅ Exact ! +10 XP | Série : 1 jour'); ok('bonne réponse sans ouvrir l\'app');
@@ -79,7 +79,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   // Écrans
   await aller('#/'); await cap('03-accueil', true);
   await p.click('.qcm .opt >> nth=0'); await p.waitForSelector('.verdict'); await cap('04-reponse');
-  for (const [h, t] of [['#/', 'Étape 1 sur 7'], ['#/fiches', 'Révision express'], ['#/methodo', 'Méthodologie'], ['#/methodo/cas-pratique', 'Yao'], ['#/lexique', 'Pourvoi'], ['#/quiz', 'Examens blancs'], ['#/notifs', 'Horaires'], ['#/premium', '500 FCFA'], ['#/profil', 'Changer de téléphone'], ['#/historique', 'Dernières réponses'], ['#/ecrire', 'Contenu'], ['#/fiche/mariage', 'Régimes matrimoniaux']]) {
+  for (const [h, t] of [['#/', 'Étape 1 sur 7'], ['#/fiches', 'Révision express'], ['#/methodo', 'Méthodologie'], ['#/methodo/cas-pratique', 'Yao'], ['#/lexique', 'Racines grecques'], ['#/quiz', 'Examens blancs'], ['#/notifs', 'Horaires'], ['#/premium', '500 FCFA'], ['#/profil', 'Changer de téléphone'], ['#/historique', 'Dernières réponses'], ['#/ecrire', 'Contenu'], ['#/fiche/mariage', 'Régimes matrimoniaux']]) {
     await aller(h); assert.ok((await p.textContent('#vue')).includes(t), h);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'débordement ' + h);
     await p.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth), null, { timeout: 5000 });
@@ -135,6 +135,23 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   if (CLE) { await p2.goto(base + '#/premium'); await p2.waitForSelector('text=Ton accès Premium est actif'); } await p2.waitForFunction(async () => (await DB.all('questions')).some((q) => q.id === 'moi-sauv-0')); await ctx2.close(); await p.evaluate(() => DB.ecrire('mesqcm', [])); ok('sauvegarde chiffrée, restaurée ailleurs');
 
   // Défi ouvert par un ami sans compte
+  // Le tirage : la classe de l'étudiant, toutes ses matières, et les ratés qui reviennent.
+  const tir = await p.evaluate(async () => {
+    const avant = await DB.lire('profil'), bilan = {}, prog = await DB.all('progres'); for (const x of prog) await DB.del('progres', x.qid);
+    for (const [niveau, c] of [['L1 Droit', 'L1'], ['L2 Droit', 'L2'], ['L3 Droit', 'L3'], ['Master', 'M'], ['Concours', '']]) {
+      await DB.ecrire('profil', { ...avant, niveau }); const qs = await Core.choisir([], 300);
+      bilan[niveau] = { hors: qs.filter((q) => c && !['T', 'perso', c].includes(q.niveau)).length, classe: qs.filter((q) => q.niveau === c).length, matieres: new Set(qs.map((q) => q.matiere)).size, doubles: qs.length - new Set(qs.map((q) => Moteur.socle(q.id))).size };
+    }
+    await DB.ecrire('profil', { ...avant, niveau: 'L1 Droit' });
+    await Core.repondre({ qid: 'consti-n-etat-unitaire.3.abc', juste: false, source: 'quiz' }); const p1 = await DB.get('progres', 'consti-n-etat-unitaire'); await DB.put('progres', { ...p1, due: 0 });
+    let rate = 0, formes = new Set(); for (let i = 0; i < 40; i++) { const [q] = await Core.choisir([], 1); if (Moteur.socle(q.id) === 'consti-n-etat-unitaire') { rate++; formes.add(q.id); } }
+    const meme = JSON.stringify(await Core.question('voc-dol.4.k3f')) === JSON.stringify(await Core.question('voc-dol.4.k3f'));
+    await DB.del('progres', 'consti-n-etat-unitaire'); for (const x of prog) await DB.put('progres', x); await DB.ecrire('profil', avant); return { bilan, rate, formes: formes.size, meme };
+  });
+  for (const [n, x] of Object.entries(tir.bilan)) { assert.equal(x.hors, 0, n); assert.equal(x.doubles, 0, n); assert.ok(x.matieres >= 12, n + ' ' + x.matieres); if (n !== 'Concours') assert.ok(x.classe > 100, n + ' ' + x.classe); }
+  assert.ok(tir.rate >= 8 && tir.formes >= 5 && tir.meme, JSON.stringify(tir)); ok('tirage au sort par classe, ratés plus fréquents, questions toujours différentes');
+  await aller('#/lexique'); await p.fill('[data-i=chercheMot]', ''); for (const [v, t] of [['adages', 'Tu patere legem'], ['grecs', 'oligos'], ['termes', 'Concordat'], ['anglais', 'Lease'], ['dates', '1993']]) { await p.click(`[data-a=filtreMot][data-v=${v}]`); await p.waitForFunction((x) => document.querySelector('#res').textContent.includes(x), t); } await p.click('[data-a=filtreMot][data-v=""]'); ok('lexique : latin, grec, termes, anglais, dates');
+
   // Cours importé (.docx fabriqué ici) : définitions repérées, QCM gardés, supprimés avec la fiche.
   const docx = (() => { const zlib = require('zlib'), par = ["Usufruit : droit d'utiliser un bien et d'en percevoir les revenus.", 'Nue-propriété : droit de disposer d\'un bien sans pouvoir s\'en servir.', 'Le dol est une manœuvre destinée à tromper le cocontractant.', 'Servitude – charge imposée à un immeuble au profit d\'un autre immeuble.', 'Une phrase sans définition.'];
     const nom = Buffer.from('word/document.xml'), brut = Buffer.from(`<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${par.map((t) => `<w:p><w:r><w:t>${t}</w:t></w:r></w:p>`).join('')}</w:body></w:document>`), z = zlib.deflateRawSync(brut);
@@ -153,6 +170,6 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   if (CAP) { await p.emulateMedia({ colorScheme: 'light' }); await aller('#/profil'); await p.click('[data-a=theme][data-v=light]'); await aller('#/'); await p.waitForTimeout(3500); await cap('08-clair', true); await aller('#/profil'); await p.click('[data-a=theme][data-v=dark]'); await aller('#/'); await p.waitForTimeout(800); await p.setViewportSize({ width: 1280, height: 800 }); await cap('09-ordinateur'); await p.setViewportSize({ width: 390, height: 844 }); }
   // Vrai hors-ligne : serveur éteint
   assert.deepEqual(erreurs, []); serveur.closeAllConnections(); await new Promise((r) => serveur.close(r));
-  await p.goto(base + '#/lexique'); await p.reload(); await p.waitForSelector('text=Lexique et adages'); await aller('#/fiche/mariage'); await p.waitForSelector('text=Régimes matrimoniaux'); ok('hors-ligne, serveur éteint');
+  await p.goto(base + '#/lexique'); await p.reload(); await p.waitForSelector('h1:has-text("Lexique")'); await aller('#/fiche/mariage'); await p.waitForSelector('text=Régimes matrimoniaux'); ok('hors-ligne, serveur éteint');
   await b.close(); console.log('app : OK');
 })().catch((e) => { console.error(e.stack, globalThis.__e); process.exit(1); });

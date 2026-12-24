@@ -1,0 +1,312 @@
+@latin  latin|traduction|explication|groupes
+Abusus|Droit de disposer|L'un des trois attributs de la propriété, avec l'usus et le fructus.
+Ab irato|Sous l'effet de la colère|Se dit d'un acte, comme un testament, fait dans un mouvement de colère.
+Ad litteram|À la lettre|On cite ou on applique le texte mot pour mot.|lettre
+Ad probationem|Pour la preuve|Forme exigée pour prouver l'acte, pas pour sa validité.
+Ad validitatem|Pour la validité|Forme exigée à peine de nullité de l'acte.|valid
+Ad solemnitatem|Pour la solennité|Forme sans laquelle l'acte n'est pas valable.|valid
+Ad valorem|Selon la valeur|Se dit d'un droit ou d'une taxe calculé en proportion de la valeur du bien.
+Ad nutum|Sur un signe de tête|Révocation possible à tout moment, sans motif.
+A contrario|Par la raison opposée|Raisonnement qui déduit l'inverse pour le cas inverse.
+A fortiori|À plus forte raison|Raisonnement qui étend la règle à un cas où elle se justifie encore plus.
+A pari|À égalité de raison|Raisonnement par analogie.
+A posteriori|À partir de ce qui vient après|Contrôle ou jugement fait après coup.
+A priori|À partir de ce qui vient avant|Contrôle ou jugement fait avant l'application.
+De commodo et incommodo|Au sujet des avantages et des inconvénients|Enquête administrative menée avant certains projets.
+De cujus|Celui dont on règle la succession|Abrégé de « is de cujus successione agitur ». Désigne le défunt.
+De facto|En fait|S'oppose à de jure.
+De jure|En droit|S'oppose à de facto.
+De lege ferenda|Selon la loi à faire|On raisonne sur ce que la loi devrait être.
+De lege lata|Selon la loi existante|On raisonne sur le droit en vigueur.
+Erratum|Erreur à corriger|Signale une faute d'impression rectifiée. Au pluriel : errata.
+Expressis verbis|En termes exprès|Le texte le dit clairement.|lettre
+Fructus|Droit de percevoir les fruits|Attribut de la propriété qui permet, par exemple, de toucher les loyers.
+Ibidem|Au même endroit|Dans une note, renvoie à l'ouvrage et à la page déjà cités.|cite
+Idem|La même chose|Évite de répéter une mention.|cite
+Imperium|Pouvoir de commandement|Pouvoir du juge ou de l'autorité de donner des ordres.
+Jurisdictio|Pouvoir de dire le droit|Mission du juge de trancher le litige.
+In casu|Dans le cas présent|On revient aux faits de l'espèce.|concret
+In extenso|En entier|Texte reproduit intégralement.
+In fine|À la fin|Renvoie à la fin d'un article ou d'un paragraphe.
+In limine|Au seuil, dès le début|Se dit de ce qui doit être soulevé avant tout débat.|limine
+In personam|Contre la personne|Action dirigée contre un débiteur déterminé.
+In rem|Contre la chose|Action portant sur un bien.
+Infra|Ci-dessous|Renvoie à la suite du texte.
+Supra|Ci-dessus|Renvoie à ce qui précède dans le texte.
+Jus gentium|Droit des gens|À Rome, droit applicable aux rapports avec les étrangers ; ancêtre du droit international.
+Jus privatum|Droit privé|Droit des rapports entre particuliers.
+Jus publicum|Droit public|Droit de l'organisation de l'État.
+Jus ad bellum|Droit de recourir à la guerre|Règles sur l'usage de la force entre États.
+Jus in bello|Droit applicable pendant la guerre|Autre nom du droit international humanitaire.
+Lato sensu|Au sens large|S'oppose à stricto sensu.
+Stricto sensu|Au sens étroit|S'oppose à lato sensu.
+Lex causae|Loi applicable au fond du litige|Notion de droit international privé.
+Lex contractus|Loi du contrat|Droit qui régit la convention internationale.
+Lex mercatoria|Loi des marchands|Usages du commerce international.
+Lex specialis derogat legi generali|La loi spéciale déroge à la loi générale|En cas de conflit, on applique le texte le plus précis.|special
+Opere citato|Dans l'ouvrage cité|Abrégé en « op. cit. » dans les notes.|cite
+Opinio juris|Conviction que c'est obligatoire|Élément psychologique de la coutume.
+Ratione loci|En raison du lieu|Qualifie la compétence territoriale.
+Ratione materiae|En raison de la matière|Compétence selon la nature de l'affaire.
+Ratione personae|En raison de la personne|Compétence selon la qualité des parties.|personae
+Ratione temporis|En raison du temps|Applicabilité d'un texte selon sa date.
+Referendum|Ce qui doit être soumis|Vote direct du peuple sur une question.
+Sine die|Sans date fixée|Audience ou réunion renvoyée sans jour précis.
+Sine qua non|Sans laquelle non|Condition indispensable.
+Sui generis|De son propre genre|Se dit d'une situation qui n'entre dans aucune catégorie connue.
+Summa divisio|Division principale|Par exemple, la distinction entre personnes et choses.
+Us|Usages|Dans l'expression « les us et coutumes ».|us
+Usus|Droit d'utiliser|Attribut de la propriété qui permet de se servir de la chose.|us
+Ultra petita|Au-delà de ce qui est demandé|Le juge ne doit pas accorder plus que la demande.
+Infra petita|En deçà de ce qui est demandé|Le juge oublie de statuer sur une demande.
+Ultra vires|Au-delà des pouvoirs|Acte dépassant les pouvoirs de son auteur, ou héritier tenu au-delà de l'actif.
+Intra vires|Dans la limite des forces|Héritier tenu des dettes seulement jusqu'à l'actif reçu.
+Vacatio legis|Vacance de la loi|Temps entre la publication d'une loi et son entrée en vigueur.
+Vade mecum|Viens avec moi|Guide pratique que l'on garde sur soi.
+Vice versa|Réciproquement|La formule vaut aussi dans l'autre sens.
+Post mortem|Après la mort|Se dit d'un effet postérieur au décès.
+Pro domo|Pour sa propre maison|Plaider pour sa propre cause.
+Pro rata temporis|En proportion du temps|Calcul selon la durée écoulée.
+Prorata|En proportion|Répartition selon la part de chacun.|prorata
+Quid|Qu'en est-il|Annonce une question à résoudre.
+Quitus|Il est quitte|Décharge donnée au dirigeant pour sa gestion.
+Quorum|Desquels|Nombre minimum de présents pour délibérer valablement.
+Reus|L'accusé, le défendeur|Celui contre qui on agit.
+Animus domini|Intention de se comporter en propriétaire|Élément moral de la possession.|animus
+Animus donandi|Intention de donner|Élément moral de la donation.|animus
+Animus necandi|Intention de tuer|Élément moral du meurtre.|animus
+Corpus|Élément matériel|Maîtrise physique de la chose dans la possession.
+Actus reus|Acte coupable|Élément matériel de l'infraction dans les pays de common law.
+Mens rea|Esprit coupable|Élément moral de l'infraction dans les pays de common law.
+Amicus curiae|Ami de la cour|Personne qui éclaire le juge sans être partie au procès.
+Casus belli|Cas de guerre|Acte de nature à déclencher un conflit.
+Damnum emergens|Perte éprouvée|Première composante du dommage réparable.
+Lucrum cessans|Gain manqué|Seconde composante du dommage réparable.
+Electa una via|Une voie étant choisie|La victime qui a choisi le juge civil ne peut en principe plus aller au pénal.
+Habeas corpus|Que tu aies ton corps|Garantie contre la détention arbitraire.
+Dare id est rem accipientis facere|Donner, c'est rendre celui qui reçoit propriétaire de la chose|Définit l'obligation de donner : transférer la propriété.
+Tu patere legem quam ipse fecisti|Subis la loi que tu as toi-même faite|L'autorité doit respecter ses propres règlements.
+Ubi societas, ibi jus|Là où il y a une société, il y a du droit|Toute vie en groupe suppose des règles.
+Verba volant, scripta manent|Les paroles s'envolent, les écrits restent|Rappelle l'intérêt de l'écrit comme preuve.
+Is fecit cui prodest|Le coupable est celui à qui le crime profite|Indice pour l'enquêteur, pas une preuve.
+Qui tacet consentire videtur|Qui ne dit mot consent|En droit des contrats, le silence ne vaut pourtant pas acceptation en principe.
+Cessante ratione legis cessat ipsa lex|Quand la raison de la loi cesse, la loi cesse|Maxime d'interprétation.
+Cujus regio, ejus religio|Tel prince, telle religion|Principe posé par la paix d'Augsbourg en 1555.
+Da mihi factum, dabo tibi jus|Donne-moi le fait, je te donnerai le droit|Partage des rôles entre parties et juge.|curia
+Exceptio est strictissimae interpretationis|L'exception est d'interprétation très stricte|On n'étend pas une exception au-delà de son texte.
+In pari causa turpitudinis cessat repetitio|À égalité de turpitude, pas de restitution|Complète nemo auditur.|turpi
+Lex retro non agit|La loi n'agit pas en arrière|Principe de non-rétroactivité.
+Mater semper certa est|La mère est toujours certaine|La maternité se prouve par l'accouchement.
+Nemo judex in causa sua|Nul n'est juge dans sa propre cause|Fondement de l'impartialité.
+Nemo potest cogi ad factum|Nul ne peut être contraint à accomplir un fait|L'inexécution se résout en dommages-intérêts.
+Par in parem non habet imperium|Un égal n'a pas de pouvoir sur son égal|Fonde l'immunité des États.
+Quieta non movere|Ne pas troubler ce qui est tranquille|Invite à ne pas remettre en cause une situation établie.
+Quod nullum est nullum producit effectum|Ce qui est nul ne produit aucun effet|Résume l'effet de la nullité.
+Reus in excipiendo fit actor|En invoquant une exception, le défendeur devient demandeur|Il doit alors prouver ce qu'il avance.
+Superficies solo cedit|La surface cède au sol|Les constructions appartiennent au propriétaire du terrain.
+Tempus regit actum|Le temps régit l'acte|Un acte reste soumis à la loi en vigueur le jour où il est passé.
+Solve et repete|Paie, puis réclame|On doit d'abord payer l'impôt avant de le contester.
+Vox populi, vox dei|Voix du peuple, voix de Dieu|L'opinion générale est présentée comme la vérité.
+Prior tempore, potior jure|Premier dans le temps, préféré en droit|Règle le conflit entre deux droits concurrents.
+Nemo dat quod non habet|Nul ne donne ce qu'il n'a pas|Sert dans la vente de la chose d'autrui.|plusjuris
+Ignorantia juris non excusat|L'ignorance du droit n'excuse pas|Voisine de nemo censetur ignorare legem.|ignore
+@grec  terme|racines|définition|groupes
+Anomie|a- (sans) + nomos (loi)|Absence ou effondrement des règles dans une société
+Autonomie|autos (soi-même) + nomos (loi)|Pouvoir de se donner ses propres règles
+Antinomie|anti (contre) + nomos (loi)|Contradiction entre deux règles
+Isonomie|isos (égal) + nomos (loi)|Égalité de tous devant la règle
+Hétéronomie|heteros (autre) + nomos (loi)|Fait de recevoir ses règles d'un autre
+Économie|oikos (maison) + nomos (loi)|À l'origine, art de bien administrer sa maison
+Démocratie|dêmos (peuple) + kratos (pouvoir)|Régime où le peuple gouverne
+Aristocratie|aristos (le meilleur) + kratos (pouvoir)|Régime où gouvernent les meilleurs ou les nobles
+Théocratie|theos (dieu) + kratos (pouvoir)|Régime où gouvernent les autorités religieuses
+Ploutocratie|ploutos (richesse) + kratos (pouvoir)|Régime où gouvernent les plus riches
+Gérontocratie|gerôn (vieillard) + kratos (pouvoir)|Régime où gouvernent les plus âgés
+Autocratie|autos (soi-même) + kratos (pouvoir)|Régime où un seul concentre une autorité sans limite|seul
+Ochlocratie|okhlos (foule) + kratos (pouvoir)|Régime dominé par la foule
+Technocratie|tekhnê (art, métier) + kratos (pouvoir)|Régime où dominent les experts
+Kleptocratie|kleptein (voler) + kratos (pouvoir)|Régime où les dirigeants pillent les biens publics
+Monarchie|monos (seul) + arkhein (commander)|Régime dirigé par un roi ou une reine|seul
+Oligarchie|oligos (peu nombreux) + arkhein (commander)|Régime où un petit groupe commande
+Anarchie|a- (sans) + arkhê (commandement)|Situation sans autorité
+Polyarchie|polus (nombreux) + arkhein (commander)|Régime où plusieurs groupes se partagent l'influence
+Hiérarchie|hieros (sacré) + arkhein (commander)|Organisation en rangs subordonnés les uns aux autres
+Politique|polis (cité)|Ce qui touche au gouvernement de la cité
+Démagogie|dêmos (peuple) + agein (conduire)|Art de flatter les foules pour gagner leur soutien
+Tyrannie|turannos (maître absolu)|Exercice cruel et illégitime de l'autorité|seul
+Despotisme|despotês (maître de maison)|Pouvoir absolu et arbitraire|seul
+Hégémonie|hêgemôn (chef, guide)|Domination d'un État sur les autres
+Autarcie|autos (soi-même) + arkein (suffire)|État d'un pays qui se suffit à lui-même
+Amnistie|a- (sans) + mnêstis (souvenir)|Oubli légal de certaines infractions
+Ostracisme|ostrakon (tesson de poterie)|À Athènes, bannissement voté par les citoyens
+Apatride|a- (sans) + patris (patrie)|Personne sans nationalité
+Métropole|mêtêr (mère) + polis (cité)|Ville principale, ou État par rapport à ses colonies
+Cosmopolite|kosmos (monde) + politês (citoyen)|Qui se considère comme citoyen du monde
+Xénophobie|xenos (étranger) + phobos (peur)|Hostilité envers les étrangers
+Monogamie|monos (seul) + gamos (mariage)|Union avec un seul conjoint
+Polygamie|polus (nombreux) + gamos (mariage)|Union avec plusieurs conjoints à la fois
+Endogamie|endon (dedans) + gamos (mariage)|Usage de se marier à l'intérieur de son groupe
+Exogamie|exô (dehors) + gamos (mariage)|Usage de se marier à l'extérieur de son groupe
+Hypothèque|hupothêkê (gage posé dessous)|Garantie sur un immeuble sans que le propriétaire le quitte
+Emphytéose|emphuteuein (planter dans)|Bail de très longue durée sur un terrain
+Antichrèse|anti (en échange) + khrêsis (usage)|Remise d'un immeuble au créancier, qui en perçoit les fruits
+Synallagmatique|sunallagma (échange, contrat)|Qualifie le contrat qui oblige les deux parties
+Chirographaire|kheir (main) + graphein (écrire)|Qualifie le créancier sans garantie particulière
+Olographe|holos (entier) + graphein (écrire)|Qualifie le testament écrit entièrement de la main de son auteur
+Authentique|authentikos (qui fait autorité)|Qualifie l'acte reçu par un officier public
+Paraphernaux|para (à côté) + phernê (dot)|Biens de l'épouse restés en dehors de la dot
+Homologation|homologein (être d'accord)|Approbation d'un acte par le juge, qui lui donne force exécutoire
+Déontologie|deon (devoir) + logos (discours)|Ensemble des devoirs d'une profession
+Éthique|êthos (caractère, mœurs)|Réflexion sur ce qu'il est bien de faire
+Exégèse|exêgêsis (explication)|Interprétation minutieuse d'un texte
+Syllogisme|sullogismos (raisonnement)|Raisonnement en trois temps : majeure, mineure, conclusion
+Dogmatique|dogma (opinion, décret)|Étude ordonnée des règles et concepts du droit en vigueur
+Criminologie|logos (discours, science)|Étude scientifique du phénomène criminel
+Apocryphe|apokruphos (caché)|Se dit d'un document dont l'authenticité est douteuse
+Diplomatie|diploma (papier plié en deux)|Conduite des relations entre États
+Symbole|sumbolon (signe de reconnaissance)|Objet ou image qui représente une idée
+Polémique|polemos (guerre)|Débat vif et agressif
+Utopie|ou (non) + topos (lieu)|Société idéale qui n'existe nulle part
+Topique|topos (lieu)|Art de trouver des arguments
+Rhétorique|rhêtôr (orateur)|Art de bien parler et de persuader
+Dialectique|dialegesthai (discuter)|Art de raisonner en confrontant les points de vue
+Philanthropie|philos (ami) + anthrôpos (être humain)|Générosité envers ses semblables
+Euthanasie|eu (bien) + thanatos (mort)|Fait de provoquer la mort pour abréger des souffrances
+Génocide|genos (race, peuple) + suffixe latin -cide (tuer)|Destruction organisée d'un groupe humain
+Toxicomanie|toxikon (poison) + mania (folie)|Dépendance à une drogue
+Démographie|dêmos (peuple) + graphein (écrire)|Étude chiffrée des populations
+Plagiat|plagios (oblique, fourbe)|Fait de s'approprier l'œuvre d'un autre
+@anglais  anglais|français||groupes
+Lease|Bail
+Contract|Contrat
+Tort|Responsabilité délictuelle
+Breach of contract|Inexécution du contrat
+Damages|Dommages-intérêts
+Plaintiff|Demandeur||dem
+Claimant|Demandeur (Angleterre)||dem
+Defendant|Défendeur
+Judge|Juge
+Jury|Jury populaire
+Lawyer|Avocat, juriste||avo
+Barrister|Avocat plaidant (Angleterre)||avo
+Solicitor|Avocat conseil (Angleterre)||avo
+Attorney|Avocat (États-Unis)||avo
+Prosecutor|Procureur
+Witness|Témoin
+Evidence|Preuves
+Burden of proof|Charge de la preuve
+Trial|Procès
+Hearing|Audience
+Appeal|Appel
+Court of Appeal|Cour d'appel
+Supreme Court|Cour suprême
+Verdict|Déclaration du jury
+Sentence|Peine prononcée
+Fine|Amende
+Imprisonment|Emprisonnement
+Bail|Libération sous caution
+Probation|Mise à l'épreuve
+Parole|Libération conditionnelle
+Guilty|Coupable
+Not guilty|Non coupable
+Felony|Infraction grave (États-Unis)
+Misdemeanor|Infraction mineure (États-Unis)
+Theft|Vol
+Robbery|Vol avec violence
+Burglary|Cambriolage
+Fraud|Fraude
+Murder|Meurtre
+Manslaughter|Homicide sans préméditation
+Bribery|Corruption
+Forgery|Faux en écriture
+Perjury|Faux témoignage
+Custody|Garde
+Alimony|Pension versée à l'ex-époux
+Divorce decree|Jugement de divorce
+Will|Testament
+Heir|Héritier
+Estate|Patrimoine, succession
+Property|Propriété, biens||prop
+Real estate|Biens immobiliers||prop
+Ownership|Droit de propriété||prop
+Landlord|Bailleur
+Tenant|Locataire
+Mortgage|Prêt garanti par hypothèque
+Easement|Servitude
+Debtor|Débiteur
+Creditor|Créancier
+Guarantee|Garantie
+Loan|Prêt
+Bankruptcy|Faillite
+Shareholder|Actionnaire
+Company|Société
+Partnership|Société de personnes
+Board of directors|Conseil d'administration
+Trademark|Marque
+Patent|Brevet
+Copyright|Droit d'auteur
+Employment contract|Contrat de travail
+Strike|Grève
+Dismissal|Licenciement
+Statute|Loi votée
+Bill|Projet ou proposition de loi
+Act of Parliament|Loi adoptée par le Parlement
+By-law|Règlement local ou statutaire
+Case law|Jurisprudence
+Precedent|Précédent
+Rule of law|État de droit
+Judicial review|Contrôle juridictionnel
+Checks and balances|Équilibre des pouvoirs
+Treaty|Traité
+Arbitration|Arbitrage
+Award|Sentence arbitrale
+Settlement|Règlement amiable
+Injunction|Ordre du juge de faire ou de ne pas faire
+Summons|Assignation à comparaître
+Subpoena|Citation d'un témoin sous peine de sanction
+Affidavit|Déclaration écrite sous serment
+Liability|Responsabilité
+Negligence|Faute par imprudence
+Consideration|Contrepartie exigée dans un contrat
+Offer and acceptance|Offre et acceptation
+Null and void|Nul et non avenu
+Party|Partie
+Third party|Tiers
+Deed|Acte notarié ou formel
+Power of attorney|Procuration
+@dates  repère|date||groupes
+Indépendance de la Côte d'Ivoire|7 août 1960
+Première Constitution de la Côte d'Ivoire indépendante|3 novembre 1960
+Constitution ivoirienne de la IIIe République|8 novembre 2016
+Traité de Port-Louis créant l'OHADA|17 octobre 1993
+Révision du Traité OHADA à Québec|17 octobre 2008
+Code civil des Français|21 mars 1804
+Déclaration des droits de l'homme et du citoyen|26 août 1789
+Constitution des États-Unis|17 septembre 1787
+Déclaration universelle des droits de l'homme|10 décembre 1948
+Charte des Nations unies|26 juin 1945
+Magna Carta anglaise|15 juin 1215
+Bill of Rights anglais|1689
+Constitution française de la Ve République|4 octobre 1958
+Statut de Rome créant la CPI|17 juillet 1998
+Traité de Lagos créant la CEDEAO|28 mai 1975
+Création de l'OUA à Addis-Abeba|25 mai 1963
+Acte constitutif de l'Union africaine|11 juillet 2000
+Charte africaine des droits de l'homme et des peuples|27 juin 1981
+Traité créant l'UEMOA|10 janvier 1994
+Convention de Vienne sur le droit des traités|23 mai 1969
+Convention de Vienne sur les relations diplomatiques|18 avril 1961
+Convention de New York sur les sentences arbitrales|10 juin 1958
+Convention de Montego Bay sur le droit de la mer|10 décembre 1982
+Convention relative aux droits de l'enfant|20 novembre 1989
+Arrêt Blanco|8 février 1873
+Arrêt Marbury contre Madison|1803
+Édit de Nantes|1598
+Traités de Westphalie|1648
+Convention des Nations unies sur le génocide|9 décembre 1948
+Convention de Genève sur les réfugiés|28 juillet 1951
+Accession du Ghana à l'indépendance|6 mars 1957
+Loi ivoirienne sur le domaine foncier rural|23 décembre 1998
+Loi ivoirienne sur le mariage|26 juin 2019
+Loi ivoirienne sur les données personnelles|19 juin 2013
+Acte uniforme OHADA sur la médiation|23 novembre 2017
