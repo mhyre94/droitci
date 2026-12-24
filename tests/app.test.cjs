@@ -77,7 +77,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   // Écrans
   await aller('#/'); await cap('03-accueil', true);
   await p.click('.qcm .opt >> nth=0'); await p.waitForSelector('.verdict'); await cap('04-reponse');
-  for (const [h, t] of [['#/fiches', 'Révision express'], ['#/methodo', 'Méthodologie'], ['#/methodo/cas-pratique', 'Yao'], ['#/lexique', 'Pourvoi'], ['#/quiz', 'Examens blancs'], ['#/notifs', 'Horaires'], ['#/premium', '500 FCFA'], ['#/profil', 'Changer de téléphone'], ['#/historique', 'Dernières réponses'], ['#/ecrire', 'Contenu'], ['#/fiche/mariage', 'Régimes matrimoniaux']]) {
+  for (const [h, t] of [['#/', 'Étape 1 sur 7'], ['#/fiches', 'Révision express'], ['#/methodo', 'Méthodologie'], ['#/methodo/cas-pratique', 'Yao'], ['#/lexique', 'Pourvoi'], ['#/quiz', 'Examens blancs'], ['#/notifs', 'Horaires'], ['#/premium', '500 FCFA'], ['#/profil', 'Changer de téléphone'], ['#/historique', 'Dernières réponses'], ['#/ecrire', 'Contenu'], ['#/fiche/mariage', 'Régimes matrimoniaux']]) {
     await aller(h); assert.ok((await p.textContent('#vue')).includes(t), h);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'débordement ' + h);
     await cap('1-' + h.replace(/\W+/g, '-'), h === '#/premium' || h === '#/notifs');
@@ -85,6 +85,12 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   await p.fill('[data-i=note]', 'Note du prof'); await aller('#/lexique'); await p.fill('[data-i=chercheMot]', 'émancipation'); assert.match(await p.textContent('#res'), /capacité d'un majeur/);
   await p.fill('[data-i=chercheMot]', 'emancipation'); assert.match(await p.textContent('#res'), /Émancipation/); ok('recherche sans accents');
   await aller('#/fiche/mariage'); assert.equal(await p.inputValue('[data-i=note]'), 'Note du prof'); await p.click('[data-a=favori]'); await p.waitForSelector('[data-a=favori][aria-pressed=true]'); ok('notes et favoris');
+
+  // Trajet : ne propose que des questions jamais vues
+  const avant = new Set((await sw.evaluate(() => DB.all('progres'))).map((x) => x.qid));
+  await aller('#/'); await p.click('[data-a=quiz][data-v=trajet]'); await p.waitForSelector('text=1 sur 10');
+  await p.click('.opt >> nth=0'); await p.waitForSelector('.verdict'); const apres = (await sw.evaluate(() => DB.all('progres'))).map((x) => x.qid);
+  assert.equal(apres.filter((x) => !avant.has(x)).length, 1); await p.click('[data-a=quitter]'); ok('trajet de la semaine');
 
   // Examen
   await aller('#/examen/marathon'); await p.waitForFunction(() => location.hash === '#/premium'); ok('examen Premium verrouillé');
@@ -126,7 +132,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   // Défi ouvert par un ami sans compte
   const ctx3 = await b.newContext(); const p3 = await ctx3.newPage(); await p3.goto(base + '#/flash/' + qid); await p3.click('.opt >> nth=0'); await p3.waitForSelector('.verdict'); await ctx3.close(); ok('défi WhatsApp jouable sans inscription');
 
-  if (CAP) { await p.emulateMedia({ colorScheme: 'dark' }); await aller('#/'); await cap('08-sombre'); await p.setViewportSize({ width: 1280, height: 800 }); await cap('09-ordinateur'); await p.setViewportSize({ width: 390, height: 844 }); }
+  if (CAP) { await p.emulateMedia({ colorScheme: 'light' }); await aller('#/profil'); await p.click('[data-a=theme][data-v=light]'); await aller('#/'); await p.waitForTimeout(3500); await cap('08-clair', true); await aller('#/profil'); await p.click('[data-a=theme][data-v=dark]'); await aller('#/'); await p.waitForTimeout(800); await p.setViewportSize({ width: 1280, height: 800 }); await cap('09-ordinateur'); await p.setViewportSize({ width: 390, height: 844 }); }
   // Vrai hors-ligne : serveur éteint
   assert.deepEqual(erreurs, []); serveur.closeAllConnections(); await new Promise((r) => serveur.close(r));
   await p.goto(base + '#/lexique'); await p.reload(); await p.waitForSelector('text=Lexique et adages'); await aller('#/fiche/mariage'); await p.waitForSelector('text=Régimes matrimoniaux'); ok('hors-ligne, serveur éteint');

@@ -1,12 +1,12 @@
 /* Service Worker de DroitCI : hors-ligne + réponses depuis la notification.
    Si tu AJOUTES un fichier à l'app, mets-le dans FICHIERS et change VERSION.
    Pour modifier un fichier existant, rien à faire : il se met à jour tout seul. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 importScripts('js/config.js', 'js/db.js', 'js/core.js');
 
 const CACHE = 'droitci-' + VERSION;
 const FICHIERS = [
-  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/core.js', 'js/app.js', 'fonts/bricolage.woff2',
+  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/core.js', 'js/app.js', 'fonts/display.woff2', 'fonts/sans.woff2',
   'data/questions.json', 'data/fiches.json', 'data/ateliers.json', 'data/lexique.json', 'data/examens.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png',
 ];

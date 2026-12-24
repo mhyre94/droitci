@@ -50,15 +50,21 @@
       const f = E.flash;
       const sem = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const c = st.jours[Core.cleJour(d)] || 0;
         return `<div class="${c ? 'fait' : ''} ${i === 6 ? 'auj' : ''}">${'DLMMJVS'[d.getDay()]}<i>${c || ''}</i></div>`; }).join('');
+      const vues = prog.filter((x) => question(x.qid)), total = E.questions.length, pas = Math.ceil(total / 7), etape = Math.min(7, Math.floor(vues.length / pas) + 1), auj = st.jours[Core.cleJour()] || 0;
       const niveaux = E.matieres.map((m) => { const qs = E.questions.filter((q) => q.matiere === m.id); const pts = qs.reduce((s, q) => s + (prog.find((p) => p.qid === q.id)?.boite || 0), 0);
         return { ...m, pct: Math.round(100 * Math.min(1, pts / (qs.length * 3))) }; });
-      return `
-        <h1>${profil.prenom ? `Salut ${esc(profil.prenom)}` : 'Prêt à réviser ?'}</h1>
-        ${carteQuestion(f, { haut: 'Question flash', bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${f.qid}">Défier sur WhatsApp</button></div>` })}
+      document.body.classList.add('double');
+      return `<div class="col"><section class="trajet">
+          <h1>${profil.prenom ? `Salut ${esc(profil.prenom)}` : 'Prêt à réviser ?'}</h1>
+          <div class="champ-neuro"><canvas id="neuro" role="img" aria-label="${vues.length} questions vues sur ${total}, une lumière par question"></canvas><div><b>${vues.length}</b><span>sur ${total} questions</span></div></div>
+          <div class="route" aria-hidden="true">${[...Array(7)].map((_, i) => `<i style="--p:${Math.max(0, Math.min(100, 100 * (vues.length - i * pas) / pas))}%"></i>`).join('')}</div>
+          <div class="ligne"><b>${vues.length >= total ? 'Trajet terminé' : `Étape ${etape} sur 7`}</b><span class="doux">Aujourd'hui ${auj} sur ${pas}</span></div>
+          <button class="btn plein large" data-a="quiz" data-v="${vues.length >= total ? '' : 'trajet'}">${vues.length >= total ? 'Consolider mes acquis' : vues.length ? 'Continuer le trajet' : 'Commencer le trajet'}</button></section>
         ${carteNotifs(n)}
-        <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div></section>
+        <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div></section></div>
+        <div class="col">${carteQuestion(f, { haut: 'Question flash', bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${f.qid}">Défier sur WhatsApp</button></div>` })}
         ${bandeauInstall()}
-        <section class="groupe"><h2>Ta maîtrise par matière</h2><div class="liste">${niveaux.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><div class="jauge" style="margin-top:8px" role="img" aria-label="Maîtrise ${m.pct} %"><i style="width:${m.pct}%"></i></div></span><small>${m.pct} %</small></button>`).join('')}</div></section>`;
+        <section class="groupe"><h2>Ta maîtrise par matière</h2><div class="liste">${niveaux.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><div class="jauge" style="margin-top:8px" role="img" aria-label="Maîtrise ${m.pct} %"><i style="width:${m.pct}%"></i></div></span><small>${m.pct} %</small></button>`).join('')}</div></section></div>`;
     },
 
     async flash(qid, jeton) {
@@ -113,7 +119,7 @@
       const erreurs = (await DB.all('progres')).filter((p) => p.dernier === false && question(p.qid)).length;
       return `${tete("S'entraîner")}
         <section class="groupe"><h2>Série de 10 questions</h2>
-          <div class="liste"><button class="item" data-a="quiz" data-v=""><span><b>Mélange intelligent</b><small>Tes erreurs d'abord, puis du nouveau</small></span>${ico('suite')}</button>
+          <div class="liste"><button class="item phare" data-a="quiz" data-v="trajet"><span><b>Continuer le trajet</b><small>Uniquement des questions jamais vues</small></span>${ico('suite')}</button><button class="item" data-a="quiz" data-v=""><span><b>Mélange intelligent</b><small>Tes erreurs d'abord, puis du nouveau</small></span>${ico('suite')}</button>
           ${erreurs ? `<button class="item" data-a="quiz" data-v="erreurs"><span><b>Revoir mes erreurs</b><small>${pl(erreurs, 'question')} à corriger</small></span>${ico('suite')}</button>` : ''}
           ${E.matieres.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><small>${pl(E.questions.filter((q) => q.matiere === m.id).length, 'question')}</small></span>${ico('suite')}</button>`).join('')}</div></section>
         <section class="groupe"><h2>Examens blancs chronométrés</h2><div class="liste">${await listeExamens()}</div></section>`;
@@ -165,7 +171,7 @@
         ${p.vie ? '' : `<button class="btn" data-a="acheter">Prolonger sur WhatsApp</button>${champCode()}`}`;
       return `${tete('Révision Intensive', '#/')}
         ${p.expire ? `<p class="avis ko">Ton accès a pris fin le ${dateFr(p.expire)}. Ta progression est intacte.</p>` : ''}
-        <section class="offre"><p class="prix">${CONFIG.PRIX_MENSUEL} FCFA <small>pour 30 jours</small></p><h2>${CONFIG.RELAIS_URL ? "Une question toutes les 30 minutes, sans ouvrir l'app." : 'Révise sans limite, à ton rythme.'}</h2><p>Environ ${Math.max(1, Math.round(CONFIG.PRIX_MENSUEL / 30))} FCFA par jour. Tu ne paies que si tu renouvelles.</p></section>
+        <section class="offre"><p class="prix">${CONFIG.PRIX_MENSUEL} FCFA</p><p>pour 30 jours</p><h2>${CONFIG.RELAIS_URL ? "Une question toutes les 30 minutes, sans ouvrir l'app." : 'Révise sans limite, à ton rythme.'}</h2><p>Environ ${Math.max(1, Math.round(CONFIG.PRIX_MENSUEL / 30))} FCFA par jour. Tu ne paies que si tu renouvelles.</p></section>
         <ul class="points"><li>${ico('cloche')}<span><b>Questions illimitées</b>, au lieu de ${CONFIG.QUOTA_GRATUIT} par jour</span></li><li>${ico('chrono')}<span><b>Ton rythme</b> : 30 min, 1 h ou 2 h</span></li><li>${ico('cible')}<span><b>Tes matières</b> : cible celle du prochain partiel</span></li><li>${ico('plume')}<span><b>Tous les examens blancs</b>, avec correction détaillée</span></li></ul>
         <section class="groupe"><h2>1. Choisis et paie</h2>
           <div class="duo" role="radiogroup" aria-label="Formule">${[['mois', '30 jours', `${CONFIG.PRIX_MENSUEL} FCFA`], ['vie', 'À vie', CONFIG.PRIX_VIE ? `${CONFIG.PRIX_VIE} FCFA` : 'Prix sur demande']].map(([v, t, d]) => `<button class="radio" role="radio" aria-checked="${a.formule === v}" data-a="formule" data-v="${v}">${t}<small>${d}</small></button>`).join('')}</div>
@@ -188,7 +194,7 @@
         <div class="liste">${item('#/notifs', 'Questions automatiques', 'Horaires, fréquence, matières')}${item('#/premium', E.prem.premium ? 'Premium actif' : 'Passer en Premium', E.prem.premium ? (E.prem.vie ? 'Accès à vie' : `Jusqu'au ${dateFr(E.prem.expire)}`) : `${CONFIG.PRIX_MENSUEL} FCFA pour 30 jours`)}${item('#/historique', 'Mon historique', pl(st.total, 'réponse'))}</div>
         <form class="groupe" data-f="profil"><label class="champ">Prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" value="${esc(p.prenom)}"></label>
           <label class="champ">Niveau<select name="niveau">${['L1 Droit', 'L2 Droit', 'L3 Droit', 'Master', 'Concours'].map((n) => `<option ${n === p.niveau ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="btn">Enregistrer</button></form>
-        <section class="groupe"><h2>Apparence</h2><div class="puces libre">${puces('theme', [['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']], theme)}</div></section>
+        <section class="groupe"><h2>Apparence</h2><div class="puces libre">${puces('theme', [['dark', 'Sombre'], ['light', 'Clair'], ['auto', 'Automatique']], theme)}</div></section>
         <section class="groupe"><h2>Changer de téléphone</h2><p class="chapo">Exporte ta progression, tes notes et ton accès Premium, puis importe le fichier sur le nouvel appareil.</p>
           <label class="champ">Mot de passe (facultatif)<input type="password" id="mdp" autocomplete="new-password" placeholder="Pour chiffrer le fichier"></label>
           <div class="rangee"><button class="btn" data-a="exporter">Exporter</button><label class="btn">Importer<input type="file" id="fichier" data-c="importer" accept=".json,application/json" hidden></label></div></section>
@@ -203,8 +209,8 @@
     },
     async bienvenue() {
       document.body.classList.add('focus');
-      return `<div class="ligne" style="padding-top:16px"><img src="icons/icon-192.png" width="44" height="44" alt=""><b style="font:700 1.3rem var(--titre)">DroitCI</b></div>
-        <h1 style="font-size:2.1rem">Révise ton droit depuis l'écran verrouillé</h1>
+      return `<div class="ligne" style="padding-top:16px"><img src="icons/icon-192.png" width="44" height="44" alt=""><b style="font:500 1.3rem var(--titre)">DroitCI</b></div>
+        <h1 style="font-size:2.5rem">Révise ton droit depuis l'écran verrouillé</h1>
         <div class="qcm"><div class="demo"><div class="de"><img src="icons/icon-192.png" alt="">DroitCI, maintenant</div><b>Un tribunal rend un arrêt ou un jugement ?</b><div class="duo"><button data-a="demo" data-v="0">Un arrêt</button><button data-a="demo" data-v="1">Un jugement</button></div></div><p id="demo">Essaie : c'est exactement ce que tu recevras dans la journée.</p></div>
         <form class="groupe" data-f="demarrer"><label class="champ">Ton prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" required></label>
           <label class="champ">Ton niveau<select name="niveau"><option>L1 Droit</option><option>L2 Droit</option><option>L3 Droit</option><option>Master</option><option>Concours</option></select></label>
@@ -222,8 +228,37 @@
     const d = new Date(n.prochaine), h = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     return `Prochaine question vers ${h}${Core.cleJour(d) === Core.cleJour() ? '' : ' demain'}.${E.prem.premium ? '' : ` ${n.jour === Core.cleJour() ? n.compte : 0} sur ${CONFIG.QUOTA_GRATUIT} reçues aujourd'hui.`}`;
   }
+  const dans = (t) => { const m = Math.max(0, Math.ceil((t - Date.now()) / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
+  /* Une lumière par question, chaque matière occupe un secteur du disque. */
+  async function dessiner(anime) {
+    const c = $('#neuro');
+    if (!c) return;
+    const prog = Object.fromEntries((await DB.all('progres')).map((p) => [p.qid, p])), css = getComputedStyle(document.documentElement), k = (n) => css.getPropertyValue(n).trim();
+    const N = E.questions.length, cote = c.clientWidth, d = Math.min(3, devicePixelRatio || 1), R = cote / 2;
+    c.width = c.height = cote * d;
+    const x = c.getContext('2d'); x.scale(d, d);
+    const rang = Object.fromEntries(E.matieres.map((m, i) => [m.id, i]));
+    const qs = [...E.questions].sort((a, b) => rang[a.matiere] - rang[b.matiere]);
+    const pts = [...Array(N)].map((_, i) => { const a = i * 2.399963, r = Math.sqrt(.2 + .8 * (i + .5) / N); return { a: a % (2 * Math.PI), r }; }).sort((p, q) => p.a - q.a);
+    const couleurs = { vide: k('--point'), juste: k('--or'), sur: k('--lumiere'), faux: k('--ko') };
+    const image = (t) => {
+      x.clearRect(0, 0, cote, cote);
+      pts.forEach((p, i) => {
+        const v = prog[qs[i].id], avance = Math.max(0, Math.min(1, t * 1.6 - p.r * .6)), ray = p.r * (R - 6) * (.9 + .1 * avance);
+        x.globalAlpha = avance; x.fillStyle = !v ? couleurs.vide : !v.dernier ? couleurs.faux : v.boite >= 3 ? couleurs.sur : couleurs.juste;
+        x.shadowColor = couleurs.juste; x.shadowBlur = v?.dernier ? 6 * d : 0;
+        x.beginPath(); x.arc(R + Math.cos(p.a - Math.PI / 2) * ray, R + Math.sin(p.a - Math.PI / 2) * ray, cote / 400 * (v ? 3.4 : 2.1), 0, 7); x.fill();
+      });
+    };
+    if (!anime || matchMedia('(prefers-reduced-motion: reduce)').matches) return image(1);
+    const t0 = performance.now(), pas = (t) => { const p = Math.min(1, (t - t0) / 700); if (!c.isConnected) return; image(p); if (p < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  }
   function carteNotifs(n) {
-    if (n.actif && permission() === 'granted') return `<a class="carte" style="color:inherit;text-decoration:none" href="#/notifs"><div class="ligne">${ico('cloche')}<span class="pousse">${prochaineTexte(n)}</span>${ico('suite')}</div></a>`;
+    if (n.actif && permission() === 'granted') {
+      const quota = Core.quotaAtteint(n, E.prem.premium);
+      return `<a class="arrivee" href="#/notifs"><b ${quota ? '' : `id="eta" data-t="${n.prochaine}"`}>${quota ? `${CONFIG.QUOTA_GRATUIT}/${CONFIG.QUOTA_GRATUIT}` : dans(n.prochaine)}</b><span>${quota ? 'Questions du jour reçues. Suite demain, ou tout de suite en Premium' : 'avant ta prochaine question automatique'}</span>${ico('suite')}</a>`;
+    }
     return `<section class="carte"><h2>Reçois tes questions toute seules</h2><p class="chapo">${CONFIG.QUOTA_GRATUIT} fois par jour, une question arrive et tu réponds sans ouvrir l'app.</p><button class="btn plein" data-a="activerNotifs">${ico('cloche')}Activer les questions</button></section>`;
   }
   function bandeauInstall() {
@@ -393,10 +428,11 @@
     defi: (v) => window.open(Core.lienWhatsApp(Core.texteDefi(question(v))), '_blank', 'noopener'),
     async quiz(v) {
       let qs;
-      if (v === 'erreurs') { const p = await DB.all('progres'); qs = Core.melanger(p.filter((x) => x.dernier === false && question(x.qid))).slice(0, 10).map((x) => question(x.qid)); }
+      if (v === 'trajet') { const vus = new Set((await DB.all('progres')).map((x) => x.qid)); qs = Core.melanger(E.questions.filter((q) => !vus.has(q.id))).slice(0, 10); if (!qs.length) return ACTIONS.quiz(''); }
+      else if (v === 'erreurs') { const p = await DB.all('progres'); qs = Core.melanger(p.filter((x) => x.dernier === false && question(x.qid))).slice(0, 10).map((x) => question(x.qid)); }
       else qs = await Core.choisir(v ? [v] : [], 10);
       if (!qs.length) return toast('Plus aucune erreur à revoir');
-      E.session = { type: 'quiz', id: v, titre: v === 'erreurs' ? 'Mes erreurs' : v ? nomMatiere(v) : 'Mélange intelligent', items: Core.melanger(qs).map(poser), i: 0 };
+      E.session = { type: 'quiz', id: v, titre: v === 'trajet' ? 'Trajet' : v === 'erreurs' ? 'Mes erreurs' : v ? nomMatiere(v) : 'Mélange intelligent', items: Core.melanger(qs).map(poser), i: 0 };
       allerA('#/quiz');
     },
     lancerExamen(v) {
@@ -486,7 +522,7 @@
   const ONGLETS = [['', 'Accueil', 'accueil', ['accueil']], ['fiches', 'Fiches', 'livre', ['fiches', 'fiche', 'ecrire']], ['quiz', "S'entraîner", 'cible', ['quiz', 'examen']], ['methodo', 'Méthodo', 'plume', ['methodo']], ['lexique', 'Lexique', 'loupe', ['lexique']]];
   async function entourage() {
     const st = await Core.stats(), v = route()[0];
-    $('#haut').innerHTML = `<a class="marque" href="#/"><img src="icons/icon-192.png" alt="">DroitCI</a>${st.serie ? `<a class="jeton feu" href="#/historique" aria-label="Série de ${pl(st.serie, 'jour')}">${ico('feu')}${st.serie}</a>` : ''}${E.prem.premium ? '' : `<a class="jeton" href="#/premium">${ico('etoile')}Premium</a>`}<a class="rond" href="#/profil" aria-label="Mon profil">${ico('profil')}</a>`;
+    $('#haut').innerHTML = `<a class="marque" href="#/"><img src="icons/icon-192.png" alt="">DroitCI</a>${st.serie ? `<a class="jeton feu" href="#/historique" aria-label="Série de ${pl(st.serie, 'jour')}">${ico('feu')}${st.serie}</a>` : ''}${E.prem.premium ? '' : `<a class="jeton" href="#/premium">${ico('etoile')}Premium</a>`}<a class="rond" href="#/profil" aria-label="Mon profil">${ico('profil')}</a><span class="barre" aria-hidden="true"><i style="width:${Math.min(100, 100 * (st.jours[Core.cleJour()] || 0) / Math.ceil(E.questions.length / 7))}%"></i></span>`;
     $('#bas').innerHTML = ONGLETS.map(([h, t, i, vs]) => `<a href="#/${h}" ${vs.includes(v) ? 'aria-current="page"' : ''}>${ico(i)}${t}</a>`).join('');
   }
   let tour = 0;
@@ -497,13 +533,13 @@
     let [v, ...p] = route();
     // Un ami qui ouvre un défi répond tout de suite ; l'inscription vient après.
     if (!(await DB.lire('profil')) && !['flash', 'activer'].includes(v)) { if (v !== 'accueil' && v !== 'bienvenue') E.apresAccueil = location.hash; v = 'bienvenue'; }
-    document.body.classList.remove('focus'); $('#vue').classList.remove('plein-ecran');
+    document.body.classList.remove('focus', 'double'); $('#vue').classList.remove('plein-ecran');
     const html = await (Object.hasOwn(VUES, v) ? VUES[v] : VUES.accueil)(...p);
     if (moi !== tour || !html) return;
     const vue = $('#vue');
     vue.innerHTML = html;
     if (sobre !== true) { scrollTo(0, 0); vue.classList.remove('entre'); void vue.offsetWidth; vue.classList.add('entre'); vue.focus({ preventScroll: true }); }
-    entourage();
+    entourage(); dessiner(sobre !== true);
   }
   const proteger = (p) => Promise.resolve(p).catch((e) => { console.error(e); toast("Quelque chose n'a pas marché. Réessaie."); });
   addEventListener('hashchange', () => { if (E.session?.fini) E.session = null; proteger(afficher()); });
@@ -511,6 +547,7 @@
   document.addEventListener('submit', (e) => { const f = e.target; if (!f.dataset.f) return; e.preventDefault(); proteger(FORMULAIRES[f.dataset.f](Object.fromEntries(new FormData(f)), f, e.submitter)); });
   document.addEventListener('input', (e) => SAISIES[e.target.dataset?.i]?.(e.target));
   document.addEventListener('change', (e) => { const f = CHANGEMENTS[e.target.dataset?.c]; if (f) proteger(f(e.target)); });
+  let largeur = innerWidth; addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = innerWidth; dessiner(); } });
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); E.invite = e; if (['accueil', 'profil'].includes(route()[0])) afficher(true); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) viderAttente(); });
 
@@ -523,6 +560,7 @@
   async function battre() { // minuteur local, tant que l'app vit (premier plan ou arrière-plan)
     const s = E.session;
     if (s?.type === 'examen' && !s.fini) { const c = $('#chrono'); if (c) c.textContent = reste(s); if (Date.now() >= s.fin) await rendreCopie(); }
+    const eta = $('#eta'); if (eta && eta.textContent !== dans(+eta.dataset.t)) eta.textContent = dans(+eta.dataset.t);
     if (Date.now() - (battre.t || 0) > 15000) { battre.t = Date.now(); const r = await reg(); if (r?.active && await Core.tic(r) === 'envoyee' && ['accueil', 'notifs'].includes(route()[0]) && !document.hidden) afficher(true); }
   }
   async function demarrer() {
