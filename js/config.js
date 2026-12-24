@@ -15,7 +15,7 @@ self.CONFIG = {
   QUOTA_GRATUIT: 3,
 
   // Adresse du relais de réveil (voir relais/README.md). Vide = mode 100 % local.
-  // Ex. : 'https://droitci-relais.ton-compte.workers.dev'
+  // Ex. : 'https://relais-qcm.ton-compte.workers.dev'
   RELAIS_URL: '',
 
   // Clés publiques. Les clés privées correspondantes ne doivent JAMAIS être dans ce dépôt.

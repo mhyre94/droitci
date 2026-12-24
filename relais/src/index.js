@@ -1,5 +1,5 @@
-/* Relais de réveil DroitCI (Cloudflare Workers + D1).
-   Il envoie un push VIDE à l'heure choisie. Le téléphone réveille alors DroitCI, qui choisit et corrige
+/* Relais de réveil (Cloudflare Workers + D1).
+   Il envoie un push VIDE à l'heure choisie. Le téléphone réveille alors l'app, qui choisit et corrige
    la question en local. Le relais ne connaît ni prénom, ni réponses, ni score, ni statut Premium. */
 const HOTES = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|([\w-]+\.)+push\.apple\.com|([\w-]+\.)+notify\.windows\.com)$/;
 const PAR_MINUTE = 45; // l'offre gratuite de Cloudflare autorise 50 requêtes sortantes par exécution
@@ -24,6 +24,17 @@ async function jeton(env, origine) {
   return `vapid t=${corps}.${b64(sig)}, k=${env.VAPID_PUBLIQUE}`;
 }
 
+// Dit en clair, à l'ouverture de l'adresse dans un navigateur, si l'installation est bonne.
+async function etat(env) {
+  try { await preparer(env.DB); } catch { return "PROBLÈME : la base de données n'est pas reliée."; }
+  try {
+    const [, t, k] = (await jeton(env, 'https://test')).match(/t=(.+), k=(.+)/), i = t.lastIndexOf('.');
+    const pub = await crypto.subtle.importKey('raw', octets(k), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    if (await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, octets(t.slice(i + 1)), new TextEncoder().encode(t.slice(0, i)))) return 'Relais en marche. Tout est bon.';
+  } catch { /* clé absente ou illisible */ }
+  return "PROBLÈME : la clé VAPID_PRIVEE est absente ou incorrecte.";
+}
+
 export function valider(c) {
   const entier = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
   let u; try { u = new URL(c.endpoint); } catch { return false; }
@@ -33,11 +44,11 @@ export function valider(c) {
 
 export default {
   async fetch(req, env) {
-    const cors = { 'Access-Control-Allow-Origin': new URL(env.SITE).origin, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST' };
+    const cors = { 'Content-Type': 'text/plain; charset=utf-8', 'Access-Control-Allow-Origin': new URL(env.SITE).origin, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST' };
     const rep = (statut, texte) => new Response(texte, { status: statut, headers: cors });
     if (req.method === 'OPTIONS') return rep(204, null);
     const { pathname } = new URL(req.url);
-    if (req.method !== 'POST') return rep(200, 'Relais DroitCI en marche.');
+    if (req.method !== 'POST') return rep(200, await etat(env));
     const c = await req.json().catch(() => null);
     if (!c) return rep(400, 'JSON invalide');
     await preparer(env.DB);

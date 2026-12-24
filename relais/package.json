@@ -1,1 +1,15 @@
-{ "name": "droitci-relais", "private": true, "type": "module", "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev --test-scheduled" }, "devDependencies": { "wrangler": "^4.0.0" } }
+{
+  "name": "relais-qcm",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev --test-scheduled" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "VAPID_PRIVEE": { "description": "Colle ici le contenu du fichier **cle-relais-SECRET.txt** (43 caractères)." },
+      "VAPID_PUBLIQUE": { "description": "Ne change rien." },
+      "SITE": { "description": "Ne change rien." },
+      "DB": { "description": "Base créée automatiquement. Garde le nom proposé." }
+    }
+  }
+}

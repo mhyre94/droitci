@@ -6,16 +6,15 @@ Aucun navigateur ne laisse une app web fermée se réveiller seule à heure fixe
 
 ## Installation
 
-1. Crée un compte gratuit sur [Cloudflare](https://dash.cloudflare.com/sign-up).
-2. Sur un ordinateur avec Node.js, dans ce dossier `relais/` :
-   ```
-   npm install
-   npx wrangler login
-   npx wrangler deploy
-   npx wrangler secret put VAPID_PRIVEE
-   ```
-   À la dernière commande, colle le contenu de `cle-relais-SECRET.txt`.
-3. Copie l'adresse affichée (`https://droitci-relais.….workers.dev`) dans `RELAIS_URL`, dans `js/config.js`. Les étudiants sont raccordés à leur prochaine ouverture de l'app.
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mhyre94/droitci/tree/main/relais)
+
+1. Touche le bouton, puis crée un compte Cloudflare gratuit ou connecte-toi.
+2. Relie ton compte GitHub quand la page le demande : Cloudflare y copie ce dossier dans un nouveau dépôt.
+3. Dans `VAPID_PRIVEE`, colle le contenu de `cle-relais-SECRET.txt`. Ne change rien d'autre, puis lance le déploiement.
+4. Ouvre l'adresse obtenue (`https://relais-qcm.….workers.dev`) : elle doit afficher « Relais en marche. Tout est bon. »
+5. Mets cette adresse dans `RELAIS_URL`, dans `js/config.js`. Les étudiants sont raccordés à leur prochaine ouverture de l'app.
+
+En ligne de commande : supprime `database_id` de `wrangler.jsonc`, puis `npm install`, `npx wrangler login`, `npx wrangler deploy` et `npx wrangler secret put VAPID_PRIVEE`.
 
 Vérification : Profil, puis Questions automatiques, doit afficher « Questions reçues même quand l'app est fermée ».
 
