@@ -57,15 +57,16 @@
   async function chargerQuestions() {
     const txt = await (await fetch('data/questions.json')).text();
     const empreinte = b64.ecrire(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)));
-    const j = JSON.parse(txt);
+    const j = JSON.parse(txt), mes = (await DB.lire('mesqcm')) || []; // questions tirées des cours importés
     if ((await DB.lire('empreinte')) !== empreinte) {
       await DB.tx(['questions', 'kv'], 'readwrite', async (s, a) => {
         await a(s('questions').clear());
         for (const q of j.questions) s('questions').put(q);
-        s('kv').put({ cle: 'matieres', v: j.matieres });
         s('kv').put({ cle: 'empreinte', v: empreinte });
       });
     }
+    if (mes.length) { j.matieres.push({ id: 'moi', nom: 'Mes cours' }); j.questions.push(...mes); }
+    await DB.tx(['questions', 'kv'], 'readwrite', async (s) => { for (const q of mes) s('questions').put(q); s('kv').put({ cle: 'matieres', v: j.matieres }); });
     return j;
   }
   /* Priorité : erreurs à revoir, puis questions jamais vues, puis les plus anciennes. */

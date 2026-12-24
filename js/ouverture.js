@@ -41,7 +41,7 @@
     const duree = self.Orbe.spectacle(), t0 = performance.now();
     let i = 1; const suite = () => { const q = (performance.now() - t0) / (duree - 750); if (q >= 1) { o.classList.add('final'); return ecrire(mot, SALUTS[0], false); } ecrire(mot, SALUTS[i++ % SALUTS.length], false); h = setTimeout(suite, 460 * (1 - Math.min(1, q * 1.7)) + 80); }; suite();
     const eclater = () => { // chaque point part de la boule et devient une question sur l'accueil
-      const b = self.Orbe.el.getBoundingClientRect(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, n = document.getElementById('neuro')?.getBoundingClientRect(), pts = self.Orbe.points(753);
+      const b = self.Orbe.el.getBoundingClientRect(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, n = document.getElementById('neuro')?.getBoundingClientRect(), pts = self.Orbe.points(self.Orbe.nb || 801);
       const R = n ? n.width / 2 - 6 : Math.hypot(innerWidth, innerHeight) * .62, X = n ? n.x + n.width / 2 : cx, Y = n ? n.y + n.height / 2 : cy;
       o.classList.add('part'); fermer();
       effet(.95, (x, t) => { const q = Math.min(1, t / .8), e = 1 - Math.pow(1 - q, 3.2);

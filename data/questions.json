@@ -1,67 +1,6 @@
 {
-"matieres": [
- {
-  "id": "intro",
-  "nom": "Introduction au droit"
- },
- {
-  "id": "personnes",
-  "nom": "Droit des personnes"
- },
- {
-  "id": "famille",
-  "nom": "Droit de la famille"
- },
- {
-  "id": "consti",
-  "nom": "Droit constitutionnel"
- },
- {
-  "id": "institutions",
-  "nom": "Institutions juridictionnelles"
- },
- {
-  "id": "obligations",
-  "nom": "Droit des obligations"
- },
- {
-  "id": "admin",
-  "nom": "Droit administratif"
- },
- {
-  "id": "penal",
-  "nom": "Droit pénal"
- },
- {
-  "id": "affaires",
-  "nom": "Droit des affaires OHADA"
- },
- {
-  "id": "methodo",
-  "nom": "Méthodologie"
- },
- {
-  "id": "histoire",
-  "nom": "Histoire du droit"
- },
- {
-  "id": "ri",
-  "nom": "Relations internationales"
- },
- {
-  "id": "anglais",
-  "nom": "Anglais juridique"
- },
- {
-  "id": "vocabulaire",
-  "nom": "Vocabulaire juridique"
- },
- {
-  "id": "adages",
-  "nom": "Latin juridique"
- }
-],
-"questions": [
+"matieres":[{"id": "intro", "nom": "Introduction au droit"}, {"id": "personnes", "nom": "Droit des personnes"}, {"id": "famille", "nom": "Droit de la famille"}, {"id": "consti", "nom": "Droit constitutionnel"}, {"id": "institutions", "nom": "Institutions juridictionnelles"}, {"id": "obligations", "nom": "Droit des obligations"}, {"id": "admin", "nom": "Droit administratif"}, {"id": "penal", "nom": "Droit pénal"}, {"id": "affaires", "nom": "Droit des affaires OHADA"}, {"id": "methodo", "nom": "Méthodologie"}, {"id": "histoire", "nom": "Histoire du droit"}, {"id": "ri", "nom": "Relations internationales"}, {"id": "anglais", "nom": "Anglais juridique"}, {"id": "vocabulaire", "nom": "Vocabulaire juridique"}, {"id": "adages", "nom": "Latin juridique"}, {"id": "inedit", "nom": "Droit insoupçonné"}],
+"questions":[
 {"id":"intro-01","matiere":"intro","niveau":"L1","question":"Quelle norme est au sommet de la hiérarchie des normes internes ?","options":["La Constitution","La loi ordinaire","Le décret","L'arrêté ministériel"],"bonne":0,"explication":"Dans la pyramide de Kelsen, chaque norme tire sa validité de la norme supérieure. Au sommet se trouve la Constitution, en Côte d'Ivoire celle du 8 novembre 2016, révisée en 2020."},
 {"id":"intro-02","matiere":"intro","niveau":"L1","question":"Quels sont les caractères essentiels de la règle de droit ?","options":["Générale, abstraite, obligatoire","Individuelle et facultative","Morale et religieuse","Secrète et temporaire"],"bonne":0,"explication":"La règle de droit vise des catégories de personnes et de situations (générale et abstraite). Elle s'impose à tous et l'État peut en sanctionner la violation (obligatoire)."},
 {"id":"intro-03","matiere":"intro","niveau":"L1","question":"Quelle place occupe un traité régulièrement ratifié et publié ?","options":["Au-dessus des lois","Au-dessous des lois","Au niveau des décrets","Sans valeur interne"],"bonne":0,"explication":"Dès leur publication, les traités régulièrement ratifiés ont une autorité supérieure à celle des lois, sous réserve de leur application par l'autre partie (réciprocité)."},
@@ -814,6 +753,53 @@
 {"id":"lat-uti-possidetis-juris","matiere":"adages","niveau":"L1","question":"Que veut dire « Uti possidetis juris » ?","options":["Vous posséderez ce que vous possédiez en droit","Exception d'inexécution","Loi du tribunal saisi","On ne fait pas de tort à celui qui consent"],"bonne":0,"explication":"« Uti possidetis juris » : vous posséderez ce que vous possédiez en droit. Maintien des frontières coloniales à l'indépendance."},
 {"id":"sens-uti-possidetis-juris","matiere":"adages","niveau":"L1","question":"Quelle formule latine signifie « vous posséderez ce que vous possédiez en droit » ?","options":["Uti possidetis juris","Pretium doloris","In abstracto","Infans conceptus pro nato habetur quoties de commodis ejus agitur"],"bonne":0,"explication":"« Uti possidetis juris » : vous posséderez ce que vous possédiez en droit. Maintien des frontières coloniales à l'indépendance."},
 {"id":"lat-volenti-non-fit-injuria","matiere":"adages","niveau":"L1","question":"Que veut dire « Volenti non fit injuria » ?","options":["On ne fait pas de tort à celui qui consent","Comble du droit, comble de l'injustice","Pas deux fois pour la même chose","Les conventions doivent être respectées"],"bonne":0,"explication":"« Volenti non fit injuria » : on ne fait pas de tort à celui qui consent. Le consentement peut écarter la plainte, dans certaines limites."},
-{"id":"sens-volenti-non-fit-injuria","matiere":"adages","niveau":"L1","question":"Quelle formule latine signifie « on ne fait pas de tort à celui qui consent » ?","options":["Volenti non fit injuria","In solidum","De minimis non curat praetor","Nemo auditur propriam turpitudinem allegans"],"bonne":0,"explication":"« Volenti non fit injuria » : on ne fait pas de tort à celui qui consent. Le consentement peut écarter la plainte, dans certaines limites."}
-]
-}
+{"id":"sens-volenti-non-fit-injuria","matiere":"adages","niveau":"L1","question":"Quelle formule latine signifie « on ne fait pas de tort à celui qui consent » ?","options":["Volenti non fit injuria","In solidum","De minimis non curat praetor","Nemo auditur propriam turpitudinem allegans"],"bonne":0,"explication":"« Volenti non fit injuria » : on ne fait pas de tort à celui qui consent. Le consentement peut écarter la plainte, dans certaines limites."},
+{"id":"inedit-dot-interdite-1","matiere":"inedit","niveau":"L2","question":"En Côte d'Ivoire, la pratique de la dot est aujourd'hui…","options":["Non prohibée","Un délit puni de prison","Obligatoire avant le mariage civil","Réservée aux mariages religieux"],"bonne":0,"explication":"L'interdiction posée en 1964 a été abrogée par la loi n° 2019-570 du 26 juin 2019 sur le mariage."},
+{"id":"inedit-dot-interdite-2","matiere":"inedit","niveau":"L2","question":"Quelle année la loi ivoirienne avait-elle interdit la dot ?","options":["1964","1960","1983","2000"],"bonne":0,"explication":"C'était la loi n° 64-381 du 7 octobre 1964."},
+{"id":"inedit-dot-interdite-3","matiere":"inedit","niveau":"L2","question":"Une loi en vigueur que personne n'applique est dite…","options":["Ineffective","Inconstitutionnelle","Rétroactive","Supplétive"],"bonne":0,"explication":"L'interdiction de la dot, très peu respectée de 1964 à 2019, en est un exemple ivoirien."},
+{"id":"inedit-dot-interdite-4","matiere":"inedit","niveau":"L2","question":"Depuis la loi de 2019, l'âge légal du mariage est…","options":["18 ans pour l'homme et la femme","20 ans pour l'homme, 18 ans pour la femme","21 ans pour les deux","16 ans avec accord des parents"],"bonne":0,"explication":"La loi n° 2019-570 a aligné l'âge des deux futurs époux sur 18 ans. Avant, il était de 20 ans pour l'homme."},
+{"id":"inedit-cpi-avant-ratification-1","matiere":"inedit","niveau":"L2","question":"Comment un État non partie au Statut de Rome peut-il accepter la compétence de la CPI ?","options":["Par une déclaration (article 12, paragraphe 3)","Par une loi d'amnistie","Par un vote de l'Union africaine","C'est impossible"],"bonne":0,"explication":"La Côte d'Ivoire a utilisé cette voie dès le 18 avril 2003."},
+{"id":"inedit-cpi-avant-ratification-2","matiere":"inedit","niveau":"L2","question":"En quelle année la Côte d'Ivoire a-t-elle ratifié le Statut de Rome ?","options":["2013","2003","1998","2011"],"bonne":0,"explication":"L'instrument a été déposé le 15 février 2013, dix ans après la déclaration d'acceptation."},
+{"id":"inedit-cpi-avant-ratification-3","matiere":"inedit","niveau":"L2","question":"La déclaration ivoirienne de 2003 à la CPI avait pour effet…","options":["D'accepter la compétence de la Cour","De ratifier le Statut","De quitter la Cour","De créer un tribunal spécial"],"bonne":0,"explication":"Accepter la compétence n'est pas ratifier : l'État reste non partie."},
+{"id":"inedit-cpi-avant-ratification-4","matiere":"inedit","niveau":"L2","question":"La CPI juge…","options":["Des personnes physiques","Des États","Des entreprises","Des partis politiques"],"bonne":0,"explication":"Les différends entre États relèvent, eux, de la Cour internationale de Justice."},
+{"id":"inedit-terre-rurale-1","matiere":"inedit","niveau":"L2","question":"Qui ne peut PAS être propriétaire d'une terre du domaine foncier rural ?","options":["Une SARL ivoirienne","Un Ivoirien majeur","L'État","Une commune"],"bonne":0,"explication":"L'article 1 de la loi de 1998 vise l'État, les collectivités publiques et les personnes physiques ivoiriennes, pas les sociétés."},
+{"id":"inedit-terre-rurale-2","matiere":"inedit","niveau":"L2","question":"Pour exploiter une terre rurale sans pouvoir en être propriétaire, on peut…","options":["La louer","L'acheter au nom d'une société","L'acquérir par simple occupation d'un an","La faire classer en terre urbaine"],"bonne":0,"explication":"La location reste ouverte aux personnes qui ne remplissent pas les conditions d'accès à la propriété."},
+{"id":"inedit-terre-rurale-3","matiere":"inedit","niveau":"L2","question":"La loi de base sur le foncier rural ivoirien date de…","options":["1998","1960","2010","2016"],"bonne":0,"explication":"C'est la loi n° 98-750 du 23 décembre 1998, modifiée notamment en 2004, 2013 et 2019."},
+{"id":"inedit-terre-rurale-4","matiere":"inedit","niveau":"L2","question":"Pourquoi une société ivoirienne ne peut-elle pas acheter une terre rurale ?","options":["C'est une personne morale privée","Elle paie des impôts","Son capital est trop faible","Elle n'a pas de siège"],"bonne":0,"explication":"Seules les personnes physiques ivoiriennes sont admises, à côté de l'État et des collectivités publiques."},
+{"id":"inedit-ccja-evocation-1","matiere":"inedit","niveau":"L2","question":"Après avoir cassé une décision, la CCJA…","options":["Évoque et statue sur le fond","Renvoie toujours devant une cour d'appel","Transmet au Conseil constitutionnel","Classe l'affaire"],"bonne":0,"explication":"C'est l'article 14 du Traité OHADA. Une cour de cassation classique, elle, renvoie."},
+{"id":"inedit-ccja-evocation-2","matiere":"inedit","niveau":"L2","question":"Pour une juridiction, « évoquer » signifie…","options":["Se saisir du fond de l'affaire et le juger","Citer un ancien arrêt","Convoquer un témoin","Refuser de juger"],"bonne":0,"explication":"L'évocation évite le renvoi devant une autre juridiction."},
+{"id":"inedit-ccja-evocation-3","matiere":"inedit","niveau":"L2","question":"Où siège la CCJA ?","options":["Abidjan","Yaoundé","Dakar","Porto-Novo"],"bonne":0,"explication":"Yaoundé accueille le Secrétariat permanent de l'OHADA et Porto-Novo son école de magistrature."},
+{"id":"inedit-ccja-evocation-4","matiere":"inedit","niveau":"L2","question":"Quelle critique adresse-t-on à l'évocation par la CCJA ?","options":["La Cour rejuge des faits loin des parties","La Cour ne motive jamais","La Cour ne juge que le pénal","La Cour est trop lente à être saisie"],"bonne":0,"explication":"L'évocation fait gagner du temps, mais éloigne le juge du fond des justiciables."},
+{"id":"inedit-entreprenant-1","matiere":"inedit","niveau":"L2","question":"Que doit faire l'entreprenant pour débuter son activité ?","options":["Une simple déclaration au greffe","Une immatriculation au RCCM","Des statuts notariés","Un dépôt de capital"],"bonne":0,"explication":"Il est dispensé d'immatriculation, mais doit attendre son numéro de déclaration."},
+{"id":"inedit-entreprenant-2","matiere":"inedit","niveau":"L2","question":"Combien coûte la déclaration de l'entreprenant ?","options":["Rien","10 000 FCFA","50 000 FCFA","1 % du chiffre d'affaires"],"bonne":0,"explication":"L'Acte uniforme prévoit que ses déclarations sont faites sans frais."},
+{"id":"inedit-entreprenant-3","matiere":"inedit","niveau":"L2","question":"L'entreprenant est toujours…","options":["Une personne physique","Une société","Une association","Un salarié"],"bonne":0,"explication":"C'est un entrepreneur individuel : le statut n'existe pas pour une société."},
+{"id":"inedit-entreprenant-4","matiere":"inedit","niveau":"L2","question":"Quand l'entreprenant risque-t-il de perdre son statut ?","options":["S'il dépasse les seuils de chiffre d'affaires deux exercices de suite","S'il change de téléphone","S'il emploie un membre de sa famille","S'il ouvre un compte bancaire"],"bonne":0,"explication":"Le statut est réservé aux petites activités."},
+{"id":"inedit-sas-liberte-1","matiere":"inedit","niveau":"L2","question":"Quelle société OHADA laisse surtout les statuts organiser son fonctionnement ?","options":["La SAS","La SA","La SNC","La SARL"],"bonne":0,"explication":"La liberté statutaire est la marque de la société par actions simplifiée, créée par la réforme de 2014."},
+{"id":"inedit-sas-liberte-2","matiere":"inedit","niveau":"L2","question":"Combien d'associés au minimum pour créer une SAS ?","options":["Un","Deux","Trois","Sept"],"bonne":0,"explication":"L'article 853-1 parle d'un ou plusieurs associés."},
+{"id":"inedit-sas-liberte-3","matiere":"inedit","niveau":"L2","question":"Dans une SAS, l'associé répond des dettes de la société…","options":["Dans la limite de ses apports","Sur tous ses biens","Solidairement avec les autres","Jamais, même pour ses apports"],"bonne":0,"explication":"C'est la différence avec la société en nom collectif, où les associés sont tenus indéfiniment et solidairement."},
+{"id":"inedit-sas-liberte-4","matiere":"inedit","niveau":"L2","question":"La SAS est entrée dans le droit OHADA en…","options":["2014","1997","2010","2019"],"bonne":0,"explication":"Acte uniforme révisé adopté le 30 janvier 2014."},
+{"id":"inedit-mediation-1","matiere":"inedit","niveau":"L2","question":"Quelle est la différence entre un médiateur et un arbitre ?","options":["L'arbitre tranche, le médiateur aide à s'accorder","Le médiateur tranche, l'arbitre conseille","L'arbitre est un juge de l'État","Il n'y en a aucune"],"bonne":0,"explication":"La médiation laisse le dernier mot aux parties."},
+{"id":"inedit-mediation-2","matiere":"inedit","niveau":"L2","question":"L'Acte uniforme OHADA sur la médiation date de…","options":["2017","1998","2010","2014"],"bonne":0,"explication":"Il a été adopté à Conakry le 23 novembre 2017."},
+{"id":"inedit-mediation-3","matiere":"inedit","niveau":"L2","question":"Pour rendre exécutoire un accord de médiation, on demande au juge de…","options":["L'homologuer","L'annuler","Le publier au Journal officiel","Le transformer en loi"],"bonne":0,"explication":"Une fois homologué, l'accord peut être exécuté comme un jugement."},
+{"id":"inedit-mediation-4","matiere":"inedit","niveau":"L2","question":"Qui décide du contenu de l'accord en médiation ?","options":["Les parties","Le médiateur","Le greffier","Le ministre de la Justice"],"bonne":0,"explication":"Le respect de la volonté des parties est un principe directeur de la médiation."},
+{"id":"inedit-amiable-commerce-1","matiere":"inedit","niveau":"L2","question":"Que faut-il faire avant de saisir un tribunal de commerce ivoirien ?","options":["Tenter un règlement amiable","Payer une amende","Saisir le Conseil constitutionnel","Publier un communiqué"],"bonne":0,"explication":"C'est une condition posée par l'article 5 de la loi du 8 décembre 2016."},
+{"id":"inedit-amiable-commerce-2","matiere":"inedit","niveau":"L2","question":"Sans tentative de règlement amiable, la demande devant le tribunal de commerce est…","options":["Irrecevable","Mal fondée","Automatiquement acceptée","Jugée par la CCJA"],"bonne":0,"explication":"Irrecevable : le juge ne regarde pas le fond de l'affaire."},
+{"id":"inedit-amiable-commerce-3","matiere":"inedit","niveau":"L2","question":"Une demande irrecevable est une demande que le juge…","options":["N'examine pas au fond","Trouve injuste","Accepte en partie","Doit juger en urgence"],"bonne":0,"explication":"« Mal fondée » signifie au contraire que le fond a été examiné et rejeté."},
+{"id":"inedit-amiable-commerce-4","matiere":"inedit","niveau":"L2","question":"Qui peut mener la tentative amiable, en dehors des parties ?","options":["Un médiateur ou un conciliateur","Le maire obligatoirement","Un député","Personne"],"bonne":0,"explication":"La Cour d'appel de commerce d'Abidjan admet l'intervention d'un tiers comme un médiateur."},
+{"id":"inedit-donnees-perso-1","matiere":"inedit","niveau":"L2","question":"Quelle autorité protège les données personnelles en Côte d'Ivoire ?","options":["L'ARTCI","La CEI","La BCEAO","La HACA"],"bonne":0,"explication":"La loi n° 2013-450 a confié cette mission à l'autorité de régulation des télécommunications."},
+{"id":"inedit-donnees-perso-2","matiere":"inedit","niveau":"L2","question":"Avant de traiter des données personnelles, une entreprise doit en principe…","options":["Faire une déclaration à l'ARTCI","Obtenir un décret","Saisir un notaire","Ne rien faire"],"bonne":0,"explication":"C'est la formalité préalable prévue par l'article 5 de la loi de 2013."},
+{"id":"inedit-donnees-perso-3","matiere":"inedit","niveau":"L2","question":"En droit ivoirien, un écrit électronique…","options":["Est admis comme preuve, comme le papier","N'a aucune valeur","Vaut seulement entre commerçants","Doit être imprimé pour exister"],"bonne":0,"explication":"C'est l'apport de la loi n° 2013-546 sur les transactions électroniques."},
+{"id":"inedit-donnees-perso-4","matiere":"inedit","niveau":"L2","question":"Demander à une entreprise de corriger une donnée fausse sur toi, c'est exercer ton droit…","options":["De rectification","De préemption","De rétention","De grève"],"bonne":0,"explication":"Il s'ajoute aux droits d'accès, d'opposition et de suppression."},
+{"id":"inedit-startup-act-1","matiere":"inedit","niveau":"L2","question":"Que crée la loi ivoirienne de 2023 sur les startups numériques ?","options":["Un label","Un tribunal spécial","Une taxe sur les applications","Un ordre professionnel"],"bonne":0,"explication":"Le label startup numérique ouvre droit à des avantages fiscaux et sociaux."},
+{"id":"inedit-startup-act-2","matiere":"inedit","niveau":"L2","question":"Qui contrôle le label startup numérique ?","options":["Un comité de labellisation","La CCJA","Le Sénat","Le Conseil constitutionnel"],"bonne":0,"explication":"Le comité valide et contrôle le label."},
+{"id":"inedit-startup-act-3","matiere":"inedit","niveau":"L2","question":"Un texte qui encourage un comportement par des avantages relève du droit…","options":["Incitatif","Répressif","Coutumier","Canonique"],"bonne":0,"explication":"La loi sur les startups en est un exemple : elle récompense au lieu de punir."},
+{"id":"inedit-startup-act-4","matiere":"inedit","niveau":"L2","question":"Pour obtenir le label startup, l'entreprise doit être…","options":["De droit ivoirien","Cotée en bourse","Publique","Installée à l'étranger"],"bonne":0,"explication":"C'est l'une des conditions posées par la loi n° 2023-901."},
+{"id":"inedit-rois-et-justiciables-1","matiere":"inedit","niveau":"L2","question":"Quelle institution regroupe les chefs traditionnels ivoiriens ?","options":["La Chambre nationale des Rois et Chefs traditionnels","Le Sénat","Le Conseil économique et social","La Grande Chancellerie"],"bonne":0,"explication":"Elle est prévue par l'article 175 de la Constitution."},
+{"id":"inedit-rois-et-justiciables-2","matiere":"inedit","niveau":"L2","question":"Un plaideur ivoirien peut-il contester la constitutionnalité d'une loi pendant son procès ?","options":["Oui, par voie d'exception","Non, jamais","Oui, mais seulement au pénal","Seulement s'il est député"],"bonne":0,"explication":"« Tout plaideur » peut le faire devant toute juridiction."},
+{"id":"inedit-rois-et-justiciables-3","matiere":"inedit","niveau":"L2","question":"L'exception d'inconstitutionnalité se soulève…","options":["À l'occasion d'un procès en cours","Avant le vote de la loi","Par pétition","Devant l'Assemblée nationale"],"bonne":0,"explication":"C'est un moyen de défense, différent de la voie d'action."},
+{"id":"inedit-rois-et-justiciables-4","matiere":"inedit","niveau":"L2","question":"La Chambre nationale des Rois et Chefs traditionnels est prévue par…","options":["La Constitution","Un simple arrêté","Un traité OHADA","Une coutume non écrite"],"bonne":0,"explication":"La chefferie traditionnelle a ainsi une reconnaissance constitutionnelle."},
+{"id":"inedit-bail-deux-mois-1","matiere":"inedit","niveau":"L2","question":"Pour un logement, combien de mois de caution le bailleur peut-il exiger au maximum ?","options":["Deux","Trois","Six","Douze"],"bonne":0,"explication":"Deux mois de caution, auxquels peuvent s'ajouter deux mois d'avance."},
+{"id":"inedit-bail-deux-mois-2","matiere":"inedit","niveau":"L2","question":"Un bailleur demande 3 mois d'avance et 3 mois de caution pour un logement. C'est…","options":["Contraire à la loi","Légal à Abidjan","Légal si c'est écrit","Obligatoire"],"bonne":0,"explication":"Le plafond est de deux mois d'avance et deux mois de caution."},
+{"id":"inedit-bail-deux-mois-3","matiere":"inedit","niveau":"L2","question":"Quelle est la différence entre caution et avance sur loyer ?","options":["La caution garantit, l'avance paie des loyers futurs","Il n'y en a pas","L'avance est toujours remboursée","La caution est un impôt"],"bonne":0,"explication":"La caution couvre surtout les dégâts et impayés ; l'avance s'impute sur les loyers."},
+{"id":"inedit-bail-deux-mois-4","matiere":"inedit","niveau":"L2","question":"Le bail d'habitation ivoirien est aujourd'hui encadré par…","options":["Le Code de la construction et de l'habitat","Le Code du travail","Le Traité OHADA","Le Code électoral"],"bonne":0,"explication":"Loi n° 2019-576 du 26 juin 2019. Le bail professionnel, lui, relève de l'OHADA."}
+]}

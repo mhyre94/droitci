@@ -6,7 +6,7 @@ importScripts('js/config.js', 'js/db.js', 'js/core.js');
 
 const CACHE = 'cortex-' + VERSION;
 const FICHIERS = [
-  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/core.js', 'js/orbe.js', 'js/ouverture.js', 'js/app.js', 'fonts/display.woff2', 'fonts/sans.woff2',
+  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/core.js', 'js/orbe.js', 'js/ouverture.js', 'js/cours.js', 'js/clavier.js', 'js/app.js', 'fonts/display.woff2', 'fonts/sans.woff2',
   'data/questions.json', 'data/fiches.json', 'data/ateliers.json', 'data/lexique.json', 'data/examens.json',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png',
 ];

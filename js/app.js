@@ -55,6 +55,18 @@
       ${bas}</section>`;
   }
 
+  function capsule() { // un cours inédit par jour
+    const l = E.fiches.filter((f) => f.nouveau); if (!l.length) return '';
+    const f = l[Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5) % l.length];
+    return `<a class="capsule" href="#/fiche/${f.id}"><small>Le savais-tu ?</small><b>${esc(f.resume)}</b><span>${esc(f.titre)} ${ico('suite')}</span></a>`;
+  }
+  async function avaler(texte, titre) {
+    const id = Date.now().toString(36), defs = Cours.definitions(texte), qs = Cours.questions(defs, id, titre, E.lexique.termes.map((t) => t.terme));
+    if (!qs.length) return toast('Aucune définition trouvée. Écris-les comme ceci : « Terme : définition ».');
+    for (let i = 0; i < 4; i++) setTimeout(() => Orbe.cahier(.8), i * 170);
+    await new Promise((ok) => setTimeout(ok, Orbe.calme ? 0 : 1150)); E.cours = { id, titre, texte, qs }; await afficher();
+  }
+
   /* ---------- Écrans ---------- */
   const VUES = {
     async accueil() {
@@ -77,6 +89,7 @@
         ${carteNotifs(n)}
         <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div><div class="rang"><b>${rang(st.xp).nom}</b><div class="jauge" aria-hidden="true"><i style="width:${rang(st.xp).pct}%"></i></div><small>${rang(st.xp).suivant ? `Encore ${rang(st.xp).reste} XP pour devenir « ${rang(st.xp).suivant} »` : 'Tu es tout en haut. Respect.'}</small></div></section></div>
         <div class="col">${carteQuestion(f, { haut: 'Question flash', bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${f.qid}">Défier sur WhatsApp</button></div>` })}
+        ${capsule()}
         ${bandeauInstall()}
         <section class="groupe"><h2>Ta maîtrise par matière</h2><div class="liste">${niveaux.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><div class="jauge" style="margin-top:8px" role="img" aria-label="Maîtrise ${m.pct} %"><i style="width:${m.pct}%"></i></div></span><small>${m.pct} %</small></button>`).join('')}</div></section></div>`;
     },
@@ -103,6 +116,7 @@
       E.fav = new Set(fav.map((f) => f.id)); E.miennes = miennes.sort((a, b) => b.le - a.le);
       const m = [['', 'Toutes'], ['fav', 'Favoris'], ['moi', 'Mes fiches'], ...E.matieres.filter((x) => E.fiches.some((f) => f.matiere === x.id)).map((x) => [x.id, x.nom])];
       return `${tete('Révision express', '', `<a class="btn" href="#/ecrire">${ico('plus')}Écrire</a>`)}
+        <a class="arrivee importe" href="#/importer"><span><b>Transforme ton cours en QCM</b>Word ou texte. Tout se passe sur ton téléphone.</span>${ico('suite')}</a>
         <input type="search" data-i="chercheFiche" placeholder="Chercher dans les fiches" aria-label="Chercher dans les fiches" value="${esc(E.filtre.fiche)}">
         <div class="puces">${puces('filtreFiche', m, E.filtre.matiere || '')}</div><div id="res">${resFiches()}</div>`;
     },
@@ -113,7 +127,7 @@
       return `${tete(f.titre, '#/fiches', `<button class="rond ${fav ? 'on' : ''}" data-a="favori" data-v="${esc(id)}" aria-pressed="${!!fav}" aria-label="Favori">${ico('signet')}</button>`)}
         <article class="lecture"><p class="chapo">${esc(nomMatiere(f.matiere))}, ${esc(f.niveau || 'fiche perso')}${f.resume ? '. ' + esc(f.resume) : ''}</p>
         ${perso ? `<p style="white-space:pre-wrap">${riche(f.texte)}</p>` : `${f.sections.map((s) => `<section><h2>${esc(s.titre)}</h2><ul>${s.points.map((p) => `<li>${riche(p)}</li>`).join('')}</ul></section>`).join('')}
-        <p class="retenir"><b>À retenir.</b> ${riche(f.retenir)}</p>`}</article>
+        <p class="retenir"><b>À retenir.</b> ${riche(f.retenir)}</p>${f.source ? `<p class="chapo petit"><b>Sources.</b> ${esc(f.source)}. Cours inédit, à vérifier avec ton enseignant.</p>` : ''}`}</article>
         ${perso ? '' : `<label class="champ">Mes notes<textarea data-i="note" data-v="${esc(id)}" placeholder="Ce que ton prof a ajouté, un arrêt, un moyen mnémotechnique…">${esc(note?.texte)}</textarea></label>`}
         <div class="rangee"><button class="btn plein" data-a="quiz" data-v="${esc(f.matiere)}">M'interroger sur cette matière</button><button class="btn" data-a="partagerFiche" data-v="${esc(id)}">${ico('partage')}Partager</button></div>
         ${perso ? `<div class="rangee"><a class="btn" href="#/ecrire/${esc(id)}">Modifier</a><button class="btn danger" data-a="supprimerFiche" data-v="${esc(id)}">Supprimer</button></div>` : ''}`;
@@ -125,6 +139,19 @@
         <label class="champ">Matière<select name="matiere">${E.matieres.map((m) => `<option value="${m.id}" ${m.id === f.matiere ? 'selected' : ''}>${esc(m.nom)}</option>`).join('')}</select></label>
         <label class="champ">Contenu<textarea name="texte" required rows="12" placeholder="Entoure un mot de **deux étoiles** pour le mettre en gras.">${esc(f.texte)}</textarea></label>
         <button class="btn plein">Enregistrer</button></form>`;
+    },
+
+    async importer() {
+      const d = E.cours;
+      if (d) return `${tete('Ton cours est avalé', '#/fiches')}${vivant()}
+        <section class="carte"><h2>${pl(d.qs.length, 'question')} ${d.qs.length > 1 ? 'fabriquées' : 'fabriquée'}</h2><p class="chapo">Relis-les et retire celles qui sonnent faux. Elles arriveront aussi dans tes questions automatiques.</p></section>
+        <form class="groupe" data-f="garderCours"><label class="champ">Nom du cours<input type="text" name="titre" required maxlength="80" value="${esc(d.titre)}"></label><button class="btn plein large">Garder ce cours</button></form>
+        <div class="liste">${d.qs.map((q, i) => `<div class="item"><span><b>${esc(q.options[0])}</b><small>${esc(q.question)}</small></span><button class="rond" data-a="retirerQcm" data-v="${i}" aria-label="Retirer cette question">${ico('croix')}</button></div>`).join('')}</div>
+        <button class="btn" data-a="annulerCours">Recommencer</button>`;
+      return `${tete('Nourris la boule', '#/fiches')}${vivant()}
+        <p class="chapo centre">Donne-lui ton cours. Elle repère les définitions et en fait des QCM, sans rien envoyer sur Internet.</p>
+        <label class="depot">${ico('livre')}<b>Choisir un fichier</b><small>Word (.docx) ou texte (.txt)</small><input type="file" data-c="cours" accept=".docx,.txt,.md,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="invisible"></label>
+        <form class="groupe" data-f="collerCours"><label class="champ">Ou colle ton cours<textarea name="texte" rows="7" required placeholder="Usufruit : droit d'utiliser un bien et d'en percevoir les revenus.&#10;Le dol est une manœuvre destinée à tromper…"></textarea></label><button class="btn plein">Fabriquer mes QCM</button></form>`;
     },
 
     async quiz() {
@@ -211,6 +238,7 @@
         <form class="groupe" data-f="profil"><label class="champ">Prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" value="${esc(p.prenom)}"></label>
           <label class="champ">Niveau<select name="niveau">${['L1 Droit', 'L2 Droit', 'L3 Droit', 'Master', 'Concours'].map((n) => `<option ${n === p.niveau ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="btn">Enregistrer</button></form>
         <section class="groupe"><h2>Apparence</h2><div class="puces libre">${puces('theme', [['dark', 'Sombre'], ['light', 'Clair'], ['auto', 'Automatique']], theme)}</div></section>
+        ${Clavier.tactile ? `<section class="carte"><button class="bascule" role="switch" aria-checked="${Clavier.actif()}" data-a="clavier"><span>Clavier en verre</span><i></i></button><p class="doux petit">Pour les recherches et les champs courts. Il propose des mots de droit.</p></section>` : ''}
         <section class="groupe"><h2>Changer de téléphone</h2><p class="chapo">Exporte ta progression, tes notes et ton accès Premium, puis importe le fichier sur le nouvel appareil.</p>
           <label class="champ">Mot de passe (facultatif)<input type="password" id="mdp" autocomplete="new-password" placeholder="Pour chiffrer le fichier"></label>
           <div class="rangee"><button class="btn" data-a="exporter">Exporter</button><label class="btn">Importer<input type="file" id="fichier" data-c="importer" accept=".json,application/json" hidden></label></div></section>
@@ -252,7 +280,7 @@
     const c = $('#neuro');
     if (!c) return;
     const prog = Object.fromEntries((await DB.all('progres')).map((p) => [p.qid, p])), css = getComputedStyle(document.documentElement), k = (n) => css.getPropertyValue(n).trim();
-    const N = E.questions.length, cote = c.clientWidth, d = Math.min(3, devicePixelRatio || 1), R = cote / 2;
+    const N = Orbe.nb = E.questions.length, cote = c.clientWidth, d = Math.min(3, devicePixelRatio || 1), R = cote / 2;
     c.width = c.height = cote * d;
     const x = c.getContext('2d'); x.scale(d, d);
     const rang = Object.fromEntries(E.matieres.map((m, i) => [m.id, i]));
@@ -380,7 +408,7 @@
   }
 
   /* ---------- Sauvegarde ---------- */
-  const PERSO = ['reponses', 'progres', 'favoris', 'notes', 'brouillons', 'mesfiches', 'examens'], CLES = ['profil', 'stats', 'notifs', 'licence', 'appareil'];
+  const PERSO = ['reponses', 'progres', 'favoris', 'notes', 'brouillons', 'mesfiches', 'examens'], CLES = ['profil', 'stats', 'notifs', 'licence', 'appareil', 'mesqcm'];
   async function cleDe(mdp, sel) {
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sel, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
@@ -422,6 +450,7 @@
     } catch { return toast("Sauvegarde abîmée, rien n'a été modifié"); }
     // L'autorisation de notifier ne se transfère pas : il faut la redonner sur ce téléphone.
     if (permission() !== 'granted') await Core.regler({ actif: false });
+    await DB.ecrire('empreinte', ''); await recharger(); // recharge aussi les QCM de ses cours
     await apresLicence(); await brancher();
     toast('Progression restaurée'); location.hash = '#/';
   }
@@ -431,6 +460,7 @@
     if (navigator.share) try { await navigator.share({ text: texte }); return; } catch (e) { if (e.name === 'AbortError') return; }
     window.open(Core.lienWhatsApp(texte), '_blank', 'noopener');
   };
+  async function recharger() { const q = await Core.chargerQuestions(); E.matieres = q.matieres; E.questions = q.questions; }
   const allerA = (h) => (location.hash === h ? afficher() : (location.hash = h));
   const ACTIONS = {
     async repondre(v, b) {
@@ -492,7 +522,7 @@
       const p = await DB.get('mesfiches', v), f = p || E.fiches.find((x) => x.id === v);
       partager(p ? `${f.titre}\n\n${f.texte}\n\n${Core.lien('')}` : `📘 ${f.titre}\n${f.retenir.replace(/\*/g, '')}\n\nLa fiche complète : ${Core.lien('#/fiche/' + f.id)}`);
     },
-    async supprimerFiche(v) { if (!confirm('Supprimer cette fiche définitivement ?')) return; await DB.del('mesfiches', v); await DB.del('favoris', v); allerA('#/fiches'); },
+    async supprimerFiche(v) { if (!confirm('Supprimer cette fiche définitivement ?')) return; await DB.del('mesfiches', v); await DB.del('favoris', v); if (v[0] === 'c') { const l = (await DB.lire('mesqcm')) || [], id = v.slice(1); for (const q of l) if (q.cours === id) await DB.del('questions', q.id); await DB.ecrire('mesqcm', l.filter((q) => q.cours !== id)); await recharger(); } allerA('#/fiches'); },
     async partagerCopie(v) {
       const at = E.ateliers.find((a) => a.id === v), br = Object.fromEntries((await DB.all('brouillons')).map((b) => [b.id, b.texte]));
       const t = at.etapes.map((e, i) => [e.titre, br[`${v}/${i}`]]).filter((x) => x[1]?.trim()).map((x) => `${x[0]}\n${x[1]}`).join('\n\n');
@@ -507,10 +537,20 @@
     theme(v) { localStorage.setItem('droitci_theme', v); document.documentElement.dataset.theme = v; afficher(true); },
     exporter,
     async installer() { E.invite.prompt(); await E.invite.userChoice; E.invite = null; afficher(true); },
+    retirerQcm(v) { E.cours.qs.splice(+v, 1); if (!E.cours.qs.length) E.cours = null; afficher(true); },
+    annulerCours() { E.cours = null; afficher(); },
+    clavier(v, b) { const oui = b.getAttribute('aria-checked') !== 'true'; Clavier.regler(oui); b.setAttribute('aria-checked', oui); },
     orbe() { if (Orbe.calme) return; Orbe.eclater(); const [t, n] = Bienvenue.hasard(); toast(`${t} (${n})`); },
     demo(v, b) { humeur(v === '1' ? 'juste' : 'faux', b); $('#demo').innerHTML = v === '1' ? '<b>Exact ! +10 XP.</b> Un tribunal rend un jugement, une cour rend un arrêt.' : '<b>Raté !</b> Un tribunal rend un jugement. L\'arrêt vient d\'une cour.'; },
   };
   const FORMULAIRES = {
+    collerCours: (d) => avaler(d.texte, 'Mon cours'),
+    async garderCours(d) {
+      const c = E.cours, titre = d.titre.trim(); if (!c) return;
+      for (const q of c.qs) q.explication = q.explication.replace(/Tiré de ton cours « .* »\.$/, () => `Tiré de ton cours « ${titre} ».`);
+      await DB.put('mesfiches', { id: 'c' + c.id, titre, matiere: 'moi', texte: c.texte.slice(0, 200000), le: Date.now() });
+      await DB.ecrire('mesqcm', [...((await DB.lire('mesqcm')) || []), ...c.qs]); await recharger(); E.cours = null; toast(`${pl(c.qs.length, 'question')} dans « Mes cours »`); location.hash = '#/fiche/c' + c.id;
+    },
     async demarrer(d, f, bouton) {
       await DB.ecrire('profil', { prenom: d.prenom.trim(), niveau: d.niveau });
       navigator.storage?.persist?.(); // demande au navigateur de ne pas effacer la base
@@ -536,6 +576,7 @@
   };
   const CHANGEMENTS = {
     async heure(e) { const n = await Core.notifs(); n[e.dataset.v] = Number(e.value); await Core.regler({ de: n.de, a: Math.max(n.a, n.de + 3) }); brancher(); afficher(true); },
+    async cours(e) { const f = e.files[0]; e.value = ''; if (!f) return; let t; try { t = await Cours.lire(f); } catch (x) { return toast(x.message); } await avaler(t, f.name.replace(/\.\w+$/, '')); },
     async importer(e) { const f = e.files[0]; e.value = ''; if (f) await importer(f); },
   };
 
@@ -597,6 +638,7 @@
     const json = (f) => fetch(`data/${f}.json`).then((r) => r.json());
     const [q, f, a, l, x] = await Promise.all([Core.chargerQuestions(), json('fiches'), json('ateliers'), json('lexique'), json('examens')]);
     Object.assign(E, { matieres: q.matieres, questions: q.questions, fiches: f.fiches, ateliers: a.ateliers, lexique: l, examens: x.examens, prem: await Core.licence() });
+    Clavier.mots = l.termes.map((t) => t.terme);
     await reprendreAncienneVersion();
     // Question en retard à l'ouverture : on la décale de 2 min pour ne pas notifier quelqu'un qui est déjà là.
     if ((await Core.notifs()).actif) await DB.modifier('notifs', {}, (n) => { if (n.prochaine < Date.now()) n.prochaine = Date.now() + 2 * Core.MIN; return n; });
