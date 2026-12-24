@@ -21,7 +21,8 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   const aller = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(250); };
   const ok = (n) => console.log('ok  ' + n);
 
-  await p.goto(base); await p.waitForSelector('[data-f=demarrer]'); await cap('01-bienvenue');
+  await p.goto(base); await p.waitForSelector('#ouverture.joue'); await p.waitForSelector('[data-f=demarrer]'); await p.waitForSelector('#ouverture', { state: 'detached', timeout: 4000 });
+  await p.reload(); await p.waitForSelector('[data-f=demarrer]'); assert.equal(await p.locator('#ouverture').count(), 0); ok("animation d'ouverture : une fois par lancement, puis disparaît"); await cap('01-bienvenue');
   await p.click('[data-a=demo][data-v="1"]'); assert.match(await p.textContent('#demo'), /Exact/);
   await p.fill('[name=prenom]', 'Awa <b>'); await p.click('text=Activer mes questions et commencer');
   await p.waitForSelector('text=Salut Awa <b>'); ok('inscription (et échappement HTML)');
@@ -132,7 +133,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   if (CLE) { await p2.goto(base + '#/premium'); await p2.waitForSelector('text=Ton accès Premium est actif'); } await ctx2.close(); ok('sauvegarde chiffrée, restaurée ailleurs');
 
   // Défi ouvert par un ami sans compte
-  const ctx3 = await b.newContext(); const p3 = await ctx3.newPage(); await p3.goto(base + '#/flash/' + qid); await p3.click('.opt >> nth=0'); await p3.waitForSelector('.verdict'); await ctx3.close(); ok('défi WhatsApp jouable sans inscription');
+  const ctx3 = await b.newContext(); const p3 = await ctx3.newPage(); await p3.goto(base + '#/flash/' + qid); assert.equal(await p3.locator('#ouverture').count(), 0); await p3.click('.opt >> nth=0'); await p3.waitForSelector('.verdict'); await ctx3.close(); ok('défi WhatsApp jouable sans inscription');
 
   if (CAP) { await p.emulateMedia({ colorScheme: 'light' }); await aller('#/profil'); await p.click('[data-a=theme][data-v=light]'); await aller('#/'); await p.waitForTimeout(3500); await cap('08-clair', true); await aller('#/profil'); await p.click('[data-a=theme][data-v=dark]'); await aller('#/'); await p.waitForTimeout(800); await p.setViewportSize({ width: 1280, height: 800 }); await cap('09-ordinateur'); await p.setViewportSize({ width: 390, height: 844 }); }
   // Vrai hors-ligne : serveur éteint

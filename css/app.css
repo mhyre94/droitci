@@ -164,3 +164,17 @@ mark { background: var(--or); color: var(--sur-or); border-radius: 3px; }
   .double #haut { max-width: 1140px; } .double main { max-width: 1140px; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Animation d'ouverture : seulement transform et opacity, pour rester fluide sur un petit téléphone. */
+#ouverture { display: none; }
+#ouverture.joue { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: #060708; animation: ouv-fin .25s 1.75s ease-in both; }
+#ouverture > div { position: relative; width: min(56vw, 240px); aspect-ratio: 1; animation: ouv-pouls .34s 1.24s ease-out both; }
+#ouverture svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#ouverture .haut { transform-origin: 85% 48%; animation: ouv-couvercle 1.1s .15s both; }
+#ouverture .livre { left: -9%; animation: ouv-livre .4s cubic-bezier(.5, 0, .8, .6) both; } #ouverture .l1 { animation-delay: .36s; } #ouverture .l2 { animation-delay: .54s; } #ouverture .l3 { animation-delay: .7s; }
+#ouverture .entier { animation: ouv-entier 1.25s linear both; }
+@keyframes ouv-couvercle { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1.1); } 26%, 84% { transform: rotate(62deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 100% { transform: none; } }
+@keyframes ouv-livre { 0% { transform: translateY(-115%) rotate(-14deg); opacity: 0; } 25% { opacity: 1; } 99% { opacity: 1; } 100% { transform: translateY(6%); opacity: 0; } }
+@keyframes ouv-entier { 0%, 11% { opacity: 1; } 12%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ouv-pouls { 0%, 100% { transform: none; } 40% { transform: scale(1.07, .95); } }
+@keyframes ouv-fin { to { opacity: 0; } }

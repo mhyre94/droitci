@@ -1,7 +1,7 @@
 /* Service Worker de Cortex : hors-ligne + réponses depuis la notification.
    Si tu AJOUTES un fichier à l'app, mets-le dans FICHIERS et change VERSION.
    Pour modifier un fichier existant, rien à faire : il se met à jour tout seul. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 importScripts('js/config.js', 'js/db.js', 'js/core.js');
 
 const CACHE = 'droitci-' + VERSION;
