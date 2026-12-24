@@ -560,7 +560,7 @@
 
   <header>
     <div class="nav-wrap">
-      <div class="brand" onclick="switchView('quiz')">
+      <div class="brand" id="brandLogo" onclick="handleLogoClick()">
         <div class="brand-badge">∞</div>
         <div>
           <span class="brand-title">DroitCI</span>
@@ -570,7 +570,6 @@
       <nav>
         <button class="nav-btn active" data-view="quiz" onclick="switchView('quiz')">Quiz QCM</button>
         <button class="nav-btn" data-view="ajouter" onclick="switchView('ajouter')">+ Ajouter une fiche</button>
-        <button class="nav-btn admin" data-view="admin" onclick="switchView('admin')">Accès Modérateur</button>
       </nav>
     </div>
   </header>
@@ -669,9 +668,6 @@
         </div>
         <button class="btn btn-primary" style="width:100%;" onclick="loginAdmin()">Se connecter</button>
         <p id="adminErr" style="margin-top:10px;font-size:13px;color:var(--red);display:none;"></p>
-        <div class="note-box">
-          Code par défaut : <strong>OTHNIEL2026</strong> (tu peux le changer directement dans le fichier <code>index.html</code> sur GitHub à la ligne <code>const ADMIN_PIN</code>).
-        </div>
       </div>
 
       <div id="adminPanel" style="display:none;">
@@ -1161,10 +1157,29 @@
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    let logoClicks = 0;
+    let logoTimer = null;
+    function handleLogoClick() {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      if (logoClicks >= 3) {
+        logoClicks = 0;
+        switchView("admin");
+        return;
+      }
+      logoTimer = setTimeout(() => {
+        if (logoClicks < 3) switchView("quiz");
+        logoClicks = 0;
+      }, 450);
+    }
+
     // Init
     renderPills();
     updateStats();
     startQuiz();
+    if (new URLSearchParams(window.location.search).get("admin") === "1") {
+      switchView("admin");
+    }
   </script>
 </body>
 </html>
