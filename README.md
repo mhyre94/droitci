@@ -1,4 +1,4 @@
-# DroitCI
+# Cortex
 
 QCM et fiches de droit pour étudiants ivoiriens. PWA hors-ligne, sans compte : prénom, scores, notes et accès Premium restent sur le téléphone.
 

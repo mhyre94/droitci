@@ -1,4 +1,4 @@
-/* Réglages de DroitCI : c'est le seul fichier de code à modifier au quotidien. */
+/* Réglages de Cortex : c'est le seul fichier de code à modifier au quotidien. */
 self.CONFIG = {
   // Ton numéro WhatsApp Business, indicatif compris, chiffres seulement. Ex. : '2250700000000'
   // S'il est vide, WhatsApp s'ouvre mais l'étudiant doit choisir lui-même le contact.

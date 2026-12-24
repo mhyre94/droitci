@@ -1,4 +1,4 @@
-/* Interface de DroitCI. Chaque écran est une fonction de VUES ; chaque bouton data-a appelle ACTIONS. */
+/* Interface de Cortex. Chaque écran est une fonction de VUES ; chaque bouton data-a appelle ACTIONS. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -210,9 +210,9 @@
     },
     async bienvenue() {
       document.body.classList.add('focus');
-      return `<div class="ligne" style="padding-top:16px"><img src="icons/icon-192.png" width="44" height="44" alt=""><b style="font:500 1.3rem var(--titre)">DroitCI</b></div>
+      return `<div class="ligne" style="padding-top:16px"><img src="icons/logo.svg" width="44" height="44" alt=""><b style="font:500 1.3rem var(--titre)">Cortex</b></div>
         <h1 style="font-size:2.5rem">Révise ton droit depuis l'écran verrouillé</h1>
-        <div class="qcm"><div class="demo"><div class="de"><img src="icons/icon-192.png" alt="">DroitCI, maintenant</div><b>Un tribunal rend un arrêt ou un jugement ?</b><div class="duo"><button data-a="demo" data-v="0">Un arrêt</button><button data-a="demo" data-v="1">Un jugement</button></div></div><p id="demo">Essaie : c'est exactement ce que tu recevras dans la journée.</p></div>
+        <div class="qcm"><div class="demo"><div class="de"><img src="icons/icon-192.png" alt="">Cortex, maintenant</div><b>Un tribunal rend un arrêt ou un jugement ?</b><div class="duo"><button data-a="demo" data-v="0">Un arrêt</button><button data-a="demo" data-v="1">Un jugement</button></div></div><p id="demo">Essaie : c'est exactement ce que tu recevras dans la journée.</p></div>
         <form class="groupe" data-f="demarrer"><label class="champ">Ton prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" required></label>
           <label class="champ">Ton niveau<select name="niveau"><option>L1 Droit</option><option>L2 Droit</option><option>L3 Droit</option><option>Master</option><option>Concours</option></select></label>
           <button class="btn plein large">Activer mes questions et commencer</button><button class="btn large" name="sans" value="1">Commencer sans notifications</button></form>
@@ -264,8 +264,8 @@
   }
   function bandeauInstall() {
     if (installee()) return '';
-    if (E.invite) return `<section class="carte"><h2>Installe DroitCI</h2><p class="chapo">Les questions automatiques sont plus fiables une fois l'app installée.</p><button class="btn" data-a="installer">Installer sur mon téléphone</button></section>`;
-    if (iOS) return `<section class="carte"><h2>Installe DroitCI sur ton iPhone</h2><p class="chapo">Dans Safari, touche Partager puis « Sur l'écran d'accueil ». iOS n'autorise les notifications qu'après cette étape.</p></section>`;
+    if (E.invite) return `<section class="carte"><h2>Installe Cortex</h2><p class="chapo">Les questions automatiques sont plus fiables une fois l'app installée.</p><button class="btn" data-a="installer">Installer sur mon téléphone</button></section>`;
+    if (iOS) return `<section class="carte"><h2>Installe Cortex sur ton iPhone</h2><p class="chapo">Dans Safari, touche Partager puis « Sur l'écran d'accueil ». iOS n'autorise les notifications qu'après cette étape.</p></section>`;
     return '';
   }
   function diagnostic(rel) {
@@ -273,7 +273,7 @@
     l.push(Core.boutonsPossibles() >= 2 ? [true, "Réponse directe depuis la notification"] : [false, 'Pas de boutons sur cet appareil : la question s\'ouvre en plein écran en un geste']);
     l.push([installee(), installee() ? 'App installée' : "App non installée : ajoute-la à l'écran d'accueil"]);
     if (CONFIG.RELAIS_URL) l.push([!!rel?.ok, rel?.ok ? "Questions reçues même quand l'app est fermée" : "Réveil à distance pas encore actif : ouvre l'app avec une connexion"]);
-    else l.push([false, "App fermée : les questions peuvent arriver en retard. Laisse DroitCI ouverte en arrière-plan"]);
+    else l.push([false, "App fermée : les questions peuvent arriver en retard. Laisse Cortex ouverte en arrière-plan"]);
     return l;
   }
   const surligner = (t, q) => { // compare sans accents, affiche avec
@@ -316,7 +316,7 @@
   }
   function resultat(s) {
     const justes = s.items.filter((i) => i.choix === question(i.qid).bonne).length, t = s.items.length, r = justes / t;
-    const defi = `⚖️ J'ai eu ${note20(justes, t)}/20 à « ${s.titre} » sur DroitCI. Tu fais mieux ? ${Core.lien('')}`;
+    const defi = `🧠 J'ai eu ${note20(justes, t)}/20 à « ${s.titre} » sur Cortex. Tu fais mieux ? ${Core.lien('')}`;
     return `${tete(s.titre, '')}<section class="offre"><p class="prix">${note20(justes, t)}<small>/20</small></p><h2>${r >= .8 ? 'Très solide.' : r >= .5 ? 'La moyenne est là, consolide.' : 'Relis les rappels ci-dessous, puis recommence.'}</h2><p>${justes} sur ${t} de juste.</p></section>
       <div class="rangee"><button class="btn plein" data-a="refaire">${s.type === 'quiz' ? 'Nouvelle série' : 'Recommencer'}</button><a class="btn" target="_blank" rel="noopener" href="${esc(Core.lienWhatsApp(defi))}">Défier sur WhatsApp</a></div>
       <section class="groupe"><h2>Correction détaillée</h2>${s.items.map((i, k) => { const q = question(i.qid), ok = i.choix === q.bonne; return `<div class="carte"><h3>${k + 1}. ${esc(q.question)}</h3>${ok ? '' : `<p style="color:var(--ko)">${i.choix === null ? 'Sans réponse' : `Ta réponse : ${esc(q.options[i.choix])}`}</p>`}<p style="color:var(--ok);font-weight:650">${esc(q.options[q.bonne])}</p><p class="chapo">${esc(q.explication)}</p></div>`; }).join('')}</section>`;
@@ -332,7 +332,7 @@
 
   /* ---------- Notifications ---------- */
   async function activerNotifs() {
-    if (permission() === 'absente') { toast(iOS ? "Ajoute d'abord DroitCI à l'écran d'accueil" : 'Ce navigateur ne gère pas les notifications'); return false; }
+    if (permission() === 'absente') { toast(iOS ? "Ajoute d'abord Cortex à l'écran d'accueil" : 'Ce navigateur ne gère pas les notifications'); return false; }
     const p = await Notification.requestPermission();
     if (p !== 'granted') { toast(p === 'denied' ? 'Notifications bloquées dans les réglages du navigateur' : 'Autorisation non accordée'); return false; }
     await Core.regler({ actif: true });
@@ -381,14 +381,14 @@
     } else f.donnees = d;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(f)], { type: 'application/json' }));
-    a.download = `droitci-${Core.cleJour()}.json`; a.click();
+    a.download = `cortex-${Core.cleJour()}.json`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     toast('Sauvegarde téléchargée');
   }
   async function importer(fichier) {
     let f, d;
-    try { f = JSON.parse(await fichier.text()); } catch { return toast("Ce fichier n'est pas une sauvegarde DroitCI"); }
-    if (f?.format !== 'droitci-sauvegarde') return toast("Ce fichier n'est pas une sauvegarde DroitCI");
+    try { f = JSON.parse(await fichier.text()); } catch { return toast("Ce fichier n'est pas une sauvegarde Cortex"); }
+    if (f?.format !== 'droitci-sauvegarde') return toast("Ce fichier n'est pas une sauvegarde Cortex");
     if (f.chiffre) {
       const mdp = $('#mdp').value;
       if (!mdp) return toast("Saisis d'abord le mot de passe, puis importe");
@@ -481,7 +481,7 @@
     formule(v) { E.achat.formule = v; afficher(true); }, async copierwave() { try { await navigator.clipboard.writeText(CONFIG.WAVE.replace(/\D/g, '')); toast('Numéro Wave copié'); } catch { toast(`Numéro Wave : ${CONFIG.WAVE}`); } },
     async acheter() {
       const id = await Core.appareil(), p = await DB.lire('profil', {}), vie = E.achat.formule === 'vie';
-      const t = `Bonjour${p.prenom ? `, c'est ${p.prenom}` : ''}. Je veux DroitCI Premium ${vie ? 'à vie' : 'pour 30 jours'}${vie && !CONFIG.PRIX_VIE ? ' (quel est le prix ?)' : ` (${vie ? CONFIG.PRIX_VIE : CONFIG.PRIX_MENSUEL} FCFA)`}. Je paie par Wave.\nMon identifiant : ${id.slice(0, 4)}-${id.slice(4)}`;
+      const t = `Bonjour${p.prenom ? `, c'est ${p.prenom}` : ''}. Je veux Cortex Premium ${vie ? 'à vie' : 'pour 30 jours'}${vie && !CONFIG.PRIX_VIE ? ' (quel est le prix ?)' : ` (${vie ? CONFIG.PRIX_VIE : CONFIG.PRIX_MENSUEL} FCFA)`}. Je paie par Wave.\nMon identifiant : ${id.slice(0, 4)}-${id.slice(4)}`;
       window.open(Core.lienWhatsApp(t, CONFIG.WHATSAPP.replace(/\D/g, '')), '_blank', 'noopener');
     },
     theme(v) { localStorage.setItem('droitci_theme', v); document.documentElement.dataset.theme = v; afficher(true); },
@@ -523,7 +523,7 @@
   const ONGLETS = [['', 'Accueil', 'accueil', ['accueil']], ['fiches', 'Fiches', 'livre', ['fiches', 'fiche', 'ecrire']], ['quiz', "S'entraîner", 'cible', ['quiz', 'examen']], ['methodo', 'Méthodo', 'plume', ['methodo']], ['lexique', 'Lexique', 'loupe', ['lexique']]];
   async function entourage() {
     const st = await Core.stats(), v = route()[0];
-    $('#haut').innerHTML = `<a class="marque" href="#/"><img src="icons/icon-192.png" alt="">DroitCI</a>${st.serie ? `<a class="jeton feu" href="#/historique" aria-label="Série de ${pl(st.serie, 'jour')}">${ico('feu')}${st.serie}</a>` : ''}${E.prem.premium ? '' : `<a class="jeton" href="#/premium">${ico('etoile')}Premium</a>`}<a class="rond" href="#/profil" aria-label="Mon profil">${ico('profil')}</a><span class="barre" aria-hidden="true"><i style="width:${Math.min(100, 100 * (st.jours[Core.cleJour()] || 0) / Math.ceil(E.questions.length / 7))}%"></i></span>`;
+    $('#haut').innerHTML = `<a class="marque" href="#/"><img src="icons/logo.svg" alt="">Cortex</a>${st.serie ? `<a class="jeton feu" href="#/historique" aria-label="Série de ${pl(st.serie, 'jour')}">${ico('feu')}${st.serie}</a>` : ''}${E.prem.premium ? '' : `<a class="jeton" href="#/premium">${ico('etoile')}Premium</a>`}<a class="rond" href="#/profil" aria-label="Mon profil">${ico('profil')}</a><span class="barre" aria-hidden="true"><i style="width:${Math.min(100, 100 * (st.jours[Core.cleJour()] || 0) / Math.ceil(E.questions.length / 7))}%"></i></span>`;
     $('#bas').innerHTML = ONGLETS.map(([h, t, i, vs]) => `<a href="#/${h}" ${vs.includes(v) ? 'aria-current="page"' : ''}>${ico(i)}${t}</a>`).join('');
   }
   let tour = 0;
@@ -553,7 +553,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) viderAttente(); });
 
   /* ---------- Démarrage ---------- */
-  async function reprendreAncienneVersion() { // fiches enregistrées par la première version de DroitCI
+  async function reprendreAncienneVersion() { // fiches enregistrées par la première version de Cortex
     let l; try { l = JSON.parse(localStorage.getItem('droitci_submissions') || '[]'); } catch { l = []; }
     for (const x of l) await DB.put('mesfiches', { id: 'p' + x.id, titre: x.title, matiere: { 'Introduction au droit': 'intro', 'Droit civil': 'personnes', 'Histoire du droit': 'histoire', 'Droit constitutionnel': 'consti', 'Relations internationales': 'ri', 'Anglais juridique': 'anglais' }[x.subject] || 'methodo', texte: x.content || `Fichier : ${x.fileName}`, le: x.id });
     localStorage.removeItem('droitci_submissions');
@@ -582,5 +582,5 @@
     setInterval(() => battre().catch(console.error), 1000);
     if (await DB.lire('profil')) brancher().catch(console.error);
   }
-  demarrer().catch((e) => { console.error(e); $('#vue').innerHTML = `<div class="vide"><h1>DroitCI n'a pas pu démarrer</h1><p>Vérifie ta connexion puis recharge la page. En navigation privée, le stockage local peut être bloqué.</p><button class="btn plein" onclick="location.reload()">Recharger</button></div>`; });
+  demarrer().catch((e) => { console.error(e); $('#vue').innerHTML = `<div class="vide"><h1>Cortex n'a pas pu démarrer</h1><p>Vérifie ta connexion puis recharge la page. En navigation privée, le stockage local peut être bloqué.</p><button class="btn plein" onclick="location.reload()">Recharger</button></div>`; });
 })();

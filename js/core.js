@@ -1,4 +1,4 @@
-/* Moteur de DroitCI, partagé par la page et le Service Worker : score, licence, notifications. */
+/* Moteur de Cortex, partagé par la page et le Service Worker : score, licence, notifications. */
 (() => {
   const MIN = 60e3, JOUR = 864e5;
   const NOTIFS = { actif: false, freq: 60, matieres: [], de: 8, a: 21, prochaine: 0, derniere: 0, jour: '', compte: 0 };
@@ -153,7 +153,7 @@
       { action: 'B', title: lisible ? `B. ${q.options[B]}` : 'Réponse B' },
     ] : [];
     if (n >= 3) actions.push({ action: 'voir', title: "Voir l'explication" });
-    await reg.showNotification(`⚖️ ${nom}`, {
+    await reg.showNotification(`🧠 ${nom}`, {
       ...image,
       body: `${q.question}\nA. ${q.options[A]}\nB. ${q.options[B]}${n < 2 ? '\nTouche pour répondre' : ''}`,
       tag: 'droitci-qcm', renotify: true, requireInteraction: true, vibrate: [80, 40, 80],
@@ -228,7 +228,7 @@
     }
   }
 
-  const texteDefi = (q) => `⚖️ Défi DroitCI : ${q.question}\n\n${melanger(q.options).map((o, i) => `${'ABCD'[i]}. ${o}`).join('\n')}\n\nRéponds ici sans tricher 👉 ${lien('#/flash/' + q.id)}`;
+  const texteDefi = (q) => `🧠 Défi Cortex : ${q.question}\n\n${melanger(q.options).map((o, i) => `${'ABCD'[i]}. ${o}`).join('\n')}\n\nRéponds ici sans tricher 👉 ${lien('#/flash/' + q.id)}`;
   const lienWhatsApp = (texte, numero = '') => `https://wa.me/${numero}?text=${encodeURIComponent(texte)}`;
 
   self.Core = {

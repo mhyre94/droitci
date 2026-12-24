@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "DroitCI : QCM et fiches de droit",
-  "short_name": "DroitCI",
+  "name": "Cortex : QCM et fiches de révision",
+  "short_name": "Cortex",
   "description": "Révise le droit ivoirien par questions flash, même hors connexion.",
   "lang": "fr",
   "start_url": "./",

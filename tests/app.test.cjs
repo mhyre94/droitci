@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert/strict');
 const racine = path.join(__dirname, '..'), CLE = process.argv[2], CAP = process.env.CAPTURES;
-const types = { html: 'text/html', js: 'text/javascript', json: 'application/json', css: 'text/css', png: 'image/png', woff2: 'font/woff2' };
+const types = { html: 'text/html', js: 'text/javascript', json: 'application/json', css: 'text/css', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub Pages
   let f = decodeURIComponent(q.url.split('?')[0]).replace(/^\/droitci/, ''); if (f.endsWith('/')) f += 'index.html';
   fs.readFile(path.join(racine, f), (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': types[f.split('.').pop()] || 'text/plain' }); r.end(d); });
@@ -80,6 +80,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   for (const [h, t] of [['#/', 'Étape 1 sur 7'], ['#/fiches', 'Révision express'], ['#/methodo', 'Méthodologie'], ['#/methodo/cas-pratique', 'Yao'], ['#/lexique', 'Pourvoi'], ['#/quiz', 'Examens blancs'], ['#/notifs', 'Horaires'], ['#/premium', '500 FCFA'], ['#/profil', 'Changer de téléphone'], ['#/historique', 'Dernières réponses'], ['#/ecrire', 'Contenu'], ['#/fiche/mariage', 'Régimes matrimoniaux']]) {
     await aller(h); assert.ok((await p.textContent('#vue')).includes(t), h);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'débordement ' + h);
+    await p.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth), null, { timeout: 5000 });
     await cap('1-' + h.replace(/\W+/g, '-'), h === '#/premium' || h === '#/notifs');
   } ok('tous les écrans, sans débordement à 390 px');
   await p.fill('[data-i=note]', 'Note du prof'); await aller('#/lexique'); await p.fill('[data-i=chercheMot]', 'émancipation'); assert.match(await p.textContent('#res'), /capacité d'un majeur/);

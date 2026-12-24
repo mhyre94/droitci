@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>DroitCI : codes Premium</title>
+<title>Cortex : codes Premium</title>
 <link rel="icon" href="../icons/icon-192.png"><link rel="stylesheet" href="../css/app.css">
 <script>document.documentElement.dataset.theme = localStorage.getItem('droitci_theme') || 'dark';</script>
 </head>
@@ -63,7 +63,7 @@ $('#gen').onsubmit = async (e) => {
   const sig = new Uint8Array(await crypto.subtle.sign(SIGNE, await DB.lire('cle_vente'), Core.messageLicence(id, type, fin)));
   const code = 'DCI1.' + Core.b64.ecrire(new Uint8Array([type, fin >> 8, fin & 255, ...sig]));
   const app = new URL('../', location.href).href;
-  const t = `✅ Ton accès DroitCI Premium est prêt (${jours ? jours + ' jours' : 'à vie'}).\n\n1 clic pour activer :\n${app}#/activer/${code}\n\nOu copie ce code dans l'app, page Premium :\n${code}`;
+  const t = `✅ Ton accès Cortex Premium est prêt (${jours ? jours + ' jours' : 'à vie'}).\n\n1 clic pour activer :\n${app}#/activer/${code}\n\nOu copie ce code dans l'app, page Premium :\n${code}`;
   $('#texte').value = t; $('#wa').href = Core.lienWhatsApp(t); $('#res').hidden = false; $('#res').scrollIntoView({ behavior: 'smooth' });
   localStorage.setItem('droitci_ventes', JSON.stringify([{ id: id.slice(0, 4) + '-' + id.slice(4), client: f.get('client'), jours, le: Date.now() }, ...ventes()])); etat();
 };
