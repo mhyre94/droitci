@@ -24,7 +24,7 @@ Chrome limite les notifications à 2 boutons. Elles proposent donc A et B, et to
 
 ## Enrichir le contenu
 
-753 QCM : 473 rédigés, et 280 tirés du lexique et des adages (`voc-`, `lat-`, `sens-`). Le « trajet » de l'accueil les répartit sur 7 étapes, soit 108 par jour, et se recalcule seul quand tu en ajoutes.
+801 QCM : 521 rédigés, dont 48 inédits à relire (`inedit-`), et 280 tirés du lexique et des adages (`voc-`, `lat-`, `sens-`). Le « trajet » de l'accueil les répartit sur 7 étapes, soit 108 par jour, et se recalcule seul quand tu en ajoutes.
 
 Tout est dans `data/`. Une question :
 
