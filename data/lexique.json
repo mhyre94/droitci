@@ -1,0 +1,420 @@
+{
+  "termes": [
+    {
+      "terme": "Abrogation",
+      "definition": "Suppression d'une règle pour l'avenir. À distinguer de l'annulation, qui est rétroactive."
+    },
+    {
+      "terme": "Absence",
+      "definition": "Situation d'une personne dont on ignore si elle est vivante ou morte."
+    },
+    {
+      "terme": "Acte authentique",
+      "definition": "Acte reçu par un officier public compétent, comme le notaire. Il a une force probante renforcée."
+    },
+    {
+      "terme": "Acte juridique",
+      "definition": "Manifestation de volonté destinée à produire des effets de droit, comme le contrat ou le testament."
+    },
+    {
+      "terme": "Action en justice",
+      "definition": "Droit de soumettre une prétention au juge pour qu'il la dise bien ou mal fondée."
+    },
+    {
+      "terme": "Amendement",
+      "definition": "Modification d'un projet ou d'une proposition de loi pendant la discussion parlementaire."
+    },
+    {
+      "terme": "Appel",
+      "definition": "Voie de recours qui fait rejuger l'affaire en fait et en droit par une juridiction supérieure."
+    },
+    {
+      "terme": "Arrêt",
+      "definition": "Décision rendue par une cour. Un tribunal, lui, rend un jugement."
+    },
+    {
+      "terme": "Arrêté",
+      "definition": "Acte réglementaire ou individuel d'une autorité administrative : ministre, préfet, maire."
+    },
+    {
+      "terme": "Assignation",
+      "definition": "Acte d'huissier par lequel le demandeur cite son adversaire à comparaître."
+    },
+    {
+      "terme": "Ayant cause",
+      "definition": "Personne qui tient un droit d'une autre, appelée auteur. L'héritier est un ayant cause."
+    },
+    {
+      "terme": "Bicamérisme",
+      "definition": "Système dans lequel le Parlement comprend deux chambres."
+    },
+    {
+      "terme": "Capacité",
+      "definition": "Aptitude à être titulaire de droits (jouissance) et à les exercer soi-même (exercice)."
+    },
+    {
+      "terme": "Cassation",
+      "definition": "Annulation par la Cour de cassation d'une décision rendue en dernier ressort."
+    },
+    {
+      "terme": "Caution",
+      "definition": "Personne qui s'engage à payer la dette d'une autre si celle-ci ne paie pas."
+    },
+    {
+      "terme": "CCJA",
+      "definition": "Cour commune de justice et d'arbitrage de l'OHADA, dont le siège est à Abidjan."
+    },
+    {
+      "terme": "Chose jugée (autorité de)",
+      "definition": "Interdiction de rejuger ce qui l'a déjà été entre les mêmes parties, pour le même objet et la même cause."
+    },
+    {
+      "terme": "Clause abusive",
+      "definition": "Stipulation qui crée un déséquilibre significatif au détriment d'une partie."
+    },
+    {
+      "terme": "Common law",
+      "definition": "Système juridique d'origine anglaise où le précédent judiciaire est une source essentielle."
+    },
+    {
+      "terme": "Contradictoire (principe du)",
+      "definition": "Chaque partie doit connaître et pouvoir discuter les arguments et preuves de l'autre."
+    },
+    {
+      "terme": "Contrat synallagmatique",
+      "definition": "Contrat où les parties s'obligent réciproquement, comme la vente."
+    },
+    {
+      "terme": "Coutume",
+      "definition": "Règle née d'un usage répété et ressenti comme obligatoire."
+    },
+    {
+      "terme": "Créance",
+      "definition": "Droit d'exiger d'une personne une prestation ou une somme."
+    },
+    {
+      "terme": "Décret",
+      "definition": "Acte pris par le Président de la République ou le Premier ministre dans l'exercice du pouvoir réglementaire."
+    },
+    {
+      "terme": "Défendeur",
+      "definition": "Personne contre qui un procès est engagé."
+    },
+    {
+      "terme": "Demandeur",
+      "definition": "Personne qui prend l'initiative du procès."
+    },
+    {
+      "terme": "Détournement de pouvoir",
+      "definition": "Usage d'un pouvoir dans un but autre que celui pour lequel il a été confié."
+    },
+    {
+      "terme": "Dol",
+      "definition": "Manœuvres destinées à tromper une personne pour la pousser à contracter."
+    },
+    {
+      "terme": "Dommages-intérêts",
+      "definition": "Somme destinée à réparer le préjudice subi."
+    },
+    {
+      "terme": "Doctrine",
+      "definition": "Ensemble des opinions des auteurs, professeurs et praticiens du droit."
+    },
+    {
+      "terme": "Émancipation",
+      "definition": "Acte qui donne à un mineur la capacité d'un majeur."
+    },
+    {
+      "terme": "Exception d'inconstitutionnalité",
+      "definition": "Moyen par lequel un plaideur conteste la loi qu'on veut lui appliquer."
+    },
+    {
+      "terme": "Exequatur",
+      "definition": "Autorisation d'exécuter en Côte d'Ivoire une décision étrangère ou une sentence arbitrale."
+    },
+    {
+      "terme": "Fait juridique",
+      "definition": "Événement auquel la loi attache des effets de droit qui n'ont pas été recherchés, comme un accident."
+    },
+    {
+      "terme": "Filiation",
+      "definition": "Lien juridique entre un enfant et ses parents."
+    },
+    {
+      "terme": "Force majeure",
+      "definition": "Événement imprévisible, irrésistible et extérieur qui libère le débiteur."
+    },
+    {
+      "terme": "Grosse",
+      "definition": "Copie d'un jugement ou d'un acte notarié revêtue de la formule exécutoire."
+    },
+    {
+      "terme": "Huissier (commissaire) de justice",
+      "definition": "Officier ministériel qui signifie les actes et exécute les décisions."
+    },
+    {
+      "terme": "Hypothèque",
+      "definition": "Garantie sur un immeuble, sans dépossession du propriétaire."
+    },
+    {
+      "terme": "Indivision",
+      "definition": "Situation où plusieurs personnes ont ensemble des droits de même nature sur un bien."
+    },
+    {
+      "terme": "Inamovibilité",
+      "definition": "Garantie du juge du siège, qui ne peut être déplacé sans son accord."
+    },
+    {
+      "terme": "Instance",
+      "definition": "Déroulement du procès, de l'introduction de la demande au jugement."
+    },
+    {
+      "terme": "Jurisprudence",
+      "definition": "Ensemble des décisions de justice, ou solution habituellement retenue."
+    },
+    {
+      "terme": "Légataire",
+      "definition": "Bénéficiaire d'un legs prévu par testament."
+    },
+    {
+      "terme": "Légitime défense",
+      "definition": "Riposte nécessaire et proportionnée à une agression injustifiée. Elle justifie l'infraction."
+    },
+    {
+      "terme": "Lésion",
+      "definition": "Préjudice né du déséquilibre entre les prestations au moment du contrat."
+    },
+    {
+      "terme": "Litispendance",
+      "definition": "Situation où le même litige est porté devant deux juridictions compétentes."
+    },
+    {
+      "terme": "Mise en demeure",
+      "definition": "Acte par lequel le créancier ordonne au débiteur d'exécuter."
+    },
+    {
+      "terme": "Motion de censure",
+      "definition": "Vote par lequel une assemblée met en cause la responsabilité du Gouvernement."
+    },
+    {
+      "terme": "Moyen",
+      "definition": "Argument de droit ou de fait invoqué à l'appui d'une prétention."
+    },
+    {
+      "terme": "Nullité",
+      "definition": "Anéantissement rétroactif d'un acte qui ne remplit pas ses conditions de formation."
+    },
+    {
+      "terme": "OHADA",
+      "definition": "Organisation pour l'harmonisation en Afrique du droit des affaires, créée par le traité de Port-Louis du 17 octobre 1993."
+    },
+    {
+      "terme": "Ordonnance",
+      "definition": "Acte du pouvoir exécutif dans le domaine de la loi, sur habilitation. Aussi : décision d'un juge unique."
+    },
+    {
+      "terme": "Ordre public",
+      "definition": "Règles impératives auxquelles on ne peut déroger par contrat."
+    },
+    {
+      "terme": "Parquet",
+      "definition": "Magistrats du ministère public, qui requièrent au nom de la société."
+    },
+    {
+      "terme": "Patrimoine",
+      "definition": "Ensemble des biens et des obligations d'une personne, évaluables en argent."
+    },
+    {
+      "terme": "Pourvoi",
+      "definition": "Recours en cassation contre une décision rendue en dernier ressort."
+    },
+    {
+      "terme": "Prescription",
+      "definition": "Acquisition ou extinction d'un droit par l'écoulement du temps."
+    },
+    {
+      "terme": "Promulgation",
+      "definition": "Acte par lequel le chef de l'État constate la régularité de la loi et ordonne son exécution."
+    },
+    {
+      "terme": "Quasi-contrat",
+      "definition": "Fait volontaire et licite qui crée une obligation sans contrat, comme la gestion d'affaires."
+    },
+    {
+      "terme": "Quorum",
+      "definition": "Nombre minimum de membres présents pour qu'une assemblée délibère valablement."
+    },
+    {
+      "terme": "Référé",
+      "definition": "Procédure d'urgence permettant d'obtenir une mesure provisoire."
+    },
+    {
+      "terme": "Réserve héréditaire",
+      "definition": "Part de la succession que le défunt ne peut retirer à certains héritiers."
+    },
+    {
+      "terme": "Résolution",
+      "definition": "Anéantissement du contrat pour inexécution."
+    },
+    {
+      "terme": "Saisine",
+      "definition": "Fait de porter une affaire devant une juridiction."
+    },
+    {
+      "terme": "Servitude",
+      "definition": "Charge imposée à un terrain au profit d'un autre, comme un droit de passage."
+    },
+    {
+      "terme": "Subrogation",
+      "definition": "Remplacement d'une personne ou d'un bien par un autre dans un rapport de droit."
+    },
+    {
+      "terme": "Sursis",
+      "definition": "Dispense provisoire d'exécuter une peine."
+    },
+    {
+      "terme": "Tierce opposition",
+      "definition": "Recours ouvert au tiers à qui un jugement cause un préjudice."
+    },
+    {
+      "terme": "Usufruit",
+      "definition": "Droit d'utiliser un bien et d'en percevoir les revenus, sans pouvoir en disposer."
+    },
+    {
+      "terme": "Visa",
+      "definition": "Mention du texte sur lequel s'appuie une décision, en tête de l'arrêt de cassation."
+    }
+  ],
+  "adages": [
+    {
+      "latin": "Accessorium sequitur principale",
+      "traduction": "L'accessoire suit le principal",
+      "explication": "Le cautionnement s'éteint avec la dette principale."
+    },
+    {
+      "latin": "Actori incumbit probatio",
+      "traduction": "La preuve incombe au demandeur",
+      "explication": "Celui qui réclame doit prouver."
+    },
+    {
+      "latin": "Audi alteram partem",
+      "traduction": "Entends l'autre partie",
+      "explication": "Fondement du principe du contradictoire."
+    },
+    {
+      "latin": "Bis de eadem re ne sit actio",
+      "traduction": "Pas deux actions pour la même affaire",
+      "explication": "Exprime l'autorité de la chose jugée."
+    },
+    {
+      "latin": "Contra non valentem agere non currit praescriptio",
+      "traduction": "La prescription ne court pas contre celui qui ne peut agir",
+      "explication": "Protège celui qui est empêché d'agir."
+    },
+    {
+      "latin": "De minimis non curat praetor",
+      "traduction": "Le juge ne s'occupe pas des petites choses",
+      "explication": "Écarte les litiges insignifiants."
+    },
+    {
+      "latin": "Dura lex, sed lex",
+      "traduction": "La loi est dure, mais c'est la loi",
+      "explication": "Elle s'applique même quand elle paraît sévère."
+    },
+    {
+      "latin": "Error communis facit jus",
+      "traduction": "L'erreur commune fait le droit",
+      "explication": "Protège ceux qui se sont fiés à une apparence partagée par tous."
+    },
+    {
+      "latin": "Exceptio non adimpleti contractus",
+      "traduction": "Exception d'inexécution",
+      "explication": "Je peux suspendre mon obligation si l'autre n'exécute pas la sienne."
+    },
+    {
+      "latin": "Fraus omnia corrumpit",
+      "traduction": "La fraude corrompt tout",
+      "explication": "L'acte frauduleux perd ses effets."
+    },
+    {
+      "latin": "Infans conceptus pro nato habetur quoties de commodis ejus agitur",
+      "traduction": "L'enfant conçu est tenu pour né chaque fois qu'il y va de son intérêt",
+      "explication": "Permet notamment d'hériter avant de naître."
+    },
+    {
+      "latin": "In dubio pro reo",
+      "traduction": "Le doute profite à l'accusé",
+      "explication": "Conséquence de la présomption d'innocence."
+    },
+    {
+      "latin": "Jura novit curia",
+      "traduction": "La cour connaît le droit",
+      "explication": "Les parties apportent les faits, le juge dit le droit."
+    },
+    {
+      "latin": "Lex posterior derogat priori",
+      "traduction": "La loi postérieure déroge à la loi antérieure",
+      "explication": "Règle de conflit entre normes de même rang."
+    },
+    {
+      "latin": "Nemo auditur propriam turpitudinem allegans",
+      "traduction": "Nul ne peut invoquer sa propre turpitude",
+      "explication": "Peut faire obstacle aux restitutions après une nullité pour immoralité."
+    },
+    {
+      "latin": "Nemo censetur ignorare legem",
+      "traduction": "Nul n'est censé ignorer la loi",
+      "explication": "L'ignorance de la règle n'excuse pas sa violation."
+    },
+    {
+      "latin": "Nemo plus juris ad alium transferre potest quam ipse habet",
+      "traduction": "Nul ne peut transférer plus de droits qu'il n'en a",
+      "explication": "Le vendeur doit être propriétaire."
+    },
+    {
+      "latin": "Non bis in idem",
+      "traduction": "Pas deux fois pour la même chose",
+      "explication": "Nul n'est poursuivi deux fois pour les mêmes faits."
+    },
+    {
+      "latin": "Nullum crimen, nulla poena sine lege",
+      "traduction": "Pas de crime ni de peine sans loi",
+      "explication": "Principe de légalité en droit pénal."
+    },
+    {
+      "latin": "Pacta sunt servanda",
+      "traduction": "Les conventions doivent être respectées",
+      "explication": "Force obligatoire des contrats et des traités."
+    },
+    {
+      "latin": "Pater is est quem nuptiae demonstrant",
+      "traduction": "Le père est celui que le mariage désigne",
+      "explication": "Présomption de paternité du mari."
+    },
+    {
+      "latin": "Res nullius",
+      "traduction": "Chose sans maître",
+      "explication": "Elle peut être appropriée par occupation."
+    },
+    {
+      "latin": "Res perit domino",
+      "traduction": "La chose périt pour le propriétaire",
+      "explication": "Le propriétaire supporte la perte fortuite."
+    },
+    {
+      "latin": "Specialia generalibus derogant",
+      "traduction": "Les règles spéciales dérogent aux règles générales",
+      "explication": "Applique d'abord le texte le plus précis."
+    },
+    {
+      "latin": "Summum jus, summa injuria",
+      "traduction": "Comble du droit, comble de l'injustice",
+      "explication": "Une application aveugle de la règle peut être injuste."
+    },
+    {
+      "latin": "Testis unus, testis nullus",
+      "traduction": "Un seul témoin, pas de témoin",
+      "explication": "Ancienne règle de preuve, abandonnée aujourd'hui."
+    }
+  ]
+}

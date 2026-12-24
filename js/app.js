@@ -1,0 +1,547 @@
+/* Interface de DroitCI. Chaque écran est une fonction de VUES ; chaque bouton data-a appelle ACTIONS. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const riche = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  const simple = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+  const TRACES = {
+    accueil: 'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z', livre: 'M12 6c-2-1.6-5-2-8-1.6v14c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6v-14C17 4 14 4.4 12 6zm0 0v14',
+    cible: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', plume: 'M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4', loupe: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm5 12 4.500 4.500',
+    feu: 'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 2-2 1-6 2-9.500z', cloche: 'M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4', profil: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.500 20c1-4 4-5 7.500-5s6.500 1 7.500 5',
+    suite: 'M9 5l7 7-7 7', retour: 'M15 5l-7 7 7 7', croix: 'M6 6l12 12M18 6 6 18', signet: 'M7 4h10v16l-5-4-5 4z', partage: 'M12 15V4m-4 4 4-4 4 4M5 13v6h14v-6', chrono: 'M12 6a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zm0 3.500V14l3 2M9.500 3h5',
+    ok: 'M5 12.500l4.500 4.500L19 7.500', cadenas: 'M6 11h12v9H6zm2.500 0V8a3.500 3.500 0 0 1 7 0v3', plus: 'M12 5v14M5 12h14', etoile: 'M12 4l2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.700-5 2.700 1.100-5.500L4 9.700 9.600 9z',
+  };
+  const ico = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACES[n]}"/></svg>`;
+  const toast = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); };
+
+  const E = { matieres: [], questions: [], fiches: [], ateliers: [], lexique: {}, examens: [], prem: { premium: false }, session: null, flash: null, filtre: {}, achat: { formule: 'mois', moyen: 'Wave' } };
+  const nomMatiere = (id) => E.matieres.find((m) => m.id === id)?.nom || id;
+  const question = (id) => E.questions.find((q) => q.id === id);
+  const reg = async () => ('serviceWorker' in navigator ? navigator.serviceWorker.ready : null);
+  const installee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const permission = () => (typeof Notification === 'undefined' ? 'absente' : Notification.permission);
+  const tete = (titre, retour, droite = '') => `<div class="tete">${retour ? `<a class="rond" href="${retour}" aria-label="Retour">${ico('retour')}</a>` : ''}<h1>${esc(titre)}</h1>${droite}</div>`;
+  const item = (href, titre, detail, icone = 'suite') => `<a class="item" href="${href}"><span><b>${esc(titre)}</b>${detail ? `<small>${esc(detail)}</small>` : ''}</span>${ico(icone)}</a>`;
+  const puces = (action, options, actif) => options.map(([id, nom]) => `<button class="puce" data-a="${action}" data-v="${esc(id)}" aria-pressed="${Array.isArray(actif) ? actif.includes(id) : id === actif}">${esc(nom)}</button>`).join('');
+
+  /* ---------- Carte question, commune à tous les modes ---------- */
+  const poser = (q) => ({ qid: q.id, ordre: Core.melanger(q.options.map((_, i) => i)), choix: null });
+  function carteQuestion(it, { haut = '', bas = '', examen = false, jauge = null } = {}) {
+    const q = question(it.qid), fait = !examen && it.choix !== null;
+    return `<section class="qcm" aria-live="polite">
+      <div class="haut"><span>${esc(nomMatiere(q.matiere))}</span><span>${haut}</span></div>
+      ${jauge === null ? '' : `<div class="jauge"><i style="width:${jauge}%"></i></div>`}
+      <h2>${esc(q.question)}</h2>
+      <div class="choix">${it.ordre.map((o, i) => {
+        const c = fait ? (o === q.bonne ? 'bon' : o === it.choix ? 'faux' : '') : it.choix === o ? 'choisi' : '';
+        return `<button class="opt ${c}" data-a="repondre" data-v="${o}" ${fait ? 'disabled' : ''} ${examen ? `aria-pressed="${it.choix === o}"` : ''}><b>${'ABCD'[i]}</b><span>${esc(q.options[o])}</span></button>`;
+      }).join('')}</div>
+      ${fait ? `<div class="verdict"><strong>${it.choix === q.bonne ? `Exact !${it.gain ? ` +${it.gain} XP` : ''}` : 'Raté, voici le rappel'}</strong><p>${esc(q.explication)}</p></div>` : ''}
+      ${bas}</section>`;
+  }
+
+  /* ---------- Écrans ---------- */
+  const VUES = {
+    async accueil() {
+      const [st, n, profil, prog] = await Promise.all([Core.stats(), Core.notifs(), DB.lire('profil', {}), DB.all('progres')]);
+      if (!E.flash || E.flash.jeton) E.flash = poser((await Core.choisir([], 1))[0]);
+      const f = E.flash;
+      const sem = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const c = st.jours[Core.cleJour(d)] || 0;
+        return `<div class="${c ? 'fait' : ''} ${i === 6 ? 'auj' : ''}">${'DLMMJVS'[d.getDay()]}<i>${c || ''}</i></div>`; }).join('');
+      const niveaux = E.matieres.map((m) => { const qs = E.questions.filter((q) => q.matiere === m.id); const pts = qs.reduce((s, q) => s + (prog.find((p) => p.qid === q.id)?.boite || 0), 0);
+        return { ...m, pct: Math.round(100 * Math.min(1, pts / (qs.length * 3))) }; });
+      return `
+        <h1>${profil.prenom ? `Salut ${esc(profil.prenom)}` : 'Prêt à réviser ?'}</h1>
+        ${carteQuestion(f, { haut: 'Question flash', bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${f.qid}">Défier sur WhatsApp</button></div>` })}
+        ${carteNotifs(n)}
+        <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div></section>
+        ${bandeauInstall()}
+        <section class="groupe"><h2>Ta maîtrise par matière</h2><div class="liste">${niveaux.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><div class="jauge" style="margin-top:8px" role="img" aria-label="Maîtrise ${m.pct} %"><i style="width:${m.pct}%"></i></div></span><small>${m.pct} %</small></button>`).join('')}</div></section>`;
+    },
+
+    async flash(qid, jeton) {
+      const q = question(qid);
+      if (!q) return `${tete('Question introuvable', '#/')}<p class="chapo">Elle a peut-être été retirée. Il en reste ${E.questions.length} autres.</p><a class="btn plein" href="#/">Retour à l'accueil</a>`;
+      if (E.flash?.qid !== qid || E.flash.jeton !== (jeton || 'lien')) {
+        E.flash = { ...poser(q), jeton: jeton || 'lien' };
+        const r = jeton && await DB.get('reponses', jeton);
+        if (r) E.flash.choix = r.juste ? q.bonne : -1;
+      }
+      const f = E.flash;
+      document.body.classList.add('focus');
+      $('#vue').classList.add('plein-ecran');
+      return `<div class="tete"><a class="rond" href="#/" aria-label="Fermer">${ico('croix')}</a><span class="chapo">Question flash</span></div>
+        ${carteQuestion(f, { bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${qid}">Défier sur WhatsApp</button></div>` })}
+        ${f.choix === null ? `<button class="btn" data-a="defi" data-v="${qid}">${ico('partage')}Partager le défi sur WhatsApp</button>` : ''}`;
+    },
+
+    async fiches() {
+      const [fav, miennes] = [await DB.all('favoris'), await DB.all('mesfiches')];
+      E.fav = new Set(fav.map((f) => f.id)); E.miennes = miennes.sort((a, b) => b.le - a.le);
+      const m = [['', 'Toutes'], ['fav', 'Favoris'], ['moi', 'Mes fiches'], ...E.matieres.filter((x) => E.fiches.some((f) => f.matiere === x.id)).map((x) => [x.id, x.nom])];
+      return `${tete('Révision express', '', `<a class="btn" href="#/ecrire">${ico('plus')}Écrire</a>`)}
+        <input type="search" data-i="chercheFiche" placeholder="Chercher dans les fiches" aria-label="Chercher dans les fiches" value="${esc(E.filtre.fiche)}">
+        <div class="puces">${puces('filtreFiche', m, E.filtre.matiere || '')}</div><div id="res">${resFiches()}</div>`;
+    },
+    async fiche(id) {
+      const perso = await DB.get('mesfiches', id), f = perso || E.fiches.find((x) => x.id === id);
+      if (!f) return tete('Fiche introuvable', '#/fiches');
+      const [fav, note] = [await DB.get('favoris', id), await DB.get('notes', id)];
+      return `${tete(f.titre, '#/fiches', `<button class="rond ${fav ? 'on' : ''}" data-a="favori" data-v="${esc(id)}" aria-pressed="${!!fav}" aria-label="Favori">${ico('signet')}</button>`)}
+        <article class="lecture"><p class="chapo">${esc(nomMatiere(f.matiere))}, ${esc(f.niveau || 'fiche perso')}${f.resume ? '. ' + esc(f.resume) : ''}</p>
+        ${perso ? `<p style="white-space:pre-wrap">${riche(f.texte)}</p>` : `${f.sections.map((s) => `<section><h2>${esc(s.titre)}</h2><ul>${s.points.map((p) => `<li>${riche(p)}</li>`).join('')}</ul></section>`).join('')}
+        <p class="retenir"><b>À retenir.</b> ${riche(f.retenir)}</p>`}</article>
+        ${perso ? '' : `<label class="champ">Mes notes<textarea data-i="note" data-v="${esc(id)}" placeholder="Ce que ton prof a ajouté, un arrêt, un moyen mnémotechnique…">${esc(note?.texte)}</textarea></label>`}
+        <div class="rangee"><button class="btn plein" data-a="quiz" data-v="${esc(f.matiere)}">M'interroger sur cette matière</button><button class="btn" data-a="partagerFiche" data-v="${esc(id)}">${ico('partage')}Partager</button></div>
+        ${perso ? `<div class="rangee"><a class="btn" href="#/ecrire/${esc(id)}">Modifier</a><button class="btn danger" data-a="supprimerFiche" data-v="${esc(id)}">Supprimer</button></div>` : ''}`;
+    },
+    async ecrire(id) {
+      const f = (id && await DB.get('mesfiches', id)) || {};
+      return `${tete(id ? 'Modifier la fiche' : 'Nouvelle fiche', '#/fiches')}<form data-f="enregistrerFiche" data-v="${esc(id || '')}" class="groupe">
+        <label class="champ">Titre<input type="text" name="titre" required maxlength="120" value="${esc(f.titre)}"></label>
+        <label class="champ">Matière<select name="matiere">${E.matieres.map((m) => `<option value="${m.id}" ${m.id === f.matiere ? 'selected' : ''}>${esc(m.nom)}</option>`).join('')}</select></label>
+        <label class="champ">Contenu<textarea name="texte" required rows="12" placeholder="Entoure un mot de **deux étoiles** pour le mettre en gras.">${esc(f.texte)}</textarea></label>
+        <button class="btn plein">Enregistrer</button></form>`;
+    },
+
+    async quiz() {
+      const s = E.session;
+      if (s && !s.fini) { if (s.type === 'quiz') return vueSerie(s); return VUES.examen(s.id); }
+      if (s?.fini && s.type === 'quiz') return resultat(s);
+      const erreurs = (await DB.all('progres')).filter((p) => p.dernier === false && question(p.qid)).length;
+      return `${tete("S'entraîner")}
+        <section class="groupe"><h2>Série de 10 questions</h2>
+          <div class="liste"><button class="item" data-a="quiz" data-v=""><span><b>Mélange intelligent</b><small>Tes erreurs d'abord, puis du nouveau</small></span>${ico('suite')}</button>
+          ${erreurs ? `<button class="item" data-a="quiz" data-v="erreurs"><span><b>Revoir mes erreurs</b><small>${pl(erreurs, 'question')} à corriger</small></span>${ico('suite')}</button>` : ''}
+          ${E.matieres.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><small>${pl(E.questions.filter((q) => q.matiere === m.id).length, 'question')}</small></span>${ico('suite')}</button>`).join('')}</div></section>
+        <section class="groupe"><h2>Examens blancs chronométrés</h2><div class="liste">${await listeExamens()}</div></section>`;
+    },
+    async examen(id) {
+      const x = E.examens.find((e) => e.id === id), s = E.session;
+      if (!x) return tete('Examen introuvable', '#/quiz');
+      if (s?.type === 'examen' && s.id === id) return s.fini ? resultat(s) : vueSerie(s);
+      if (x.premium && !E.prem.premium) { location.replace('#/premium'); return ''; }
+      return `${tete(x.titre, '#/quiz')}<div class="carte"><p>${esc(x.detail)}.</p><ul class="points">
+        <li>${ico('chrono')}<span>${x.minutes} minutes pour ${x.nombre} questions</span></li><li>${ico('cible')}<span>Pas de correction pendant l'épreuve, tu peux revenir en arrière</span></li><li>${ico('livre')}<span>Correction détaillée à la fin</span></li></ul>
+        <button class="btn plein large" data-a="lancerExamen" data-v="${x.id}">Commencer</button></div>`;
+    },
+
+    async methodo(id) {
+      const at = E.ateliers.find((a) => a.id === id);
+      if (!at) return `${tete('Méthodologie')}<p class="chapo">Tu rédiges étape par étape, puis tu compares avec une proposition de corrigé. Ton brouillon reste sur ton téléphone.</p>
+        <div class="liste">${E.ateliers.map((a) => item('#/methodo/' + a.id, a.titre, `${a.etapes.length} étapes, environ ${a.duree}`)).join('')}</div>
+        <section class="groupe"><h2>Les méthodes en fiche</h2><div class="liste">${E.fiches.filter((f) => f.matiere === 'methodo').map((f) => item('#/fiche/' + f.id, f.titre, f.resume)).join('')}</div></section>`;
+      const br = Object.fromEntries((await DB.all('brouillons')).map((b) => [b.id, b.texte]));
+      return `${tete(at.titre, '#/methodo')}<section class="carte"><h2>${esc(at.sujet.titre)}</h2><p>${esc(at.sujet.texte)}</p><a href="#/fiche/${at.fiche}">Relire la méthode</a></section>
+        ${at.etapes.map((e, i) => `<section class="carte"><h2>${i + 1}. ${esc(e.titre)}</h2><p class="chapo">${esc(e.consigne)}</p>
+          <textarea data-i="brouillon" data-v="${at.id}/${i}" aria-label="${esc(e.titre)}" placeholder="Ta réponse">${esc(br[`${at.id}/${i}`])}</textarea>
+          <details><summary>Comparer avec le corrigé</summary><p class="modele">${esc(e.modele)}</p></details></section>`).join('')}
+        <button class="btn" data-a="partagerCopie" data-v="${at.id}">${ico('partage')}Partager ma copie</button>`;
+    },
+
+    async lexique() {
+      return `${tete('Lexique et adages')}<input type="search" data-i="chercheMot" placeholder="Dol, pourvoi, nemo auditur…" aria-label="Chercher un mot" value="${esc(E.filtre.mot)}">
+        <div class="puces">${puces('filtreMot', [['', 'Tout'], ['termes', 'Termes'], ['adages', 'Adages latins']], E.filtre.sorte || '')}</div><div id="res">${resMots()}</div>`;
+    },
+
+    async notifs() {
+      const n = await Core.notifs(), P = E.prem.premium, rel = await DB.lire('relais');
+      const heures = (min, max, val, nom) => `<select data-c="heure" data-v="${nom}" aria-label="${nom === 'de' ? 'Début' : 'Fin'}">${[...Array(max - min + 1)].map((_, i) => `<option value="${min + i}" ${min + i === val ? 'selected' : ''}>${min + i} h</option>`).join('')}</select>`;
+      return `${tete('Questions automatiques', '#/profil')}
+        <section class="carte"><button class="bascule" role="switch" aria-checked="${n.actif}" data-a="activerNotifs"><span>Recevoir des questions</span><i></i></button>
+          ${n.actif ? `<p class="chapo">${prochaineTexte(n)}</p><button class="btn plein" data-a="maintenant">M'envoyer une question maintenant</button>` : `<p class="chapo">Une question s'affiche sur ton écran verrouillé, tu réponds avec les boutons A ou B.</p>`}</section>
+        <section class="groupe"><h2>Horaires</h2><div class="duo"><label class="champ">De${heures(5, 18, n.de, 'de')}</label><label class="champ">À${heures(Math.max(8, n.de + 3), 23, n.a, 'a')}</label></div></section>
+        <section class="groupe"><div class="ligne"><h2 class="pousse">Fréquence</h2>${P ? '' : `<a class="jeton feu" href="#/premium">${ico('cadenas')}Premium</a>`}</div>
+          <div class="puces libre">${puces('freq', [[30, '30 min'], [60, '1 h'], [120, '2 h']], P ? n.freq : 0)}</div>${P ? '' : `<p class="chapo petit">En gratuit : ${CONFIG.QUOTA_GRATUIT} questions par jour, réparties sur tes horaires.</p>`}</section>
+        <section class="groupe"><h2>Matières ciblées</h2><div class="puces libre">${puces('cibler', [['', 'Toutes'], ...E.matieres.map((m) => [m.id, m.nom])], P && n.matieres.length ? n.matieres : [''])}</div></section>
+        <section class="groupe"><h2>État sur ce téléphone</h2><ul class="points">${diagnostic(rel).map(([ok, t]) => `<li class="${ok ? '' : 'non'}">${ico(ok ? 'ok' : 'croix')}<span>${t}</span></li>`).join('')}</ul></section>`;
+    },
+
+    async premium() {
+      const id = await Core.appareil(), a = E.achat, p = E.prem;
+      if (p.premium) return `${tete('Révision Intensive', '#/profil')}<section class="offre"><h2>Ton accès Premium est actif</h2><p>${p.vie ? 'Accès à vie.' : `Jusqu'au ${dateFr(p.expire)}.`}</p><a class="btn orange" href="#/notifs">Régler mes questions</a></section>
+        ${p.vie ? '' : `<button class="btn" data-a="acheter">Prolonger sur WhatsApp</button>${champCode()}`}`;
+      return `${tete('Révision Intensive', '#/')}
+        ${p.expire ? `<p class="avis ko">Ton accès a pris fin le ${dateFr(p.expire)}. Ta progression est intacte.</p>` : ''}
+        <section class="offre"><p class="prix">${CONFIG.PRIX_MENSUEL} FCFA <small>pour 30 jours</small></p><h2>${CONFIG.RELAIS_URL ? "Une question toutes les 30 minutes, sans ouvrir l'app." : 'Révise sans limite, à ton rythme.'}</h2><p>Environ ${Math.max(1, Math.round(CONFIG.PRIX_MENSUEL / 30))} FCFA par jour. Tu ne paies que si tu renouvelles.</p></section>
+        <ul class="points"><li>${ico('cloche')}<span><b>Questions illimitées</b>, au lieu de ${CONFIG.QUOTA_GRATUIT} par jour</span></li><li>${ico('chrono')}<span><b>Ton rythme</b> : 30 min, 1 h ou 2 h</span></li><li>${ico('cible')}<span><b>Tes matières</b> : cible celle du prochain partiel</span></li><li>${ico('plume')}<span><b>Tous les examens blancs</b>, avec correction détaillée</span></li></ul>
+        <section class="groupe"><h2>1. Choisis et paie</h2>
+          <div class="duo" role="radiogroup" aria-label="Formule">${[['mois', '30 jours', `${CONFIG.PRIX_MENSUEL} FCFA`], ['vie', 'À vie', CONFIG.PRIX_VIE ? `${CONFIG.PRIX_VIE} FCFA` : 'Prix sur demande']].map(([v, t, d]) => `<button class="radio" role="radio" aria-checked="${a.formule === v}" data-a="formule" data-v="${v}">${t}<small>${d}</small></button>`).join('')}</div>
+          <div class="duo" role="radiogroup" aria-label="Paiement">${['Wave', 'Orange Money'].map((v) => `<button class="radio" role="radio" aria-checked="${a.moyen === v}" data-a="moyen" data-v="${v}">${v}</button>`).join('')}</div>
+          <button class="btn orange large" data-a="acheter">Demander mon code sur WhatsApp</button>
+          <p class="chapo petit">Ton identifiant <span class="code" style="font-size:1rem">${id.slice(0, 4)}-${id.slice(4)}</span> est déjà dans le message.</p></section>
+        ${champCode('2. Active ton code')}`;
+    },
+    async activer(code) {
+      const r = await Core.activer(decodeURIComponent(code || ''));
+      if (r.premium) { await apresLicence(); toast('Premium activé'); location.replace('#/premium'); return ''; }
+      return `${tete('Activation impossible', '#/premium')}<p class="avis ko">${esc(r.erreur)}</p><a class="btn" href="#/premium">Retour</a>`;
+    },
+
+    async profil() {
+      const [st, p, id] = [await Core.stats(), await DB.lire('profil', {}), await Core.appareil()];
+      const theme = document.documentElement.dataset.theme;
+      return `${tete('Mon profil')}
+        <section class="carte"><div class="chiffres"><div><b>${st.xp}</b><span>XP</span></div><div><b>${st.record}</b><span>record de série</span></div><div><b>${st.total ? Math.round(100 * st.justes / st.total) : 0} %</b><span>de réussite</span></div></div></section>
+        <div class="liste">${item('#/notifs', 'Questions automatiques', 'Horaires, fréquence, matières')}${item('#/premium', E.prem.premium ? 'Premium actif' : 'Passer en Premium', E.prem.premium ? (E.prem.vie ? 'Accès à vie' : `Jusqu'au ${dateFr(E.prem.expire)}`) : `${CONFIG.PRIX_MENSUEL} FCFA pour 30 jours`)}${item('#/historique', 'Mon historique', pl(st.total, 'réponse'))}</div>
+        <form class="groupe" data-f="profil"><label class="champ">Prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" value="${esc(p.prenom)}"></label>
+          <label class="champ">Niveau<select name="niveau">${['L1 Droit', 'L2 Droit', 'L3 Droit', 'Master', 'Concours'].map((n) => `<option ${n === p.niveau ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="btn">Enregistrer</button></form>
+        <section class="groupe"><h2>Apparence</h2><div class="puces libre">${puces('theme', [['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']], theme)}</div></section>
+        <section class="groupe"><h2>Changer de téléphone</h2><p class="chapo">Exporte ta progression, tes notes et ton accès Premium, puis importe le fichier sur le nouvel appareil.</p>
+          <label class="champ">Mot de passe (facultatif)<input type="password" id="mdp" autocomplete="new-password" placeholder="Pour chiffrer le fichier"></label>
+          <div class="rangee"><button class="btn" data-a="exporter">Exporter</button><label class="btn">Importer<input type="file" id="fichier" data-c="importer" accept=".json,application/json" hidden></label></div></section>
+        ${bandeauInstall()}
+        <p class="chapo petit">Identifiant de l'appareil : ${id.slice(0, 4)}-${id.slice(4)}. Tes données restent sur ce téléphone. Les contenus aident à réviser : vérifie toujours les textes en vigueur et ton cours. Développé par Othniel Atsin.</p>`;
+    },
+    async historique() {
+      const r = (await DB.all('reponses')).sort((a, b) => b.le - a.le).slice(0, 100), ex = (await DB.all('examens')).sort((a, b) => b.le - a.le);
+      return `${tete('Mon historique', '#/profil')}
+        ${ex.length ? `<section class="groupe"><h2>Examens blancs</h2><div class="liste">${ex.map((e) => `<div class="item"><span><b>${esc(e.titre)}</b><small>${dateFr(e.le)}</small></span><b>${note20(e.justes, e.total)}/20</b></div>`).join('')}</div></section>` : ''}
+        ${r.length ? `<section class="groupe"><h2>Dernières réponses</h2><div class="liste">${r.map((x) => { const q = question(x.qid); return q ? `<a class="item" href="#/flash/${x.qid}/${esc(x.id)}"><span><b>${esc(q.question)}</b><small>${dateFr(x.le)}${x.source === 'notification' ? ', depuis une notification' : ''}</small></span><small style="color:var(--${x.juste ? 'ok' : 'ko'})">${x.juste ? 'Juste' : 'Faux'}</small></a>` : ''; }).join('')}</div></section>` : `<div class="vide"><p>Tes réponses s'afficheront ici.</p><a class="btn plein" href="#/quiz">Faire une série</a></div>`}`;
+    },
+    async bienvenue() {
+      document.body.classList.add('focus');
+      return `<div class="ligne" style="padding-top:16px"><img src="icons/icon-192.png" width="44" height="44" alt=""><b style="font:700 1.3rem var(--titre)">DroitCI</b></div>
+        <h1 style="font-size:2.1rem">Révise ton droit depuis l'écran verrouillé</h1>
+        <div class="qcm"><div class="demo"><div class="de"><img src="icons/icon-192.png" alt="">DroitCI, maintenant</div><b>Un tribunal rend un arrêt ou un jugement ?</b><div class="duo"><button data-a="demo" data-v="0">Un arrêt</button><button data-a="demo" data-v="1">Un jugement</button></div></div><p id="demo">Essaie : c'est exactement ce que tu recevras dans la journée.</p></div>
+        <form class="groupe" data-f="demarrer"><label class="champ">Ton prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" required></label>
+          <label class="champ">Ton niveau<select name="niveau"><option>L1 Droit</option><option>L2 Droit</option><option>L3 Droit</option><option>Master</option><option>Concours</option></select></label>
+          <button class="btn plein large">Activer mes questions et commencer</button><button class="btn large" name="sans" value="1">Commencer sans notifications</button></form>
+        <p class="chapo petit">Pas de compte. Ton prénom et tes scores restent sur ton téléphone.</p>`;
+    },
+  };
+
+  /* ---------- Morceaux d'écran ---------- */
+  const dateFr = (t) => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const note20 = (j, t) => (Math.round(j / t * 40) / 2).toLocaleString('fr-FR');
+  const champCode = (titre = 'Activer un code') => `<form class="groupe" data-f="activerCode"><h2>${titre}</h2><textarea name="code" required rows="3" style="min-height:84px" placeholder="Colle ici le message reçu (DCI1.…)" aria-label="Code d'activation" autocapitalize="off" spellcheck="false"></textarea><button class="btn plein">Activer</button><p id="err" role="alert"></p></form>`;
+  function prochaineTexte(n) {
+    if (Core.quotaAtteint(n, E.prem.premium)) return `Tes ${CONFIG.QUOTA_GRATUIT} questions du jour sont parties. Suite demain, ou tout de suite en Premium.`;
+    const d = new Date(n.prochaine), h = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return `Prochaine question vers ${h}${Core.cleJour(d) === Core.cleJour() ? '' : ' demain'}.${E.prem.premium ? '' : ` ${n.jour === Core.cleJour() ? n.compte : 0} sur ${CONFIG.QUOTA_GRATUIT} reçues aujourd'hui.`}`;
+  }
+  function carteNotifs(n) {
+    if (n.actif && permission() === 'granted') return `<a class="carte" style="color:inherit;text-decoration:none" href="#/notifs"><div class="ligne">${ico('cloche')}<span class="pousse">${prochaineTexte(n)}</span>${ico('suite')}</div></a>`;
+    return `<section class="carte"><h2>Reçois tes questions toute seules</h2><p class="chapo">${CONFIG.QUOTA_GRATUIT} fois par jour, une question arrive et tu réponds sans ouvrir l'app.</p><button class="btn plein" data-a="activerNotifs">${ico('cloche')}Activer les questions</button></section>`;
+  }
+  function bandeauInstall() {
+    if (installee()) return '';
+    if (E.invite) return `<section class="carte"><h2>Installe DroitCI</h2><p class="chapo">Les questions automatiques sont plus fiables une fois l'app installée.</p><button class="btn" data-a="installer">Installer sur mon téléphone</button></section>`;
+    if (iOS) return `<section class="carte"><h2>Installe DroitCI sur ton iPhone</h2><p class="chapo">Dans Safari, touche Partager puis « Sur l'écran d'accueil ». iOS n'autorise les notifications qu'après cette étape.</p></section>`;
+    return '';
+  }
+  function diagnostic(rel) {
+    const l = [[permission() === 'granted', permission() === 'granted' ? 'Notifications autorisées' : permission() === 'denied' ? "Notifications bloquées : ouvre les paramètres du navigateur, puis autorise ce site" : permission() === 'absente' ? "Notifications indisponibles : installe d'abord l'app sur l'écran d'accueil" : 'Notifications pas encore autorisées']];
+    l.push(Core.boutonsPossibles() >= 2 ? [true, "Réponse directe depuis la notification"] : [false, 'Pas de boutons sur cet appareil : la question s\'ouvre en plein écran en un geste']);
+    l.push([installee(), installee() ? 'App installée' : "App non installée : ajoute-la à l'écran d'accueil"]);
+    if (CONFIG.RELAIS_URL) l.push([!!rel?.ok, rel?.ok ? "Questions reçues même quand l'app est fermée" : "Réveil à distance pas encore actif : ouvre l'app avec une connexion"]);
+    else l.push([false, "App fermée : les questions peuvent arriver en retard. Laisse DroitCI ouverte en arrière-plan"]);
+    return l;
+  }
+  const surligner = (t, q) => { // compare sans accents, affiche avec
+    if (!q) return esc(t);
+    const i = simple(t).indexOf(simple(q));
+    return i < 0 || simple(t).length !== t.length ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length))}`;
+  };
+  function resFiches() {
+    const q = simple((E.filtre.fiche || '').trim()), m = E.filtre.matiere || '';
+    let l = m === 'moi' ? E.miennes : [...E.miennes, ...E.fiches];
+    if (m === 'fav') l = l.filter((f) => E.fav.has(f.id)); else if (m && m !== 'moi') l = l.filter((f) => f.matiere === m);
+    if (q) l = l.filter((f) => q.split(/\s+/).every((mot) => simple(JSON.stringify(f) + nomMatiere(f.matiere)).includes(mot)));
+    if (l.length) return `<div class="liste">${l.map((f) => item('#/fiche/' + encodeURIComponent(f.id), f.titre, `${nomMatiere(f.matiere)}${f.niveau ? `, ${f.niveau}` : ', fiche perso'}`, E.fav.has(f.id) ? 'signet' : 'suite')).join('')}</div>`;
+    return `<div class="vide"><p>${q ? 'Aucune fiche ne correspond. Essaie un autre mot.' : m === 'fav' ? 'Touche le signet en haut d\'une fiche pour la retrouver ici.' : 'Écris ta première fiche : elle restera sur ton téléphone.'}</p>${m === 'moi' && !q ? '<a class="btn plein" href="#/ecrire">Écrire une fiche</a>' : ''}</div>`;
+  }
+  function resMots() {
+    const brut = (E.filtre.mot || '').trim(), q = simple(brut), s = E.filtre.sorte || '';
+    const ok = (o) => !q || simple(Object.values(o).join(' ')).includes(q);
+    const t = s === 'adages' ? [] : E.lexique.termes.filter(ok).sort((a, b) => !!q && simple(b.terme).startsWith(q) - simple(a.terme).startsWith(q) || a.terme.localeCompare(b.terme, 'fr'));
+    const a = s === 'termes' ? [] : E.lexique.adages.filter(ok);
+    if (!t.length && !a.length) return `<div class="vide"><p>Rien pour « ${esc(brut)} ». Vérifie l'orthographe ou essaie un synonyme.</p></div>`;
+    return `<div class="groupe">${a.length ? `<h2>Adages</h2><dl class="carte">${a.map((x) => `<div><dt lang="la">${surligner(x.latin, brut)}</dt><dd><em>${surligner(x.traduction, brut)}.</em> ${esc(x.explication)}</dd></div>`).join('')}</dl>` : ''}${t.length ? `<h2>Termes</h2><dl class="carte">${t.map((x) => `<div><dt>${surligner(x.terme, brut)}</dt><dd>${esc(x.definition)}</dd></div>`).join('')}</dl>` : ''}</div>`;
+  }
+  async function listeExamens() {
+    const res = await DB.all('examens');
+    return E.examens.map((x) => { const best = Math.max(-1, ...res.filter((r) => r.examen === x.id).map((r) => r.justes / r.total));
+      const bloque = x.premium && !E.prem.premium;
+      return item(bloque ? '#/premium' : '#/examen/' + x.id, x.titre, `${x.nombre} questions, ${x.minutes} min${best >= 0 ? `. Meilleure note : ${note20(best, 1)}/20` : ''}${bloque ? '. Premium' : ''}`, bloque ? 'cadenas' : 'suite'); }).join('');
+  }
+
+  /* ---------- Séries et examens ---------- */
+  const reste = (s) => { const r = Math.max(0, Math.ceil((s.fin - Date.now()) / 1000)); return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`; };
+  function vueSerie(s) {
+    const it = s.items[s.i], ex = s.type === 'examen', der = s.i === s.items.length - 1;
+    document.body.classList.add('focus');
+    const bas = ex ? `<div class="rangee">${s.i ? '<button class="btn second" data-a="avant">Précédente</button>' : ''}<button class="btn" data-a="${der ? 'rendre' : 'apres'}">${der ? 'Rendre ma copie' : it.choix === null ? 'Passer' : 'Suivante'}</button></div>`
+      : it.choix === null ? '' : `<button class="btn" data-a="apres">${der ? 'Voir mon score' : 'Question suivante'}</button>`;
+    return `<div class="tete"><button class="rond" data-a="quitter" aria-label="Quitter">${ico('croix')}</button><h2 style="flex:1">${esc(s.titre)}</h2>${ex ? `<span class="jeton">${ico('chrono')}<span id="chrono">${reste(s)}</span></span>` : ''}</div>
+      ${carteQuestion(it, { haut: `${s.i + 1} sur ${s.items.length}`, bas, examen: ex, jauge: 100 * (s.i + (it.choix !== null)) / s.items.length })}`;
+  }
+  function resultat(s) {
+    const justes = s.items.filter((i) => i.choix === question(i.qid).bonne).length, t = s.items.length, r = justes / t;
+    const defi = `⚖️ J'ai eu ${note20(justes, t)}/20 à « ${s.titre} » sur DroitCI. Tu fais mieux ? ${Core.lien('')}`;
+    return `${tete(s.titre, '')}<section class="offre"><p class="prix">${note20(justes, t)}<small>/20</small></p><h2>${r >= .8 ? 'Très solide.' : r >= .5 ? 'La moyenne est là, consolide.' : 'Relis les rappels ci-dessous, puis recommence.'}</h2><p>${justes} sur ${t} de juste.</p></section>
+      <div class="rangee"><button class="btn plein" data-a="refaire">${s.type === 'quiz' ? 'Nouvelle série' : 'Recommencer'}</button><a class="btn" target="_blank" rel="noopener" href="${esc(Core.lienWhatsApp(defi))}">Défier sur WhatsApp</a></div>
+      <section class="groupe"><h2>Correction détaillée</h2>${s.items.map((i, k) => { const q = question(i.qid), ok = i.choix === q.bonne; return `<div class="carte"><h3>${k + 1}. ${esc(q.question)}</h3>${ok ? '' : `<p style="color:var(--ko)">${i.choix === null ? 'Sans réponse' : `Ta réponse : ${esc(q.options[i.choix])}`}</p>`}<p style="color:var(--ok);font-weight:650">${esc(q.options[q.bonne])}</p><p class="chapo">${esc(q.explication)}</p></div>`; }).join('')}</section>`;
+  }
+  async function rendreCopie() {
+    const s = E.session;
+    if (!s || s.fini) return;
+    s.fini = true; // avant tout await : le chrono et le bouton ne rendent qu'une copie
+    for (const i of s.items) if (i.choix !== null) await Core.repondre({ qid: i.qid, juste: i.choix === question(i.qid).bonne, source: 'examen' });
+    await DB.put('examens', { id: 'e' + Date.now(), examen: s.id, titre: s.titre, le: Date.now(), total: s.items.length, justes: s.items.filter((i) => i.choix === question(i.qid).bonne).length });
+    if (['examen', 'quiz'].includes(route()[0])) await afficher(); else toast('Temps écoulé : ta copie est rendue');
+  }
+
+  /* ---------- Notifications ---------- */
+  async function activerNotifs() {
+    if (permission() === 'absente') { toast(iOS ? "Ajoute d'abord DroitCI à l'écran d'accueil" : 'Ce navigateur ne gère pas les notifications'); return false; }
+    const p = await Notification.requestPermission();
+    if (p !== 'granted') { toast(p === 'denied' ? 'Notifications bloquées dans les réglages du navigateur' : 'Autorisation non accordée'); return false; }
+    await Core.regler({ actif: true });
+    await brancher();
+    return true;
+  }
+  async function premiereQuestion() {
+    if (await DB.lire('premiere')) return;
+    await DB.ecrire('premiere', true);
+    await Core.notifier(await reg(), 'manuel');
+    if (route()[0] === 'accueil') await afficher(true);
+  }
+  /* Branche tous les mécanismes de réveil disponibles sur cet appareil. */
+  async function brancher() {
+    const r = await reg(), n = await Core.notifs();
+    if (!r) return;
+    if (r.periodicSync) try {
+      if (n.actif) await r.periodicSync.register('droitci-qcm', { minInterval: Core.intervalle(n, E.prem.premium) * Core.MIN });
+      else await r.periodicSync.unregister('droitci-qcm');
+    } catch { /* refusé tant que l'app n'est pas installée */ }
+    await Core.synchroniserRelais(r);
+  }
+  async function apresLicence() {
+    E.prem = await Core.licence();
+    if ((await Core.notifs()).actif) { await Core.regler({}); brancher(); }
+    entourage();
+  }
+
+  /* ---------- Sauvegarde ---------- */
+  const PERSO = ['reponses', 'progres', 'favoris', 'notes', 'brouillons', 'mesfiches', 'examens'], CLES = ['profil', 'stats', 'notifs', 'licence', 'appareil'];
+  async function cleDe(mdp, sel) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sel, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function exporter() {
+    const d = { kv: {} };
+    for (const m of PERSO) d[m] = await DB.all(m);
+    for (const c of CLES) d.kv[c] = await DB.lire(c);
+    let f = { format: 'droitci-sauvegarde', version: 1, le: new Date().toISOString() };
+    const mdp = $('#mdp').value;
+    if (mdp) {
+      const sel = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const octets = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cleDe(mdp, sel), new TextEncoder().encode(JSON.stringify(d))));
+      let txt = ''; for (let i = 0; i < octets.length; i += 8192) txt += String.fromCharCode(...octets.subarray(i, i + 8192));
+      f = { ...f, sel: Core.b64.ecrire(sel), iv: Core.b64.ecrire(iv), chiffre: btoa(txt) };
+    } else f.donnees = d;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(f)], { type: 'application/json' }));
+    a.download = `droitci-${Core.cleJour()}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast('Sauvegarde téléchargée');
+  }
+  async function importer(fichier) {
+    let f, d;
+    try { f = JSON.parse(await fichier.text()); } catch { return toast("Ce fichier n'est pas une sauvegarde DroitCI"); }
+    if (f?.format !== 'droitci-sauvegarde') return toast("Ce fichier n'est pas une sauvegarde DroitCI");
+    if (f.chiffre) {
+      const mdp = $('#mdp').value;
+      if (!mdp) return toast("Saisis d'abord le mot de passe, puis importe");
+      try { d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: Core.b64.lire(f.iv) }, await cleDe(mdp, Core.b64.lire(f.sel)), Core.b64.lire(f.chiffre)))); } catch { return toast('Mot de passe incorrect'); }
+    } else d = f.donnees;
+    if (!d?.kv || !PERSO.every((m) => Array.isArray(d[m]))) return toast('Sauvegarde incomplète, rien n\'a été modifié');
+    if (!confirm('Remplacer la progression de ce téléphone par celle du fichier ?')) return;
+    try {
+      await DB.tx(['kv', ...PERSO], 'readwrite', async (s) => {
+        for (const m of PERSO) { s(m).clear(); for (const x of d[m]) s(m).put(x); }
+        for (const c of CLES) if (d.kv[c]) s('kv').put({ cle: c, v: d.kv[c] });
+      });
+    } catch { return toast("Sauvegarde abîmée, rien n'a été modifié"); }
+    // L'autorisation de notifier ne se transfère pas : il faut la redonner sur ce téléphone.
+    if (permission() !== 'granted') await Core.regler({ actif: false });
+    await apresLicence(); await brancher();
+    toast('Progression restaurée'); location.hash = '#/';
+  }
+
+  /* ---------- Actions ---------- */
+  const partager = async (texte) => {
+    if (navigator.share) try { await navigator.share({ text: texte }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    window.open(Core.lienWhatsApp(texte), '_blank', 'noopener');
+  };
+  const allerA = (h) => (location.hash === h ? afficher() : (location.hash = h));
+  const ACTIONS = {
+    async repondre(v) {
+      const o = Number(v), r = route()[0], s = E.session, serie = (r === 'quiz' || r === 'examen') && s && !s.fini;
+      const it = serie ? s.items[s.i] : E.flash, ex = serie && s.type === 'examen';
+      if (ex) { it.choix = o; return afficher(true); }
+      if (it.choix !== null) return;
+      it.choix = o;
+      const jeton = !serie && it.jeton && it.jeton !== 'lien' ? it.jeton : undefined;
+      it.gain = (await Core.repondre({ qid: it.qid, juste: o === question(it.qid).bonne, source: serie ? 'quiz' : 'flash', jeton })).gain;
+      await afficher(true);
+    },
+    async flashSuivante() { const [q] = await Core.choisir([], 1, [E.flash.qid]); E.flash = poser(q); if (route()[0] === 'flash') { E.flash.jeton = 'lien'; location.replace('#/flash/' + q.id); } else afficher(true); },
+    defi: (v) => window.open(Core.lienWhatsApp(Core.texteDefi(question(v))), '_blank', 'noopener'),
+    async quiz(v) {
+      let qs;
+      if (v === 'erreurs') { const p = await DB.all('progres'); qs = Core.melanger(p.filter((x) => x.dernier === false && question(x.qid))).slice(0, 10).map((x) => question(x.qid)); }
+      else qs = await Core.choisir(v ? [v] : [], 10);
+      if (!qs.length) return toast('Plus aucune erreur à revoir');
+      E.session = { type: 'quiz', id: v, titre: v === 'erreurs' ? 'Mes erreurs' : v ? nomMatiere(v) : 'Mélange intelligent', items: Core.melanger(qs).map(poser), i: 0 };
+      allerA('#/quiz');
+    },
+    lancerExamen(v) {
+      const x = E.examens.find((e) => e.id === v);
+      if (x.premium && !E.prem.premium) return allerA('#/premium');
+      const qs = Core.melanger(E.questions.filter((q) => !x.matieres.length || x.matieres.includes(q.matiere))).slice(0, x.nombre);
+      E.session = { type: 'examen', id: v, titre: x.titre, items: qs.map(poser), i: 0, fin: Date.now() + x.minutes * 60000 };
+      afficher();
+    },
+    async apres() { const s = E.session; if (s.i < s.items.length - 1) s.i++; else s.fini = true; await afficher(!s.fini); },
+    async avant() { E.session.i--; await afficher(true); },
+    rendre() { const v = E.session.items.filter((i) => i.choix === null).length; if (!v || confirm(`${pl(v, 'question')} sans réponse. Rendre quand même ?`)) return rendreCopie(); },
+    quitter() { const s = E.session; if (s.type === 'examen' && !confirm('Abandonner cet examen ? Tes réponses seront perdues.')) return; E.session = null; allerA('#/quiz'); },
+    refaire() { const s = E.session; E.session = null; if (s.type === 'quiz') return ACTIONS.quiz(s.id); afficher(); },
+    async activerNotifs() {
+      const n = await Core.notifs();
+      if (n.actif && permission() === 'granted') { await Core.regler({ actif: false }); await brancher(); toast('Questions automatiques coupées'); }
+      else if (await activerNotifs()) { toast('Questions activées'); await premiereQuestion(); }
+      afficher(true);
+    },
+    async maintenant() {
+      const etat = await Core.notifier(await reg(), 'manuel');
+      if (etat === 'quota') { toast(`Tes ${CONFIG.QUOTA_GRATUIT} questions gratuites du jour sont parties`); return allerA('#/premium'); }
+      toast('Regarde tes notifications'); afficher(true);
+    },
+    async freq(v) { if (!E.prem.premium) return allerA('#/premium'); await Core.regler({ freq: Number(v) }); brancher(); afficher(true); },
+    async cibler(v) {
+      if (!E.prem.premium) return allerA('#/premium');
+      const m = (await Core.notifs()).matieres;
+      await Core.regler({ matieres: !v ? [] : m.includes(v) ? m.filter((x) => x !== v) : [...m, v] }); afficher(true);
+    },
+    filtreFiche(v) { E.filtre.matiere = v; afficher(true); },
+    filtreMot(v) { E.filtre.sorte = v; afficher(true); },
+    async favori(v) { if (await DB.get('favoris', v)) await DB.del('favoris', v); else { await DB.put('favoris', { id: v, le: Date.now() }); toast('Ajoutée à tes favoris'); } afficher(true); },
+    async partagerFiche(v) {
+      const p = await DB.get('mesfiches', v), f = p || E.fiches.find((x) => x.id === v);
+      partager(p ? `${f.titre}\n\n${f.texte}\n\n${Core.lien('')}` : `📘 ${f.titre}\n${f.retenir.replace(/\*/g, '')}\n\nLa fiche complète : ${Core.lien('#/fiche/' + f.id)}`);
+    },
+    async supprimerFiche(v) { if (!confirm('Supprimer cette fiche définitivement ?')) return; await DB.del('mesfiches', v); await DB.del('favoris', v); allerA('#/fiches'); },
+    async partagerCopie(v) {
+      const at = E.ateliers.find((a) => a.id === v), br = Object.fromEntries((await DB.all('brouillons')).map((b) => [b.id, b.texte]));
+      const t = at.etapes.map((e, i) => [e.titre, br[`${v}/${i}`]]).filter((x) => x[1]?.trim()).map((x) => `${x[0]}\n${x[1]}`).join('\n\n');
+      if (!t) return toast("Écris d'abord une étape"); partager(`${at.titre} : ${at.sujet.titre}\n\n${t}`);
+    },
+    formule(v) { E.achat.formule = v; afficher(true); }, moyen(v) { E.achat.moyen = v; afficher(true); },
+    async acheter() {
+      const id = await Core.appareil(), p = await DB.lire('profil', {}), vie = E.achat.formule === 'vie';
+      const t = `Bonjour${p.prenom ? `, c'est ${p.prenom}` : ''}. Je veux DroitCI Premium ${vie ? 'à vie' : 'pour 30 jours'}${vie && !CONFIG.PRIX_VIE ? ' (quel est le prix ?)' : ` (${vie ? CONFIG.PRIX_VIE : CONFIG.PRIX_MENSUEL} FCFA)`}. Je paie par ${E.achat.moyen}.\nMon identifiant : ${id.slice(0, 4)}-${id.slice(4)}`;
+      window.open(Core.lienWhatsApp(t, CONFIG.WHATSAPP.replace(/\D/g, '')), '_blank', 'noopener');
+    },
+    theme(v) { localStorage.setItem('droitci_theme', v); document.documentElement.dataset.theme = v; afficher(true); },
+    exporter,
+    async installer() { E.invite.prompt(); await E.invite.userChoice; E.invite = null; afficher(true); },
+    demo(v) { $('#demo').innerHTML = v === '1' ? '<b>Exact ! +10 XP.</b> Un tribunal rend un jugement, une cour rend un arrêt.' : '<b>Raté !</b> Un tribunal rend un jugement. L\'arrêt vient d\'une cour.'; },
+  };
+  const FORMULAIRES = {
+    async demarrer(d, f, bouton) {
+      await DB.ecrire('profil', { prenom: d.prenom.trim(), niveau: d.niveau });
+      navigator.storage?.persist?.(); // demande au navigateur de ne pas effacer la base
+      const active = bouton?.name !== 'sans' && await activerNotifs();
+      allerA(E.apresAccueil || '#/'); // d'abord entrer dans l'app : une notification refusée ne doit pas bloquer
+      if (active) await premiereQuestion();
+    },
+    async profil(d) { await DB.ecrire('profil', { ...(await DB.lire('profil', {})), prenom: d.prenom.trim(), niveau: d.niveau }); toast('Profil enregistré'); },
+    async enregistrerFiche(d, f) { const id = f.dataset.v || 'p' + Date.now(); await DB.put('mesfiches', { id, titre: d.titre.trim(), matiere: d.matiere, texte: d.texte, le: Date.now() }); location.replace('#/fiche/' + id); },
+    async activerCode(d) {
+      const r = await Core.activer(d.code);
+      if (!r.premium) { const e = $('#err'); e.className = 'avis ko'; e.textContent = r.erreur; return; }
+      await apresLicence(); toast('Premium activé. Bonne révision !'); afficher();
+    },
+  };
+  const attente = {};
+  const noter = (magasin, id, texte) => { clearTimeout(attente[id]?.t); const f = () => { delete attente[id]; return texte.trim() ? DB.put(magasin, { id, texte, le: Date.now() }) : DB.del(magasin, id); }; attente[id] = { t: setTimeout(f, 400), f }; };
+  const viderAttente = () => Promise.all(Object.values(attente).map((a) => { clearTimeout(a.t); return a.f(); }));
+  const SAISIES = {
+    chercheFiche(e) { E.filtre.fiche = e.value; $('#res').innerHTML = resFiches(); },
+    chercheMot(e) { E.filtre.mot = e.value; $('#res').innerHTML = resMots(); },
+    note: (e) => noter('notes', e.dataset.v, e.value), brouillon: (e) => noter('brouillons', e.dataset.v, e.value),
+  };
+  const CHANGEMENTS = {
+    async heure(e) { const n = await Core.notifs(); n[e.dataset.v] = Number(e.value); await Core.regler({ de: n.de, a: Math.max(n.a, n.de + 3) }); brancher(); afficher(true); },
+    async importer(e) { const f = e.files[0]; e.value = ''; if (f) await importer(f); },
+  };
+
+  /* ---------- Navigation ---------- */
+  const route = () => { const [v, ...p] = location.hash.replace(/^#\/?/, '').split('/'); return [v || 'accueil', ...p.map((x) => { try { return decodeURIComponent(x); } catch { return x; } })]; };
+  const ONGLETS = [['', 'Accueil', 'accueil', ['accueil']], ['fiches', 'Fiches', 'livre', ['fiches', 'fiche', 'ecrire']], ['quiz', "S'entraîner", 'cible', ['quiz', 'examen']], ['methodo', 'Méthodo', 'plume', ['methodo']], ['lexique', 'Lexique', 'loupe', ['lexique']]];
+  async function entourage() {
+    const st = await Core.stats(), v = route()[0];
+    $('#haut').innerHTML = `<a class="marque" href="#/"><img src="icons/icon-192.png" alt="">DroitCI</a>${st.serie ? `<a class="jeton feu" href="#/historique" aria-label="Série de ${pl(st.serie, 'jour')}">${ico('feu')}${st.serie}</a>` : ''}${E.prem.premium ? '' : `<a class="jeton" href="#/premium">${ico('etoile')}Premium</a>`}<a class="rond" href="#/profil" aria-label="Mon profil">${ico('profil')}</a>`;
+    $('#bas').innerHTML = ONGLETS.map(([h, t, i, vs]) => `<a href="#/${h}" ${vs.includes(v) ? 'aria-current="page"' : ''}>${ico(i)}${t}</a>`).join('');
+  }
+  let tour = 0;
+  /* sobre = même écran mis à jour : ni animation, ni retour en haut */
+  async function afficher(sobre = false) {
+    const moi = ++tour;
+    await viderAttente();
+    let [v, ...p] = route();
+    // Un ami qui ouvre un défi répond tout de suite ; l'inscription vient après.
+    if (!(await DB.lire('profil')) && !['flash', 'activer'].includes(v)) { if (v !== 'accueil' && v !== 'bienvenue') E.apresAccueil = location.hash; v = 'bienvenue'; }
+    document.body.classList.remove('focus'); $('#vue').classList.remove('plein-ecran');
+    const html = await (Object.hasOwn(VUES, v) ? VUES[v] : VUES.accueil)(...p);
+    if (moi !== tour || !html) return;
+    const vue = $('#vue');
+    vue.innerHTML = html;
+    if (sobre !== true) { scrollTo(0, 0); vue.classList.remove('entre'); void vue.offsetWidth; vue.classList.add('entre'); vue.focus({ preventScroll: true }); }
+    entourage();
+  }
+  const proteger = (p) => Promise.resolve(p).catch((e) => { console.error(e); toast("Quelque chose n'a pas marché. Réessaie."); });
+  addEventListener('hashchange', () => { if (E.session?.fini) E.session = null; proteger(afficher()); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) { e.preventDefault(); proteger((async () => ACTIONS[b.dataset.a](b.dataset.v, b))()); } });
+  document.addEventListener('submit', (e) => { const f = e.target; if (!f.dataset.f) return; e.preventDefault(); proteger(FORMULAIRES[f.dataset.f](Object.fromEntries(new FormData(f)), f, e.submitter)); });
+  document.addEventListener('input', (e) => SAISIES[e.target.dataset?.i]?.(e.target));
+  document.addEventListener('change', (e) => { const f = CHANGEMENTS[e.target.dataset?.c]; if (f) proteger(f(e.target)); });
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); E.invite = e; if (['accueil', 'profil'].includes(route()[0])) afficher(true); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) viderAttente(); });
+
+  /* ---------- Démarrage ---------- */
+  async function reprendreAncienneVersion() { // fiches enregistrées par la première version de DroitCI
+    let l; try { l = JSON.parse(localStorage.getItem('droitci_submissions') || '[]'); } catch { l = []; }
+    for (const x of l) await DB.put('mesfiches', { id: 'p' + x.id, titre: x.title, matiere: { 'Introduction au droit': 'intro', 'Droit civil': 'personnes', 'Histoire du droit': 'histoire', 'Droit constitutionnel': 'consti', 'Relations internationales': 'ri', 'Anglais juridique': 'anglais' }[x.subject] || 'methodo', texte: x.content || `Fichier : ${x.fileName}`, le: x.id });
+    localStorage.removeItem('droitci_submissions');
+  }
+  async function battre() { // minuteur local, tant que l'app vit (premier plan ou arrière-plan)
+    const s = E.session;
+    if (s?.type === 'examen' && !s.fini) { const c = $('#chrono'); if (c) c.textContent = reste(s); if (Date.now() >= s.fin) await rendreCopie(); }
+    if (Date.now() - (battre.t || 0) > 15000) { battre.t = Date.now(); const r = await reg(); if (r?.active && await Core.tic(r) === 'envoyee' && ['accueil', 'notifs'].includes(route()[0]) && !document.hidden) afficher(true); }
+  }
+  async function demarrer() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch((e) => console.error('Service Worker', e));
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        if (e.data?.type === 'aller') allerA(e.data.hash);
+        if (e.data?.type === 'maj' && ['accueil', 'historique', 'profil'].includes(route()[0])) afficher(true);
+      });
+    }
+    const json = (f) => fetch(`data/${f}.json`).then((r) => r.json());
+    const [q, f, a, l, x] = await Promise.all([Core.chargerQuestions(), json('fiches'), json('ateliers'), json('lexique'), json('examens')]);
+    Object.assign(E, { matieres: q.matieres, questions: q.questions, fiches: f.fiches, ateliers: a.ateliers, lexique: l, examens: x.examens, prem: await Core.licence() });
+    await reprendreAncienneVersion();
+    // Question en retard à l'ouverture : on la décale de 2 min pour ne pas notifier quelqu'un qui est déjà là.
+    if ((await Core.notifs()).actif) await DB.modifier('notifs', {}, (n) => { if (n.prochaine < Date.now()) n.prochaine = Date.now() + 2 * Core.MIN; return n; });
+    await afficher();
+    setInterval(() => battre().catch(console.error), 1000);
+    if (await DB.lire('profil')) brancher().catch(console.error);
+  }
+  demarrer().catch((e) => { console.error(e); $('#vue').innerHTML = `<div class="vide"><h1>DroitCI n'a pas pu démarrer</h1><p>Vérifie ta connexion puis recharge la page. En navigation privée, le stockage local peut être bloqué.</p><button class="btn plein" onclick="location.reload()">Recharger</button></div>`; });
+})();

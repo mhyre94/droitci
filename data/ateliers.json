@@ -1,0 +1,142 @@
+{
+  "ateliers": [
+    {
+      "id": "fiche-arret",
+      "titre": "Fiche d'arrêt",
+      "fiche": "methode-arret",
+      "duree": "25 min",
+      "sujet": {
+        "titre": "Req., 3 août 1915, Clément-Bayard (résumé pédagogique)",
+        "texte": "Un propriétaire, M. Coquerel, fait dresser sur son terrain des carcasses de bois de seize mètres de haut, surmontées de piquets de fer pointus, en face du hangar où son voisin Clément-Bayard abrite ses ballons dirigeables. Un dirigeable s'y déchire. La cour d'appel d'Amiens condamne M. Coquerel à réparer le dommage et à enlever les piquets : l'installation n'avait aucune utilité pour lui et ne visait qu'à nuire. Il se pourvoit en cassation en invoquant son droit de propriété. La Cour rejette le pourvoi : en se fondant sur ces constatations, la cour d'appel a pu retenir un abus du droit de propriété."
+      },
+      "etapes": [
+        {
+          "titre": "Les faits",
+          "consigne": "Qualifie les personnes et raconte dans l'ordre, sans argument juridique.",
+          "modele": "Un propriétaire a élevé sur son fonds des constructions en bois surmontées de piquets de fer, face au hangar de son voisin, exploitant de dirigeables. L'un des dirigeables a été endommagé par ces installations."
+        },
+        {
+          "titre": "La procédure",
+          "consigne": "Qui a agi ? Qu'a décidé la cour d'appel ? Qui forme le pourvoi ?",
+          "modele": "Le voisin a agi en réparation et en enlèvement des ouvrages. La cour d'appel d'Amiens a accueilli sa demande. Le propriétaire a formé un pourvoi."
+        },
+        {
+          "titre": "Les prétentions",
+          "consigne": "Oppose la thèse du pourvoi à la motivation de la cour d'appel.",
+          "modele": "Le propriétaire soutient qu'il n'a fait qu'exercer son droit de propriété sur son terrain, sans pouvoir commettre de faute. La cour d'appel retient que l'installation ne présentait aucune utilité et n'avait été érigée que pour nuire."
+        },
+        {
+          "titre": "Le problème de droit",
+          "consigne": "Une seule question, générale, sans nom propre.",
+          "modele": "Le propriétaire qui exerce son droit dans le seul but de nuire à autrui, sans utilité pour lui-même, engage-t-il sa responsabilité ?"
+        },
+        {
+          "titre": "La solution",
+          "consigne": "Donne la réponse de la Cour et le sens de l'arrêt.",
+          "modele": "Oui. La chambre des requêtes rejette le pourvoi : les juges du fond ont pu déduire de l'inutilité de l'ouvrage et de l'intention de nuire un abus du droit de propriété, qui oblige à réparer."
+        }
+      ]
+    },
+    {
+      "id": "commentaire",
+      "titre": "Commentaire d'arrêt",
+      "fiche": "methode-arret",
+      "duree": "45 min",
+      "sujet": {
+        "titre": "Commente l'arrêt Clément-Bayard (Req., 3 août 1915)",
+        "texte": "Un propriétaire, M. Coquerel, fait dresser sur son terrain des carcasses de bois de seize mètres de haut, surmontées de piquets de fer pointus, en face du hangar où son voisin Clément-Bayard abrite ses ballons dirigeables. Un dirigeable s'y déchire. La cour d'appel d'Amiens condamne M. Coquerel à réparer le dommage et à enlever les piquets : l'installation n'avait aucune utilité pour lui et ne visait qu'à nuire. Il se pourvoit en cassation en invoquant son droit de propriété. La Cour rejette le pourvoi : en se fondant sur ces constatations, la cour d'appel a pu retenir un abus du droit de propriété."
+      },
+      "etapes": [
+        {
+          "titre": "L'introduction",
+          "consigne": "Accroche, présentation de l'arrêt, faits, procédure, thèses, problème, solution, annonce du plan.",
+          "modele": "« Le droit cesse où l'abus commence », écrivait Planiol. L'arrêt du 3 août 1915 illustre pourtant l'idée d'un droit réel dont l'usage devient fautif. [Reprends ensuite ta fiche d'arrêt.] La Cour consacre l'abus du droit de propriété (I) tout en l'enfermant dans des critères stricts (II)."
+        },
+        {
+          "titre": "Le plan",
+          "consigne": "Écris I, A, B, II, A, B. Chaque titre doit porter une idée tirée de l'arrêt.",
+          "modele": "I. La consécration d'une limite au droit de propriété\n  A. Le rejet d'un droit absolu\n  B. Le recours à la responsabilité pour faute\nII. Une limite strictement encadrée\n  A. Le double critère de l'inutilité et de l'intention de nuire\n  B. Une portée durable mais circonscrite"
+        },
+        {
+          "titre": "Une sous-partie (I, A)",
+          "consigne": "Rédige : cite l'arrêt, explique-le, puis confronte-le au droit positif.",
+          "modele": "L'article 544 du Code civil définit la propriété comme le droit de jouir et disposer des choses « de la manière la plus absolue ». Le pourvoi en déduisait une immunité. La Cour l'écarte : l'usage du droit reste soumis au contrôle du juge. Le même article réservait d'ailleurs l'usage prohibé par les lois et règlements."
+        },
+        {
+          "titre": "La portée (II, B)",
+          "consigne": "Que change cet arrêt ? Quelles limites ?",
+          "modele": "L'abus de droit a été étendu à d'autres matières. Mais l'exigence d'une intention de nuire le rend difficile à prouver : c'est pourquoi la jurisprudence française a ensuite développé, à côté, la théorie des troubles anormaux de voisinage, indépendante de toute faute."
+        }
+      ]
+    },
+    {
+      "id": "dissertation",
+      "titre": "Dissertation juridique",
+      "fiche": "methode-dissertation",
+      "duree": "60 min",
+      "sujet": {
+        "titre": "Sujet",
+        "texte": "La loi est-elle encore la source principale du droit ?"
+      },
+      "etapes": [
+        {
+          "titre": "Définir les termes",
+          "consigne": "Définis « loi », « source », et explique ce que suppose « encore ».",
+          "modele": "La loi au sens strict est le texte voté par le Parlement. Une source du droit est ce qui crée des règles obligatoires. « Encore » suppose une primauté passée et suggère son déclin."
+        },
+        {
+          "titre": "La problématique",
+          "consigne": "Transforme le sujet en vraie question juridique, avec une tension.",
+          "modele": "La multiplication des normes concurrentes, supranationales et jurisprudentielles, a-t-elle privé la loi de sa place centrale, ou seulement transformé son rôle ?"
+        },
+        {
+          "titre": "Le plan détaillé",
+          "consigne": "Deux parties, deux sous-parties, sans verbe conjugué.",
+          "modele": "I. Une primauté contestée\n  A. La soumission de la loi à des normes supérieures (Constitution, OHADA, UEMOA)\n  B. La concurrence du règlement et de la jurisprudence\nII. Une place maintenue\n  A. La légitimité démocratique de la loi\n  B. Un domaine réservé essentiel (libertés, infractions, état des personnes)"
+        },
+        {
+          "titre": "L'introduction complète",
+          "consigne": "Assemble accroche, définitions, intérêt, problématique et annonce.",
+          "modele": "« La loi est l'expression de la volonté générale » (article 6 de la Déclaration de 1789). Cette formule a longtemps justifié sa suprématie. [Définitions.] L'intérêt du sujet est renouvelé par l'intégration régionale : une grande partie du droit des affaires ivoirien provient des actes uniformes OHADA. [Problématique.] La primauté de la loi est certes contestée (I), mais sa place demeure centrale (II)."
+        }
+      ]
+    },
+    {
+      "id": "cas-pratique",
+      "titre": "Cas pratique",
+      "fiche": "methode-cas",
+      "duree": "30 min",
+      "sujet": {
+        "titre": "La succession de Yao",
+        "texte": "Yao, domicilié à Bouaké, meurt dans un accident le 10 mars 2025. Son épouse Aya est enceinte de six mois. L'enfant, Kofi, naît le 5 juin 2025 et respire, mais il décède deux jours plus tard. Les frères de Yao affirment que Kofi n'a jamais pu hériter, car il n'était pas né au jour du décès de son père. Qu'en pensez-vous ?"
+      },
+      "etapes": [
+        {
+          "titre": "Qualifier les faits",
+          "consigne": "Remplace les prénoms par des qualités juridiques et relève les dates utiles.",
+          "modele": "Un homme marié décède en laissant une épouse enceinte. L'enfant, conçu avant le décès, naît vivant trois mois après puis meurt. Les collatéraux du défunt contestent sa vocation successorale."
+        },
+        {
+          "titre": "La question de droit",
+          "consigne": "Pose la question en termes généraux.",
+          "modele": "Un enfant conçu mais non encore né au jour de l'ouverture de la succession peut-il hériter s'il naît vivant et décède peu après ?"
+        },
+        {
+          "titre": "La majeure",
+          "consigne": "Énonce la règle et toutes ses conditions, avec le texte.",
+          "modele": "Pour succéder, il faut exister à l'ouverture de la succession, qui a lieu au décès. Selon l'article 7 de la loi n° 2019-573 du 26 juin 2019, ne peuvent succéder celui qui n'est pas encore conçu et l'enfant qui n'est pas né vivant. Cette règle prolonge l'adage infans conceptus. À la différence de la loi de 1964, le texte n'exige plus la viabilité."
+        },
+        {
+          "titre": "La mineure",
+          "consigne": "Vérifie chaque condition sur les faits.",
+          "modele": "Aya était enceinte de six mois le 10 mars 2025 : l'enfant était conçu à l'ouverture de la succession. Il a respiré à la naissance : il est né vivant. Sa mort deux jours plus tard est indifférente, puisque la viabilité n'est plus une condition."
+        },
+        {
+          "titre": "La conclusion",
+          "consigne": "Tranche et tire la conséquence pratique.",
+          "modele": "Kofi a hérité de son père. À son décès, les biens recueillis passent dans sa propre succession, à laquelle sa mère a vocation. L'argument des frères de Yao doit être écarté."
+        }
+      ]
+    }
+  ]
+}

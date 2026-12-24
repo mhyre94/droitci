@@ -1,0 +1,12 @@
+{
+  "name": "droitci-relais",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "droitci-relais" }],
+  "vars": {
+    "SITE": "https://mhyre94.github.io/droitci/",
+    "VAPID_PUBLIQUE": "BGVwY0VlFni_GZNC9QmvF-s04IUWXRRvSooPKG2gClUaPQSFzQ6FB095P2CWeUhWAKdItHW5l_bS7dEPkD0NWHY"
+  },
+  "observability": { "enabled": true }
+}

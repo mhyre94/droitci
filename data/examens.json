@@ -1,0 +1,10 @@
+{
+  "examens": [
+    { "id": "decouverte", "titre": "Examen blanc découverte", "detail": "Un tour de toutes les matières de L1", "matieres": ["intro", "personnes", "consti", "institutions"], "nombre": 10, "minutes": 8, "premium": false },
+    { "id": "civil-l1", "titre": "Introduction et personnes", "detail": "Le socle du premier semestre", "matieres": ["intro", "personnes"], "nombre": 16, "minutes": 12, "premium": true },
+    { "id": "consti-l1", "titre": "Constitutionnel et institutions", "detail": "Régimes politiques et justice ivoirienne", "matieres": ["consti", "institutions"], "nombre": 16, "minutes": 12, "premium": true },
+    { "id": "civil-l2", "titre": "Famille et obligations", "detail": "Les deux gros coefficients de L2", "matieres": ["famille", "obligations"], "nombre": 14, "minutes": 10, "premium": true },
+    { "id": "culture", "titre": "Culture juridique", "detail": "Histoire, relations internationales, anglais", "matieres": ["histoire", "ri", "anglais"], "nombre": 12, "minutes": 8, "premium": true },
+    { "id": "marathon", "titre": "Marathon", "detail": "Toutes les matières, comme un vrai partiel", "matieres": [], "nombre": 40, "minutes": 30, "premium": true }
+  ]
+}

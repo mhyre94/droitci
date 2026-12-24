@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>DroitCI : codes Premium</title>
+<link rel="icon" href="../icons/icon-192.png"><link rel="stylesheet" href="../css/app.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('droitci_theme') || 'auto';</script>
+</head>
+<body class="focus">
+<main style="padding-top:20px;padding-bottom:60px">
+  <h1>Codes Premium</h1>
+  <section id="charger" class="carte" hidden>
+    <h2>Charge ta clé secrète</h2>
+    <p class="chapo">Choisis le fichier <b>cle-licences-SECRET.json</b>. Il reste sur ce téléphone et n'est envoyé nulle part. Sans lui, cette page ne peut fabriquer aucun code.</p>
+    <label class="btn plein">Choisir le fichier<input type="file" id="cle" accept=".json,application/json" hidden></label>
+  </section>
+  <form id="gen" class="groupe" hidden>
+    <label class="champ">Identifiant de l'étudiant<input type="text" name="id" required placeholder="ABCD-EFGH" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+    <p class="chapo petit">Tu peux coller tout son message WhatsApp, l'identifiant sera retrouvé.</p>
+    <label class="champ">Durée<select name="jours"><option value="30">30 jours</option><option value="90">90 jours</option><option value="365">1 an</option><option value="0">À vie</option></select></label>
+    <label class="champ">Nom ou numéro (pour ton suivi)<input type="text" name="client" maxlength="60" autocomplete="off"></label>
+    <button class="btn plein">Créer le code</button>
+  </form>
+  <p id="msg" role="alert"></p>
+  <section id="res" class="carte" hidden><h2>Code prêt</h2><textarea id="texte" rows="8" readonly aria-label="Message à envoyer"></textarea>
+    <div class="rangee"><a class="btn orange" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button class="btn" id="copier">Copier</button></div></section>
+  <section class="groupe" id="ventes"></section>
+  <button class="btn danger" id="oublier" hidden>Retirer la clé de ce téléphone</button>
+</main>
+<script src="../js/config.js"></script><script src="../js/db.js"></script><script src="../js/core.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const ALGO = { name: 'ECDSA', namedCurve: 'P-256' }, SIGNE = { name: 'ECDSA', hash: 'SHA-256' };
+const dire = (t, k = 'ko') => { $('#msg').className = t ? 'avis ' + k : ''; $('#msg').textContent = t; };
+const ventes = () => JSON.parse(localStorage.getItem('droitci_ventes') || '[]');
+async function etat() {
+  const cle = await DB.lire('cle_vente');
+  $('#charger').hidden = !!cle; $('#gen').hidden = $('#oublier').hidden = !cle;
+  const v = ventes(), box = $('#ventes'); box.replaceChildren();
+  if (!cle || !v.length) return;
+  const h = document.createElement('h2'), l = document.createElement('div'); h.textContent = `Codes créés (${v.length})`; l.className = 'liste';
+  for (const x of v.slice(0, 50)) { const d = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b'), p = document.createElement('small'); d.className = 'item';
+    b.textContent = x.client || x.id; p.textContent = `${x.id}, ${x.jours ? x.jours + ' jours' : 'à vie'}, le ${new Date(x.le).toLocaleDateString('fr-FR')}`; s.append(b, p); d.append(s); l.append(d); }
+  box.append(h, l);
+}
+$('#cle').onchange = async (e) => {
+  try {
+    const j = JSON.parse(await e.target.files[0].text());
+    const cle = await crypto.subtle.importKey('jwk', { ...j.cle, ext: true }, ALGO, false, ['sign']);
+    // On vérifie que cette clé correspond bien à la clé publique de l'app.
+    const essai = new Uint8Array(8), pub = await crypto.subtle.importKey('raw', Core.b64.lire(CONFIG.LICENCE_CLE_PUBLIQUE), ALGO, false, ['verify']);
+    if (!await crypto.subtle.verify(SIGNE, pub, await crypto.subtle.sign(SIGNE, cle, essai), essai)) throw 0;
+    await DB.ecrire('cle_vente', cle); dire('');
+  } catch { dire("Ce fichier n'est pas la clé de cette application."); }
+  e.target.value = ''; etat();
+};
+$('#gen').onsubmit = async (e) => {
+  e.preventDefault(); dire(''); $('#res').hidden = true;
+  const f = new FormData(e.target), brut = f.get('id').toUpperCase();
+  const id = (brut.match(/\b([A-HJKMNP-TV-Z2-9]{4})-([A-HJKMNP-TV-Z2-9]{4})\b/)?.slice(1).join('')) || brut.replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-HJKMNP-TV-Z2-9]{8}$/.test(id)) return dire("Identifiant invalide : il faut 8 caractères, comme ABCD-EFGH.");
+  const jours = Number(f.get('jours')), type = jours ? 1 : 2, fin = jours ? Math.ceil(Date.now() / Core.JOUR) + jours : 0;
+  const sig = new Uint8Array(await crypto.subtle.sign(SIGNE, await DB.lire('cle_vente'), Core.messageLicence(id, type, fin)));
+  const code = 'DCI1.' + Core.b64.ecrire(new Uint8Array([type, fin >> 8, fin & 255, ...sig]));
+  const app = new URL('../', location.href).href;
+  const t = `✅ Ton accès DroitCI Premium est prêt (${jours ? jours + ' jours' : 'à vie'}).\n\n1 clic pour activer :\n${app}#/activer/${code}\n\nOu copie ce code dans l'app, page Premium :\n${code}`;
+  $('#texte').value = t; $('#wa').href = Core.lienWhatsApp(t); $('#res').hidden = false; $('#res').scrollIntoView({ behavior: 'smooth' });
+  localStorage.setItem('droitci_ventes', JSON.stringify([{ id: id.slice(0, 4) + '-' + id.slice(4), client: f.get('client'), jours, le: Date.now() }, ...ventes()])); etat();
+};
+$('#copier').onclick = async () => { await navigator.clipboard.writeText($('#texte').value); $('#copier').textContent = 'Copié'; };
+$('#oublier').onclick = async () => { if (confirm('Retirer la clé ? Il faudra recharger le fichier pour créer un code.')) { await DB.del('kv', 'cle_vente'); etat(); } };
+etat();
+</script>
+</body>
+</html>

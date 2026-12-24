@@ -1,0 +1,1012 @@
+{
+  "matieres": [
+    {
+      "id": "intro",
+      "nom": "Introduction au droit"
+    },
+    {
+      "id": "personnes",
+      "nom": "Droit des personnes"
+    },
+    {
+      "id": "famille",
+      "nom": "Droit de la famille"
+    },
+    {
+      "id": "consti",
+      "nom": "Droit constitutionnel"
+    },
+    {
+      "id": "institutions",
+      "nom": "Institutions juridictionnelles"
+    },
+    {
+      "id": "obligations",
+      "nom": "Droit des obligations"
+    },
+    {
+      "id": "methodo",
+      "nom": "Méthodologie"
+    },
+    {
+      "id": "histoire",
+      "nom": "Histoire du droit"
+    },
+    {
+      "id": "ri",
+      "nom": "Relations internationales"
+    },
+    {
+      "id": "anglais",
+      "nom": "Anglais juridique"
+    }
+  ],
+  "questions": [
+    {
+      "id": "intro-01",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "Quelle norme est au sommet de la hiérarchie des normes internes ?",
+      "options": [
+        "La Constitution",
+        "La loi ordinaire",
+        "Le décret",
+        "L'arrêté ministériel"
+      ],
+      "bonne": 0,
+      "explication": "Dans la pyramide de Kelsen, chaque norme tire sa validité de la norme supérieure. Au sommet se trouve la Constitution, en Côte d'Ivoire celle du 8 novembre 2016, révisée en 2020."
+    },
+    {
+      "id": "intro-02",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "Quels sont les caractères essentiels de la règle de droit ?",
+      "options": [
+        "Générale, abstraite, obligatoire",
+        "Individuelle et facultative",
+        "Morale et religieuse",
+        "Secrète et temporaire"
+      ],
+      "bonne": 0,
+      "explication": "La règle de droit vise des catégories de personnes et de situations (générale et abstraite). Elle s'impose à tous et l'État peut en sanctionner la violation (obligatoire)."
+    },
+    {
+      "id": "intro-03",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "Quelle place occupe un traité régulièrement ratifié et publié ?",
+      "options": [
+        "Au-dessus des lois",
+        "Au-dessous des lois",
+        "Au niveau des décrets",
+        "Sans valeur interne"
+      ],
+      "bonne": 0,
+      "explication": "Dès leur publication, les traités régulièrement ratifiés ont une autorité supérieure à celle des lois, sous réserve de leur application par l'autre partie (réciprocité)."
+    },
+    {
+      "id": "intro-04",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "L'ensemble des règles qui organisent la vie en société, c'est…",
+      "options": [
+        "Le droit objectif",
+        "Un droit subjectif",
+        "La jurisprudence",
+        "La doctrine"
+      ],
+      "bonne": 0,
+      "explication": "Le droit objectif désigne les règles elles-mêmes. Les droits subjectifs sont les prérogatives que ces règles reconnaissent à une personne, comme le droit de propriété."
+    },
+    {
+      "id": "intro-05",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "« La loi ne dispose que pour l'avenir » : quel principe ?",
+      "options": [
+        "La non-rétroactivité",
+        "L'effet relatif",
+        "La réciprocité",
+        "L'autorité de chose jugée"
+      ],
+      "bonne": 0,
+      "explication": "L'article 2 du Code civil pose le principe de non-rétroactivité : une loi nouvelle ne revient pas sur les situations déjà constituées, sauf exceptions (loi pénale plus douce, loi interprétative…)."
+    },
+    {
+      "id": "intro-06",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "Que désigne la jurisprudence ?",
+      "options": [
+        "Les décisions rendues par les juges",
+        "Les écrits des professeurs",
+        "Les lois du Parlement",
+        "Les usages locaux"
+      ],
+      "bonne": 0,
+      "explication": "La jurisprudence est l'ensemble des décisions de justice, ou la solution constante qui s'en dégage. Les écrits des auteurs forment la doctrine."
+    },
+    {
+      "id": "intro-07",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "Le juge peut-il statuer par arrêt de règlement ?",
+      "options": [
+        "Non, c'est interdit",
+        "Oui, toujours",
+        "Oui, en appel seulement",
+        "Oui, avec l'accord des parties"
+      ],
+      "bonne": 0,
+      "explication": "L'article 5 du Code civil interdit au juge de se prononcer par voie de disposition générale et réglementaire. Il tranche le litige qui lui est soumis, il ne fait pas la loi."
+    },
+    {
+      "id": "intro-08",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "En matière civile, qui supporte en principe la charge de la preuve ?",
+      "options": [
+        "Le demandeur",
+        "Le défendeur",
+        "Le juge",
+        "Le ministère public"
+      ],
+      "bonne": 0,
+      "explication": "Actori incumbit probatio : celui qui réclame l'exécution d'une obligation doit la prouver (article 1315 du Code civil dans sa rédaction applicable en Côte d'Ivoire)."
+    },
+    {
+      "id": "intro-09",
+      "matiere": "intro",
+      "niveau": "L1",
+      "question": "Une présomption qui ne supporte pas la preuve contraire est dite…",
+      "options": [
+        "Irréfragable",
+        "Simple",
+        "Mixte",
+        "Relative"
+      ],
+      "bonne": 0,
+      "explication": "La présomption irréfragable, ou absolue, ne peut pas être renversée. La présomption simple, elle, cède devant la preuve contraire."
+    },
+    {
+      "id": "personnes-01",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Qu'est-ce que la personnalité juridique ?",
+      "options": [
+        "L'aptitude à être titulaire de droits et d'obligations",
+        "Le droit de voter",
+        "Le caractère d'un juriste",
+        "Le droit d'agir seul en justice"
+      ],
+      "bonne": 0,
+      "explication": "La personnalité juridique fait de l'individu ou du groupement un sujet de droit. Ne la confonds pas avec la capacité d'exercice, qui permet d'exercer soi-même ses droits."
+    },
+    {
+      "id": "personnes-02",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Quand s'acquiert en principe la personnalité juridique ?",
+      "options": [
+        "À la naissance",
+        "À la majorité",
+        "Au premier contrat",
+        "À 15 ans"
+      ],
+      "bonne": 0,
+      "explication": "La personne physique devient sujet de droit à sa naissance, si elle naît vivante. La viabilité est classiquement ajoutée comme seconde condition."
+    },
+    {
+      "id": "personnes-03",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Que permet l'adage « infans conceptus » ?",
+      "options": [
+        "Protéger l'enfant conçu dans son intérêt",
+        "Émanciper un mineur",
+        "Annuler une filiation",
+        "Fixer la majorité"
+      ],
+      "bonne": 0,
+      "explication": "L'enfant simplement conçu est tenu pour né chaque fois qu'il y va de son intérêt, par exemple pour hériter de son père décédé avant l'accouchement."
+    },
+    {
+      "id": "personnes-04",
+      "matiere": "personnes",
+      "niveau": "L2",
+      "question": "Loi ivoirienne de 2019 : pour succéder, l'enfant conçu doit…",
+      "options": [
+        "Naître vivant",
+        "Naître vivant et viable",
+        "Avoir été reconnu devant notaire",
+        "Avoir atteint un an"
+      ],
+      "bonne": 0,
+      "explication": "L'article 7 de la loi n° 2019-573 sur les successions écarte celui qui n'est pas encore conçu et l'enfant qui n'est pas né vivant. La loi de 1964 exigeait en plus la viabilité : piège classique avec les manuels français."
+    },
+    {
+      "id": "personnes-05",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Depuis 2019, à quel âge est-on majeur en Côte d'Ivoire ?",
+      "options": [
+        "18 ans",
+        "21 ans",
+        "20 ans",
+        "16 ans"
+      ],
+      "bonne": 0,
+      "explication": "La loi n° 2019-572 du 26 juin 2019 relative à la minorité a ramené la majorité civile de 21 à 18 ans."
+    },
+    {
+      "id": "personnes-06",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Quel est l'effet principal de l'émancipation ?",
+      "options": [
+        "Donner au mineur la capacité d'un majeur",
+        "Retirer la personnalité juridique",
+        "Changer la filiation",
+        "Dissoudre un mariage"
+      ],
+      "bonne": 0,
+      "explication": "L'émancipation fait cesser l'autorité parentale et rend le mineur en principe capable d'accomplir les actes de la vie civile comme un majeur."
+    },
+    {
+      "id": "personnes-07",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Le domicile d'une personne est, en droit civil…",
+      "options": [
+        "Le lieu de son principal établissement",
+        "Le lieu où elle passe ses vacances",
+        "Le lieu de sa naissance",
+        "Le lieu où elle se trouve"
+      ],
+      "bonne": 0,
+      "explication": "Article 102 du Code civil : le domicile est au lieu du principal établissement. Il se distingue de la résidence, qui est une situation de fait."
+    },
+    {
+      "id": "personnes-08",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Les droits de la personnalité (image, vie privée…) sont en principe…",
+      "options": [
+        "Extrapatrimoniaux",
+        "Patrimoniaux",
+        "Saisissables",
+        "Prescriptibles"
+      ],
+      "bonne": 0,
+      "explication": "Attachés à la personne, ils sont en principe hors du patrimoine : incessibles, insaisissables et imprescriptibles. Leur violation peut toutefois donner lieu à des dommages-intérêts."
+    },
+    {
+      "id": "personnes-09",
+      "matiere": "personnes",
+      "niveau": "L1",
+      "question": "Le patrimoine d'une personne comprend…",
+      "options": [
+        "Son actif et son passif",
+        "Seulement ses immeubles",
+        "Seulement son argent",
+        "Ses diplômes"
+      ],
+      "bonne": 0,
+      "explication": "Le patrimoine est une universalité de droit : l'ensemble des biens et des obligations évaluables en argent. L'actif répond du passif."
+    },
+    {
+      "id": "famille-01",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "Quel est l'âge minimum pour se marier en Côte d'Ivoire ?",
+      "options": [
+        "18 ans révolus pour tous",
+        "20 ans pour l'homme, 18 pour la femme",
+        "16 ans avec l'accord des parents",
+        "21 ans pour tous"
+      ],
+      "bonne": 0,
+      "explication": "La loi n° 2019-570 relative au mariage harmonise l'âge à 18 ans révolus pour l'homme et la femme. Avant, l'homme devait avoir 20 ans."
+    },
+    {
+      "id": "famille-02",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "Peut-on contracter un second mariage sans dissoudre le premier ?",
+      "options": [
+        "Non, le mariage est monogamique",
+        "Oui, avec l'accord du conjoint",
+        "Oui, devant le notaire",
+        "Oui, après deux ans"
+      ],
+      "bonne": 0,
+      "explication": "Le droit ivoirien ne connaît que le mariage monogamique depuis 1964. Le second mariage suppose la dissolution préalable du premier."
+    },
+    {
+      "id": "famille-03",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "Devant qui le mariage produit-il ses effets civils ?",
+      "options": [
+        "L'officier de l'état civil",
+        "Le chef de famille",
+        "Le pasteur ou l'imam",
+        "Le commissaire de police"
+      ],
+      "bonne": 0,
+      "explication": "Seul le mariage célébré par l'officier de l'état civil a des effets légaux. Les cérémonies coutumières ou religieuses n'en produisent pas à elles seules."
+    },
+    {
+      "id": "famille-04",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "Dans la communauté réduite aux acquêts, quel bien est commun ?",
+      "options": [
+        "Le bien acheté pendant le mariage",
+        "Le bien possédé avant le mariage",
+        "Le bien hérité par un époux",
+        "Le bien donné à un seul époux"
+      ],
+      "bonne": 0,
+      "explication": "La communauté comprend notamment les gains et revenus des époux et les biens acquis à titre onéreux pendant le mariage. Les biens antérieurs ou reçus à titre gratuit par un seul restent propres."
+    },
+    {
+      "id": "famille-05",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "Loi de 2019 : quand les époux peuvent-ils demander à changer de régime ?",
+      "options": [
+        "Après deux ans d'application",
+        "Après dix ans",
+        "À tout moment, sans condition",
+        "Jamais"
+      ],
+      "bonne": 0,
+      "explication": "Le changement suppose que le régime ait été appliqué pendant au moins deux ans. Le régime matrimonial n'est donc pas immuable."
+    },
+    {
+      "id": "famille-06",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "Que présume l'adage « pater is est… » ?",
+      "options": [
+        "Que le mari est le père de l'enfant",
+        "Que la mère est toujours connue",
+        "Que l'enfant est majeur",
+        "Que le père est héritier"
+      ],
+      "bonne": 0,
+      "explication": "L'enfant conçu ou né pendant le mariage a pour père le mari de la mère. Cette présomption peut être combattue dans les conditions prévues par la loi."
+    },
+    {
+      "id": "famille-07",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "À quel moment s'ouvre une succession ?",
+      "options": [
+        "Au décès",
+        "À l'enterrement",
+        "Au partage des biens",
+        "Au jugement d'hérédité"
+      ],
+      "bonne": 0,
+      "explication": "La succession s'ouvre par la mort. C'est à cet instant qu'on apprécie qui a qualité pour hériter et ce que comprend le patrimoine transmis."
+    },
+    {
+      "id": "famille-08",
+      "matiere": "famille",
+      "niveau": "L2",
+      "question": "Un mariage contracté sans consentement est…",
+      "options": [
+        "Nul",
+        "Valable après un an",
+        "Transformé en concubinage légal",
+        "Valable si la dot est versée"
+      ],
+      "bonne": 0,
+      "explication": "Il n'y a pas de mariage sans consentement libre de chacun des époux. Le versement d'une dot ne remplace jamais ce consentement."
+    },
+    {
+      "id": "consti-01",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Qui expose la séparation des pouvoirs dans « De l'esprit des lois » ?",
+      "options": [
+        "Montesquieu",
+        "Rousseau",
+        "Kelsen",
+        "Machiavel"
+      ],
+      "bonne": 0,
+      "explication": "En 1748, Montesquieu écrit que « le pouvoir arrête le pouvoir » : distinguer les fonctions évite l'arbitraire. John Locke avait ouvert la voie."
+    },
+    {
+      "id": "consti-02",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Motion de censure et droit de dissolution caractérisent…",
+      "options": [
+        "Le régime parlementaire",
+        "Le régime présidentiel",
+        "La monarchie absolue",
+        "Le régime d'assemblée"
+      ],
+      "bonne": 0,
+      "explication": "Le régime parlementaire repose sur une séparation souple : le Parlement peut renverser le Gouvernement et l'exécutif peut dissoudre une chambre."
+    },
+    {
+      "id": "consti-03",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "En régime présidentiel strict, le Président peut-il dissoudre le Parlement ?",
+      "options": [
+        "Non",
+        "Oui, librement",
+        "Oui, une fois par an",
+        "Oui, par décret"
+      ],
+      "bonne": 0,
+      "explication": "Aux États-Unis, modèle du genre, l'exécutif ne peut pas dissoudre le Congrès, et le Congrès ne peut pas renverser le Président pour un motif politique. L'impeachment n'est pas une motion de censure."
+    },
+    {
+      "id": "consti-04",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Depuis la Constitution de 2016, le Parlement ivoirien est composé…",
+      "options": [
+        "De l'Assemblée nationale et du Sénat",
+        "De l'Assemblée nationale seule",
+        "Du Sénat et du CESEC",
+        "De la Chambre des rois et du Sénat"
+      ],
+      "bonne": 0,
+      "explication": "La Constitution de 2016 a instauré le bicamérisme en créant le Sénat à côté de l'Assemblée nationale."
+    },
+    {
+      "id": "consti-05",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Quelle est la durée du mandat présidentiel en Côte d'Ivoire ?",
+      "options": [
+        "5 ans",
+        "7 ans",
+        "4 ans",
+        "6 ans"
+      ],
+      "bonne": 0,
+      "explication": "Le Président de la République est élu pour cinq ans au suffrage universel direct. Il est rééligible une fois."
+    },
+    {
+      "id": "consti-06",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Depuis la révision de 2020, le Vice-Président ivoirien est…",
+      "options": [
+        "Nommé avec l'accord du Parlement",
+        "Élu avec le Président",
+        "Élu par le Sénat",
+        "Désigné par le Conseil constitutionnel"
+      ],
+      "bonne": 0,
+      "explication": "La Constitution de 2016 prévoyait son élection en même temps que le Président. La loi constitutionnelle n° 2020-348 du 19 mars 2020 l'a remplacée par une nomination avec l'accord du Parlement."
+    },
+    {
+      "id": "consti-07",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Le pouvoir d'établir une Constitution nouvelle s'appelle…",
+      "options": [
+        "Pouvoir constituant originaire",
+        "Pouvoir constituant dérivé",
+        "Pouvoir réglementaire",
+        "Pouvoir exécutif"
+      ],
+      "bonne": 0,
+      "explication": "Le pouvoir originaire crée la Constitution sans être lié par un texte antérieur. Le pouvoir dérivé la révise, en respectant la procédure qu'elle fixe."
+    },
+    {
+      "id": "consti-08",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Une Constitution rigide est une Constitution…",
+      "options": [
+        "Révisable par une procédure spéciale",
+        "Impossible à modifier",
+        "Non écrite",
+        "Modifiable par décret"
+      ],
+      "bonne": 0,
+      "explication": "Rigide ne veut pas dire intangible : sa révision suit une procédure plus lourde que celle de la loi ordinaire. C'est ce qui garantit sa suprématie."
+    },
+    {
+      "id": "consti-09",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "Quel organe contrôle la conformité des lois à la Constitution ivoirienne ?",
+      "options": [
+        "Le Conseil constitutionnel",
+        "La Cour des comptes",
+        "Le Conseil d'État",
+        "Le Sénat"
+      ],
+      "bonne": 0,
+      "explication": "Le Conseil constitutionnel est juge de la constitutionnalité des lois. Il contrôle aussi les élections présidentielle et parlementaires."
+    },
+    {
+      "id": "consti-10",
+      "matiere": "consti",
+      "niveau": "L1",
+      "question": "La Côte d'Ivoire est un État…",
+      "options": [
+        "Unitaire",
+        "Fédéral",
+        "Confédéral",
+        "Régional autonome"
+      ],
+      "bonne": 0,
+      "explication": "Un État unitaire n'a qu'un seul centre d'impulsion politique. La décentralisation (régions, communes) est une organisation administrative et ne crée pas d'États fédérés."
+    },
+    {
+      "id": "institutions-01",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Depuis 2020, quelle est la plus haute juridiction judiciaire ivoirienne ?",
+      "options": [
+        "La Cour de cassation",
+        "La Cour suprême",
+        "La Cour des comptes",
+        "Le Conseil constitutionnel"
+      ],
+      "bonne": 0,
+      "explication": "La révision de 2020 a supprimé la Cour suprême. Ses attributions sont passées à la Cour de cassation (contentieux judiciaire) et au Conseil d'État (contentieux administratif)."
+    },
+    {
+      "id": "institutions-02",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Quelle est la plus haute juridiction administrative ivoirienne ?",
+      "options": [
+        "Le Conseil d'État",
+        "La Cour de cassation",
+        "Le ministère de la Justice",
+        "La CCJA"
+      ],
+      "bonne": 0,
+      "explication": "Le Conseil d'État juge le contentieux administratif. Avec la Cour de cassation et la Cour des comptes, il représente le pouvoir judiciaire dans la Constitution révisée."
+    },
+    {
+      "id": "institutions-03",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Que juge la Cour de cassation ?",
+      "options": [
+        "L'application du droit",
+        "À nouveau tous les faits",
+        "Les seules infractions",
+        "Les élections"
+      ],
+      "bonne": 0,
+      "explication": "Juge du droit et non du fait, elle vérifie que les juges du fond ont correctement appliqué la règle. Elle n'est pas un troisième degré de juridiction."
+    },
+    {
+      "id": "institutions-04",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Faire rejuger une affaire en fait et en droit, c'est…",
+      "options": [
+        "Faire appel",
+        "Se pourvoir en cassation",
+        "Former une tierce opposition",
+        "Demander une grâce"
+      ],
+      "bonne": 0,
+      "explication": "L'appel porte l'affaire devant une juridiction supérieure qui la rejuge entièrement. C'est la garantie du double degré de juridiction."
+    },
+    {
+      "id": "institutions-05",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Où siège la Cour commune de justice et d'arbitrage (CCJA) ?",
+      "options": [
+        "Abidjan",
+        "Yaoundé",
+        "Dakar",
+        "Porto-Novo"
+      ],
+      "bonne": 0,
+      "explication": "La CCJA assure l'interprétation et l'application communes du droit OHADA. Elle siège à Abidjan. Le Secrétariat permanent est à Yaoundé et l'ERSUMA à Porto-Novo."
+    },
+    {
+      "id": "institutions-06",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Qui forme la « magistrature debout » ?",
+      "options": [
+        "Le ministère public",
+        "Les juges du siège",
+        "Les avocats",
+        "Les greffiers"
+      ],
+      "bonne": 0,
+      "explication": "Les magistrats du parquet se lèvent pour requérir au nom de la société. Les juges du siège rendent les décisions assis."
+    },
+    {
+      "id": "institutions-07",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Quelle juridiction contrôle les finances publiques ?",
+      "options": [
+        "La Cour des comptes",
+        "La cour d'appel",
+        "Le tribunal de commerce",
+        "La Cour de cassation"
+      ],
+      "bonne": 0,
+      "explication": "La Cour des comptes juge les comptes des comptables publics et contrôle la gestion des deniers publics."
+    },
+    {
+      "id": "institutions-08",
+      "matiere": "institutions",
+      "niveau": "L1",
+      "question": "Chaque partie doit pouvoir discuter les preuves adverses : quel principe ?",
+      "options": [
+        "Le contradictoire",
+        "La gratuité",
+        "La collégialité",
+        "L'inamovibilité"
+      ],
+      "bonne": 0,
+      "explication": "Audi alteram partem : nul ne peut être jugé sans avoir été entendu ou appelé. Le juge lui-même doit respecter le contradictoire."
+    },
+    {
+      "id": "obligations-01",
+      "matiere": "obligations",
+      "niveau": "L2",
+      "question": "Les conventions légalement formées « tiennent lieu de loi » : quel principe ?",
+      "options": [
+        "La force obligatoire du contrat",
+        "L'effet relatif",
+        "Le consensualisme",
+        "La bonne foi"
+      ],
+      "bonne": 0,
+      "explication": "C'est l'article 1134 du Code civil dans sa rédaction applicable en Côte d'Ivoire. La réforme française de 2016 a changé la numérotation en France, pas ici."
+    },
+    {
+      "id": "obligations-02",
+      "matiere": "obligations",
+      "niveau": "L2",
+      "question": "Art. 1108 : lequel n'est PAS une condition de validité du contrat ?",
+      "options": [
+        "Un écrit notarié",
+        "Le consentement",
+        "La capacité",
+        "Une cause licite"
+      ],
+      "bonne": 0,
+      "explication": "L'article 1108 exige le consentement, la capacité, un objet certain et une cause licite. L'écrit n'est en principe pas requis : c'est le consensualisme."
+    },
+    {
+      "id": "obligations-03",
+      "matiere": "obligations",
+      "niveau": "L2",
+      "question": "Quels sont les trois vices du consentement classiques ?",
+      "options": [
+        "Erreur, dol, violence",
+        "Erreur, faute, dommage",
+        "Dol, lésion, abus",
+        "Violence, fraude, retard"
+      ],
+      "bonne": 0,
+      "explication": "Ils altèrent le consentement au moment de la formation du contrat et ouvrent une action en nullité relative."
+    },
+    {
+      "id": "obligations-04",
+      "matiere": "obligations",
+      "niveau": "L2",
+      "question": "Mentir pour pousser l'autre à signer constitue…",
+      "options": [
+        "Un dol",
+        "Une erreur inexcusable",
+        "Une force majeure",
+        "Une novation"
+      ],
+      "bonne": 0,
+      "explication": "Le dol suppose des manœuvres d'un contractant sans lesquelles l'autre n'aurait pas contracté (article 1116 du Code civil ancien). Il ne se présume pas."
+    },
+    {
+      "id": "obligations-05",
+      "matiere": "obligations",
+      "niveau": "L2",
+      "question": "Quelles conditions engagent la responsabilité civile du fait personnel ?",
+      "options": [
+        "Faute, dommage, lien de causalité",
+        "Faute et intention",
+        "Dommage et contrat",
+        "Faute et mise en demeure"
+      ],
+      "bonne": 0,
+      "explication": "L'article 1382 du Code civil oblige celui dont la faute a causé un dommage à autrui à le réparer. Les trois éléments sont cumulatifs."
+    },
+    {
+      "id": "obligations-06",
+      "matiere": "obligations",
+      "niveau": "L2",
+      "question": "Le médecin est en principe tenu d'une obligation…",
+      "options": [
+        "De moyens",
+        "De résultat",
+        "De garantie",
+        "De donner"
+      ],
+      "bonne": 0,
+      "explication": "Il promet des soins diligents, pas la guérison. Le créancier doit alors prouver la faute. Le transporteur, lui, est tenu d'un résultat."
+    },
+    {
+      "id": "obligations-07",
+      "matiere": "obligations",
+      "niveau": "L2",
+      "question": "La nullité sanctionne un problème…",
+      "options": [
+        "De formation du contrat",
+        "D'exécution du contrat",
+        "De preuve du contrat",
+        "De paiement partiel"
+      ],
+      "bonne": 0,
+      "explication": "La nullité frappe le contrat mal formé. L'inexécution d'un contrat valable appelle d'autres sanctions, dont la résolution et les dommages-intérêts."
+    },
+    {
+      "id": "methodo-01",
+      "matiere": "methodo",
+      "niveau": "L1",
+      "question": "Dans le syllogisme juridique, que contient la majeure ?",
+      "options": [
+        "La règle de droit",
+        "Les faits",
+        "La conclusion",
+        "L'avis de l'auteur"
+      ],
+      "bonne": 0,
+      "explication": "Majeure : la règle. Mineure : son application aux faits. Conclusion : la solution. Ne mélange jamais les trois."
+    },
+    {
+      "id": "methodo-02",
+      "matiere": "methodo",
+      "niveau": "L1",
+      "question": "Dans une fiche d'arrêt, que vient-il juste après la procédure ?",
+      "options": [
+        "Les prétentions et le problème de droit",
+        "La portée",
+        "Le plan détaillé",
+        "L'accroche"
+      ],
+      "bonne": 0,
+      "explication": "Ordre classique : faits, procédure, prétentions des parties, problème de droit, solution. La portée relève surtout du commentaire."
+    },
+    {
+      "id": "methodo-03",
+      "matiere": "methodo",
+      "niveau": "L1",
+      "question": "Comment formuler les titres d'une dissertation juridique ?",
+      "options": [
+        "Courts, qualifiés, sans verbe conjugué",
+        "En questions",
+        "En longues phrases",
+        "Sans lien avec le sujet"
+      ],
+      "bonne": 0,
+      "explication": "Un bon titre énonce une idée juridique. À la seule lecture du plan, le correcteur doit comprendre ta démonstration."
+    },
+    {
+      "id": "methodo-04",
+      "matiere": "methodo",
+      "niveau": "L1",
+      "question": "Commenter un arrêt, c'est en expliquer…",
+      "options": [
+        "Le sens, la valeur et la portée",
+        "Les faits uniquement",
+        "Le style",
+        "La biographie des juges"
+      ],
+      "bonne": 0,
+      "explication": "Le sens explique ce que dit l'arrêt, la valeur l'apprécie, la portée mesure ses conséquences sur le droit."
+    },
+    {
+      "id": "methodo-05",
+      "matiere": "methodo",
+      "niveau": "L1",
+      "question": "Une cour d'appel qui annule le jugement rend un arrêt…",
+      "options": [
+        "Infirmatif",
+        "Confirmatif",
+        "De rejet",
+        "De règlement"
+      ],
+      "bonne": 0,
+      "explication": "Infirmatif si elle réforme le jugement, confirmatif si elle le maintient. L'arrêt de rejet est rendu par la Cour de cassation."
+    },
+    {
+      "id": "methodo-06",
+      "matiere": "methodo",
+      "niveau": "L1",
+      "question": "Quel est l'ordre d'une introduction en entonnoir ?",
+      "options": [
+        "Accroche, définitions, intérêt, problématique, plan",
+        "Plan, accroche, conclusion",
+        "Problématique, faits, solution",
+        "Conclusion, définitions, plan"
+      ],
+      "bonne": 0,
+      "explication": "Tu pars du général pour arriver à la question précise à laquelle ton plan répond. L'annonce du plan termine toujours l'introduction."
+    },
+    {
+      "id": "histoire-01",
+      "matiere": "histoire",
+      "niveau": "L1",
+      "question": "À quel roi attribue-t-on le célèbre code babylonien ?",
+      "options": [
+        "Hammourabi",
+        "Justinien",
+        "Solon",
+        "Ramsès II"
+      ],
+      "bonne": 0,
+      "explication": "Gravé vers 1750 av. J.-C., le Code d'Hammourabi compte parmi les plus anciens recueils juridiques conservés."
+    },
+    {
+      "id": "histoire-02",
+      "matiere": "histoire",
+      "niveau": "L1",
+      "question": "Quel texte romain a mis la loi par écrit vers 450 av. J.-C. ?",
+      "options": [
+        "La Loi des XII Tables",
+        "Le Digeste",
+        "L'Édit de Caracalla",
+        "La Magna Carta"
+      ],
+      "bonne": 0,
+      "explication": "En rendant les règles publiques, la Loi des XII Tables limitait l'arbitraire des magistrats patriciens."
+    },
+    {
+      "id": "histoire-03",
+      "matiere": "histoire",
+      "niveau": "L1",
+      "question": "Sous quel empereur fut compilé le Corpus Juris Civilis ?",
+      "options": [
+        "Justinien",
+        "Auguste",
+        "Constantin",
+        "Néron"
+      ],
+      "bonne": 0,
+      "explication": "Au VIe siècle, cette compilation (Code, Digeste, Institutes, Novelles) sauve le droit romain et nourrit ensuite les droits civils européens."
+    },
+    {
+      "id": "histoire-04",
+      "matiere": "histoire",
+      "niveau": "L1",
+      "question": "En quelle année est promulgué le Code civil napoléonien ?",
+      "options": [
+        "1804",
+        "1789",
+        "1815",
+        "1848"
+      ],
+      "bonne": 0,
+      "explication": "Promulgué le 21 mars 1804, il a été étendu aux colonies. Une partie de ses règles, surtout en droit des obligations, s'applique encore en Côte d'Ivoire."
+    },
+    {
+      "id": "ri-01",
+      "matiere": "ri",
+      "niveau": "L1",
+      "question": "Lequel n'est PAS un élément constitutif de l'État ?",
+      "options": [
+        "La monnaie",
+        "Le territoire",
+        "La population",
+        "Le gouvernement"
+      ],
+      "bonne": 0,
+      "explication": "Un territoire, une population et un gouvernement effectif : voilà les trois éléments classiques. Plusieurs États partagent une monnaie, comme dans l'UEMOA."
+    },
+    {
+      "id": "ri-02",
+      "matiere": "ri",
+      "niveau": "L1",
+      "question": "Par quel acte naît une organisation internationale ?",
+      "options": [
+        "Un traité entre États",
+        "Une loi nationale",
+        "Un contrat privé",
+        "Un jugement"
+      ],
+      "bonne": 0,
+      "explication": "L'ONU, l'Union africaine ou la CEDEAO sont nées d'un traité constitutif. Ce sont des sujets dérivés du droit international."
+    },
+    {
+      "id": "ri-03",
+      "matiere": "ri",
+      "niveau": "L1",
+      "question": "Quelle juridiction juge des individus pour génocide ou crimes de guerre ?",
+      "options": [
+        "La Cour pénale internationale",
+        "La Cour internationale de justice",
+        "La CCJA",
+        "La Cour de cassation"
+      ],
+      "bonne": 0,
+      "explication": "La CPI juge des personnes. La Cour internationale de justice, elle, tranche les différends entre États. Les deux siègent à La Haye."
+    },
+    {
+      "id": "ri-04",
+      "matiere": "ri",
+      "niveau": "L1",
+      "question": "« Pacta sunt servanda » signifie que…",
+      "options": [
+        "Les traités doivent être respectés",
+        "Les traités sont secrets",
+        "La guerre est interdite",
+        "Les États sont égaux"
+      ],
+      "bonne": 0,
+      "explication": "Tout traité en vigueur lie les parties et doit être exécuté de bonne foi (article 26 de la Convention de Vienne de 1969)."
+    },
+    {
+      "id": "anglais-01",
+      "matiere": "anglais",
+      "niveau": "L1",
+      "question": "« Breach of contract » veut dire…",
+      "options": [
+        "Inexécution du contrat",
+        "Signature du contrat",
+        "Offre de contrat",
+        "Contrat verbal"
+      ],
+      "bonne": 0,
+      "explication": "To breach : violer, manquer à. La victime peut demander des damages, c'est-à-dire des dommages-intérêts."
+    },
+    {
+      "id": "anglais-02",
+      "matiere": "anglais",
+      "niveau": "L1",
+      "question": "Comment appelle-t-on le demandeur au civil en anglais ?",
+      "options": [
+        "Claimant / plaintiff",
+        "Defendant",
+        "Witness",
+        "Clerk"
+      ],
+      "bonne": 0,
+      "explication": "Claimant en Angleterre, plaintiff aux États-Unis. Le défendeur est le defendant."
+    },
+    {
+      "id": "anglais-03",
+      "matiere": "anglais",
+      "niveau": "L1",
+      "question": "« Rule of law » se traduit par…",
+      "options": [
+        "État de droit",
+        "Règlement intérieur",
+        "Règle de majorité",
+        "Droit coutumier"
+      ],
+      "bonne": 0,
+      "explication": "C'est l'idée que nul n'est au-dessus de la loi, gouvernants compris."
+    },
+    {
+      "id": "anglais-04",
+      "matiere": "anglais",
+      "niveau": "L1",
+      "question": "« Case law » désigne…",
+      "options": [
+        "La jurisprudence",
+        "Le droit pénal",
+        "Le Code civil",
+        "Un dossier perdu"
+      ],
+      "bonne": 0,
+      "explication": "Dans les pays de common law, le case law est une source majeure du droit grâce à la règle du précédent (stare decisis). Faux ami : jurisprudence désigne la théorie du droit."
+    }
+  ]
+}
