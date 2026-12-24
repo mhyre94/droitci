@@ -101,6 +101,7 @@ const serveur = http.createServer((q, r) => { // même sous-dossier que GitHub P
   // WhatsApp
   await aller('#/premium'); await p.click('text=Demander mon code'); await p.waitForFunction(() => window.__ouvert);
   const id = await sw.evaluate(() => Core.appareil());
+  assert.match(await p.evaluate(() => window.__ouvert), /^https:\/\/wa\.me\/225\d{10}\?text=/);
   assert.ok(decodeURIComponent(await p.evaluate(() => window.__ouvert)).includes(`${id.slice(0, 4)}-${id.slice(4)}`)); ok('demande de code pré-remplie');
   await p.fill('[name=code]', 'DCI1.' + 'A'.repeat(90)); await p.click('text="Activer"'); await p.waitForSelector('#err.avis'); ok('faux code refusé');
 

@@ -4,7 +4,7 @@ QCM et fiches de droit pour étudiants ivoiriens. PWA hors-ligne, sans compte : 
 
 ## Avant de vendre
 
-1. **WhatsApp** : mets ton numéro dans `js/config.js` (`WHATSAPP: '225…'`).
+1. **WhatsApp et prix** : ils se règlent dans `js/config.js`.
 2. **Clé des codes** : garde `cle-licences-SECRET.json` en lieu sûr, avec une copie. Perdue, il faut changer la clé publique et tous les anciens codes cessent de fonctionner. Volée, n'importe qui peut créer des codes.
 3. **Relais** : pour que les questions arrivent app fermée, suis [`relais/README.md`](relais/README.md).
 
