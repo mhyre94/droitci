@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DroitCI — Fiches & QCM pour étudiants en droit (Côte d'Ivoire)</title>
+  <title>DroitCI — QCM & Fiches • Développé par Othniel Atsin</title>
   <style>
     :root {
-      --bg: #f7f6f2;
-      --surface: #ffffff;
-      --surface-alt: #f0eee8;
-      --ink: #141c2b;
-      --ink-muted: #526075;
-      --border: #e3dfd5;
-      --navy: #0f2342;
-      --navy-hover: #18345e;
-      --gold: #b87a1c;
-      --gold-soft: #fbf3e4;
-      --green: #166534;
-      --green-bg: #ecfdf3;
-      --green-border: #bbf7d0;
-      --red: #991b1b;
-      --red-bg: #fef2f2;
-      --red-border: #fecaca;
-      --radius: 14px;
+      --bg: #070614;
+      --bg-2: #0d0b24;
+      --surface: rgba(20, 18, 46, 0.86);
+      --surface-solid: #14122e;
+      --surface-alt: rgba(139, 92, 246, 0.14);
+      --ink: #f3f1ff;
+      --ink-muted: #b5b0d6;
+      --border: rgba(167, 139, 250, 0.24);
+      --violet: #8b5cf6;
+      --violet-bright: #a78bfa;
+      --cyan: #22d3ee;
+      --pink: #e879f9;
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.45);
+      --red: #fb7185;
+      --red-bg: rgba(244, 63, 94, 0.14);
+      --red-border: rgba(251, 113, 133, 0.45);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --radius: 16px;
       --radius-sm: 10px;
-      --shadow: 0 4px 18px rgba(15, 35, 66, 0.06);
+      --shadow: 0 10px 34px rgba(0, 0, 0, 0.42);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-serif: Georgia, "Times New Roman", Times, serif;
     }
@@ -33,29 +37,76 @@
 
     body {
       font-family: var(--font-sans);
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(139, 92, 246, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.18), transparent 40%),
+        radial-gradient(circle at 60% 85%, rgba(232, 121, 249, 0.16), transparent 45%),
+        linear-gradient(160deg, var(--bg) 0%, #0b0820 50%, #05040f 100%);
       color: var(--ink);
       line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Subtle starfield */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 90px 140px, rgba(167,139,250,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 210px 60px, rgba(34,211,238,0.75), transparent),
+        radial-gradient(1px 1px at 310px 190px, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.2px 1.2px at 420px 95px, rgba(232,121,249,0.7), transparent),
+        radial-gradient(1px 1px at 560px 240px, rgba(255,255,255,0.55), transparent);
+      background-size: 620px 280px;
+      opacity: 0.55;
+    }
+
+    /* Large infinity logo watermark in background */
+    .infinity-bg {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.14;
+      overflow: hidden;
+    }
+    .infinity-bg svg {
+      width: min(88vw, 900px);
+      height: auto;
+      filter: drop-shadow(0 0 38px rgba(139, 92, 246, 0.55));
+    }
+
+    header, .hero, main, footer, .modal-bg {
+      position: relative;
+      z-index: 1;
     }
 
     /* Header */
     header {
-      background: var(--navy);
-      color: #ffffff;
+      background: rgba(10, 8, 28, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
     }
     .nav-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand {
@@ -65,27 +116,28 @@
       cursor: pointer;
     }
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #d89b32, #a86c14);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
       color: #fff;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 18px;
+      font-weight: 800;
+      font-size: 22px;
       display: grid;
       place-items: center;
-      letter-spacing: -0.5px;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
     }
     .brand-title {
       font-family: var(--font-serif);
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .brand-sub {
       font-size: 11px;
-      color: #cbd5e1;
+      color: var(--ink-muted);
       display: block;
       margin-top: -2px;
     }
@@ -96,116 +148,94 @@
     }
     .nav-btn {
       background: transparent;
-      color: #dbe4f0;
+      color: var(--ink-muted);
       border: 1px solid transparent;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
+      transition: 0.16s ease;
     }
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(167, 139, 250, 0.12);
       color: #fff;
     }
     .nav-btn.active {
-      background: rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(34, 211, 238, 0.22));
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: var(--border);
     }
-    .nav-btn.pro {
-      background: var(--gold);
+    .nav-btn.admin {
+      border-color: rgba(232, 121, 249, 0.4);
+      color: #f5d0fe;
+    }
+    .nav-btn.admin.active {
+      background: linear-gradient(135deg, rgba(232, 121, 249, 0.32), rgba(139, 92, 246, 0.35));
       color: #fff;
-      font-weight: 600;
-    }
-    .nav-btn.pro:hover {
-      background: #9f6714;
     }
 
     /* Hero */
     .hero {
-      background: linear-gradient(180deg, var(--navy) 0%, #152e54 100%);
-      color: #fff;
-      padding: 40px 20px 54px;
+      padding: 40px 20px 44px;
       text-align: center;
     }
     .hero-inner {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
     .hero-pill {
-      display: inline-block;
-      background: rgba(216, 155, 50, 0.2);
-      color: #f6cf86;
-      border: 1px solid rgba(216, 155, 50, 0.4);
-      padding: 5px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      padding: 6px 16px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.3px;
       margin-bottom: 16px;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
     }
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(28px, 4.4vw, 42px);
+      font-size: clamp(27px, 4.4vw, 42px);
       line-height: 1.2;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 700;
+      background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 50%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .hero p {
-      color: #d6e0ee;
-      font-size: 16px;
-      max-width: 600px;
-      margin: 0 auto 24px;
-    }
-    .search-box {
-      max-width: 520px;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      max-width: 620px;
       margin: 0 auto;
-      display: flex;
-      background: #fff;
-      border-radius: 12px;
-      padding: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
-    .search-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 10px 14px;
-      font-size: 15px;
-      color: var(--ink);
-      background: transparent;
-    }
-    .search-box button {
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    /* Main Container */
+    /* Main */
     main {
       max-width: 1120px;
-      margin: -24px auto 60px;
+      margin: 0 auto 60px;
       padding: 0 20px;
     }
 
-    /* Stats bar */
+    /* Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .stat-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
       text-align: center;
     }
@@ -213,7 +243,9 @@
       font-family: var(--font-serif);
       font-size: 26px;
       font-weight: 700;
-      color: var(--navy);
+      background: linear-gradient(90deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .stat-lbl {
       font-size: 12px;
@@ -227,138 +259,43 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin: 26px 0 14px;
+      margin: 22px 0 14px;
       flex-wrap: wrap;
     }
     .section-head h2 {
       font-family: var(--font-serif);
-      font-size: 22px;
-      color: var(--navy);
+      font-size: 23px;
+      color: #fff;
     }
     .section-head span {
       font-size: 13px;
       color: var(--ink-muted);
     }
 
-    /* Subject Filter Pills */
+    /* Pills */
     .pills {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .pill {
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--ink);
+      color: var(--ink-muted);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    .pill:hover {
-      border-color: var(--navy);
-    }
-    .pill.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    /* Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #cbd5e1;
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      color: var(--navy);
-    }
-    .tag.pro {
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-    .card h3 {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      color: var(--ink);
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-    .card p {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-    }
-    .btn {
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      border: 1px solid transparent;
       transition: 0.15s ease;
-      text-align: center;
     }
-    .btn-primary {
-      background: var(--navy);
+    .pill:hover { border-color: var(--cyan); color: #fff; }
+    .pill.active {
+      background: linear-gradient(135deg, var(--violet), #06b6d4);
       color: #fff;
-      flex: 1;
-    }
-    .btn-primary:hover {
-      background: var(--navy-hover);
-    }
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--ink);
-    }
-    .btn-outline:hover {
-      background: var(--surface-alt);
-    }
-    .btn-gold {
-      background: var(--gold);
-      color: #fff;
-      flex: 1;
-    }
-    .btn-gold:hover {
-      background: #9f6714;
+      border-color: transparent;
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.35);
     }
 
     /* Views */
@@ -368,23 +305,24 @@
     /* Quiz Box */
     .quiz-box {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 26px;
       box-shadow: var(--shadow);
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
     .progress-track {
       height: 8px;
-      background: var(--surface-alt);
+      background: rgba(255, 255, 255, 0.09);
       border-radius: 999px;
       overflow: hidden;
       margin: 12px 0 20px;
     }
     .progress-fill {
       height: 100%;
-      background: var(--gold);
+      background: linear-gradient(90deg, var(--violet), var(--cyan), var(--pink));
       width: 0%;
       transition: width 0.25s ease;
     }
@@ -394,13 +332,15 @@
       font-size: 13px;
       color: var(--ink-muted);
       font-weight: 600;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .quiz-q {
       font-family: var(--font-serif);
       font-size: 21px;
-      color: var(--navy);
+      color: #fff;
       margin-bottom: 18px;
-      line-height: 1.35;
+      line-height: 1.38;
     }
     .options {
       display: flex;
@@ -413,15 +353,15 @@
       padding: 13px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.04);
       color: var(--ink);
       font-size: 15px;
       cursor: pointer;
       transition: 0.15s ease;
     }
     .opt-btn:hover:not(:disabled) {
-      border-color: var(--navy);
-      background: #f8fafc;
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.09);
     }
     .opt-btn.correct {
       background: var(--green-bg);
@@ -440,176 +380,159 @@
       font-size: 14px;
       margin-bottom: 16px;
       display: none;
+      line-height: 1.5;
     }
     .feedback.show { display: block; }
     .feedback.ok {
       background: var(--green-bg);
       border: 1px solid var(--green-border);
-      color: var(--green);
+      color: #a7f3d0;
     }
     .feedback.ko {
       background: var(--red-bg);
       border: 1px solid var(--red-border);
+      color: #fecdd3;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.15s ease;
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #0891b2);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.09); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.07); }
+    .btn-success {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: var(--red-border);
       color: var(--red);
     }
 
-    /* Form for adding custom fiches */
+    /* Cards & Forms */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: #ddd6fe;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .status-pending { background: var(--amber-bg); color: var(--amber); }
+    .status-approved { background: var(--green-bg); color: var(--green); }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
     .form-card {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      max-width: 720px;
-      margin: 0 auto;
+      max-width: 740px;
+      margin: 0 auto 24px;
       box-shadow: var(--shadow);
     }
-    .field {
-      margin-bottom: 16px;
-    }
+    .field { margin-bottom: 16px; }
     .field label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: var(--navy);
+      color: #ddd6fe;
       margin-bottom: 6px;
     }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       font-family: inherit;
       font-size: 14px;
-      background: #fff;
+      background: rgba(8, 6, 22, 0.72);
+      color: #fff;
+    }
+    .field input[type="file"] {
+      padding: 10px;
+      border-style: dashed;
+      cursor: pointer;
     }
     .field textarea { min-height: 110px; resize: vertical; }
 
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 12px;
-    }
-    .price-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-    .price-card.featured {
-      border: 2px solid var(--gold);
-      position: relative;
-    }
-    .price-badge {
-      position: absolute;
-      top: -11px;
-      right: 18px;
-      background: var(--gold);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .price-val {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 10px 0 4px;
-    }
-    .price-val span {
-      font-size: 14px;
-      color: var(--ink-muted);
-      font-family: var(--font-sans);
-      font-weight: 500;
-    }
-    .price-list {
-      list-style: none;
-      margin: 16px 0 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--ink);
-    }
-    .price-list li::before {
-      content: "✓ ";
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    /* Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      max-width: 680px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-    .modal-close {
-      background: var(--surface-alt);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .modal-body h4 {
-      color: var(--navy);
-      margin: 14px 0 6px;
-      font-size: 15px;
-    }
-    .modal-body p, .modal-body li {
-      font-size: 14px;
-      color: #2d3748;
-      margin-bottom: 6px;
-    }
-    .modal-body ul {
-      padding-left: 18px;
-      margin-bottom: 10px;
-    }
-    .momo-note {
-      background: var(--gold-soft);
-      border: 1px solid #f0d7a6;
-      color: #7c4d08;
+    .note-box {
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #cffafe;
       padding: 12px 14px;
       border-radius: 10px;
       font-size: 13px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     footer {
       text-align: center;
-      padding: 28px 20px 40px;
+      padding: 26px 20px 40px;
       color: var(--ink-muted);
       font-size: 13px;
       border-top: 1px solid var(--border);
@@ -618,745 +541,630 @@
 </head>
 <body>
 
-<header>
-  <div class="nav-wrap">
-    <div class="brand" onclick="switchView('fiches')">
-      <div class="brand-badge">D</div>
-      <div>
-        <span class="brand-title">DroitCI</span>
-        <span class="brand-sub">Réussir sa Licence de Droit en Côte d'Ivoire</span>
-      </div>
-    </div>
-    <nav>
-      <button class="nav-btn active" data-view="fiches" onclick="switchView('fiches')">Fiches</button>
-      <button class="nav-btn" data-view="quiz" onclick="switchView('quiz')">Quiz QCM</button>
-      <button class="nav-btn" data-view="ajouter" onclick="switchView('ajouter')">+ Publier une fiche</button>
-      <button class="nav-btn pro" data-view="packs" onclick="switchView('packs')">Packs Examens</button>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-inner">
-    <span class="hero-pill">Université Félix Houphouët-Boigny • Alassane Ouattara • Privé</span>
-    <h1>Révise tes cours de droit plus vite, valide tes partiels.</h1>
-    <p>Fiches synthétiques, méthodologies d'examen et QCM interactifs adaptés au programme de droit en Côte d'Ivoire.</p>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Rechercher : hiérarchie des normes, cas pratique, bail..." oninput="renderFiches()" />
-      <button onclick="renderFiches()">Chercher</button>
-    </div>
-  </div>
-</section>
-
-<main>
-  <div class="stats">
-    <div class="stat-card">
-      <div class="stat-val" id="statMatieres">7</div>
-      <div class="stat-lbl">Matières couvertes</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val" id="statFiches">0</div>
-      <div class="stat-lbl">Fiches de révision</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val" id="statQuestions">0</div>
-      <div class="stat-lbl">Questions QCM</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val" id="statBest">0%</div>
-      <div class="stat-lbl">Meilleur score quiz</div>
-    </div>
+  <!-- Background Infinity Logo -->
+  <div class="infinity-bg" aria-hidden="true">
+    <svg viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="infGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a78bfa" />
+          <stop offset="50%" stop-color="#22d3ee" />
+          <stop offset="100%" stop-color="#e879f9" />
+        </linearGradient>
+      </defs>
+      <path d="M210 160C210 100 130 70 85 110C40 150 40 170 85 210C130 250 210 220 265 160L400 160L535 160C590 220 670 250 715 210C760 170 760 150 715 110C670 70 590 100 535 160L400 160L265 160"
+            stroke="url(#infGrad)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+      <path d="M180 160C180 112 248 92 292 128L508 192C552 228 620 208 620 160C620 112 552 92 508 128L292 192C248 228 180 208 180 160Z"
+            stroke="url(#infGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
   </div>
 
-  <!-- VUE 1 : FICHES -->
-  <section id="view-fiches" class="view active">
-    <div class="section-head">
-      <h2>Fiches de révision</h2>
-      <span id="fichesCount"></span>
-    </div>
-    <div class="pills" id="subjectPills"></div>
-    <div class="grid" id="fichesGrid"></div>
-  </section>
-
-  <!-- VUE 2 : QUIZ -->
-  <section id="view-quiz" class="view">
-    <div class="section-head">
-      <h2>Quiz interactif (QCM)</h2>
-      <span>Teste tes connaissances avant les TD et partiels</span>
-    </div>
-    <div class="pills" id="quizPills"></div>
-    <div class="quiz-box" id="quizContainer"></div>
-  </section>
-
-  <!-- VUE 3 : AJOUTER -->
-  <section id="view-ajouter" class="view">
-    <div class="section-head">
-      <h2>Ajouter une nouvelle fiche</h2>
-      <span>Enregistrée dans ton navigateur pour enrichir ta plateforme</span>
-    </div>
-    <div class="form-card">
-      <div class="field">
-        <label for="newTitle">Titre de la fiche</label>
-        <input type="text" id="newTitle" placeholder="Ex : Les sources non écrites du droit" />
-      </div>
-      <div class="field">
-        <label for="newSubject">Matière</label>
-        <select id="newSubject"></select>
-      </div>
-      <div class="field">
-        <label for="newSummary">Résumé court (1 à 2 phrases)</label>
-        <input type="text" id="newSummary" placeholder="Ex : Coutume, jurisprudence et doctrine expliquées simplement." />
-      </div>
-      <div class="field">
-        <label for="newContent">Contenu détaillé de la fiche</label>
-        <textarea id="newContent" placeholder="Écris les points clés, définitions, articles de loi ou exemples..."></textarea>
-      </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="addCustomFiche()">Enregistrer la fiche</button>
-      <p id="addMsg" style="margin-top:10px;font-size:13px;color:var(--green);display:none;"></p>
-    </div>
-  </section>
-
-  <!-- VUE 4 : PACKS EXAMENS -->
-  <section id="view-packs" class="view">
-    <div class="section-head">
-      <h2>Packs Examens & Monétisation</h2>
-      <span>Modèle économique pensé pour les étudiants en Côte d'Ivoire</span>
-    </div>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <span class="tag" style="width:fit-content;">Découverte</span>
-        <div class="price-val">Gratuit</div>
-        <p style="font-size:13px;color:var(--ink-muted);">Pour attirer les étudiants sur la plateforme</p>
-        <ul class="price-list">
-          <li>Accès aux fiches essentielles</li>
-          <li>QCM d'entraînement de base</li>
-          <li>Fiches de méthodologie clés</li>
-        </ul>
-        <button class="btn btn-outline" onclick="switchView('fiches')">Utiliser maintenant</button>
-      </div>
-
-      <div class="price-card featured">
-        <span class="price-badge">Plus populaire</span>
-        <span class="tag pro" style="width:fit-content;">Pack Partiels</span>
-        <div class="price-val">1 000 <span>FCFA / semestre</span></div>
-        <p style="font-size:13px;color:var(--ink-muted);">Idéal pour valider ses examens sans stress</p>
-        <ul class="price-list">
-          <li>Toutes les fiches complètes (7 matières)</li>
-          <li>Quiz illimités avec corrections détaillées</li>
-          <li>Cas pratiques et dissertations types</li>
-          <li>Mises à jour tout le semestre</li>
-        </ul>
-        <button class="btn btn-gold" onclick="openPayModal('Pack Partiels — 1 000 FCFA')">Commander (Démo)</button>
-      </div>
-
-      <div class="price-card">
-        <span class="tag pro" style="width:fit-content;">Pack Annales Pro</span>
-        <div class="price-val">2 500 <span>FCFA / an</span></div>
-        <p style="font-size:13px;color:var(--ink-muted);">Accompagnement complet année universitaire</p>
-        <ul class="price-list">
-          <li>Tout le Pack Partiels inclus</li>
-          <li>Annales corrigées des sessions précédentes</li>
-          <li>Lexique d'anglais juridique téléchargeable</li>
-          <li>Groupe d'entraide WhatsApp privé</li>
-        </ul>
-        <button class="btn btn-primary" onclick="openPayModal('Pack Annales Pro — 2 500 FCFA')">Commander (Démo)</button>
-      </div>
-    </div>
-    <div class="momo-note">
-      <strong>Note pour le lancement (0 budget) :</strong> Tant que tu n'as pas encore intégré d'API de paiement (Wave, Orange Money, MTN MoMo), tu peux simplement afficher ton numéro Wave/Orange Money sur cette page et débloquer l'accès ou envoyer les PDF par WhatsApp.
-    </div>
-  </section>
-</main>
-
-<!-- MODAL FICHE -->
-<div class="modal-bg" id="ficheModal" onclick="closeModal(event, 'ficheModal')">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <span class="tag" id="modalTag"></span>
-        <h3 id="modalTitle" style="font-family:var(--font-serif);font-size:22px;color:var(--navy);margin-top:8px;"></h3>
-      </div>
-      <button class="modal-close" onclick="document.getElementById('ficheModal').classList.remove('open')">×</button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-
-<!-- MODAL PAIEMENT DEMO -->
-<div class="modal-bg" id="payModal" onclick="closeModal(event, 'payModal')">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <span class="tag pro">Paiement Mobile Money (Démo)</span>
-        <h3 id="payTitle" style="font-family:var(--font-serif);font-size:21px;color:var(--navy);margin-top:8px;"></h3>
-      </div>
-      <button class="modal-close" onclick="document.getElementById('payModal').classList.remove('open')">×</button>
-    </div>
-    <div class="modal-body">
-      <p>Ce module est prêt à être relié à un paiement simple en Côte d'Ivoire :</p>
-      <ul>
-        <li><strong>Wave CI</strong> (lien de paiement ou numéro)</li>
-        <li><strong>Orange Money</strong> (#144#)</li>
-        <li><strong>MTN MoMo</strong> (*133#)</li>
-      </ul>
-      <p>Dès que tu as tes premiers étudiants intéressés, on peut brancher un bouton WhatsApp pré-rempli pour recevoir leurs commandes en 1 clic — sans aucun frais technique.</p>
-      <button class="btn btn-gold" style="width:100%;margin-top:12px;" onclick="document.getElementById('payModal').classList.remove('open')">Compris</button>
-    </div>
-  </div>
-</div>
-
-<footer>
-  DroitCI — Prototype créé pour les étudiants en droit de Côte d'Ivoire. Les contenus sont des fiches d'entraînement à vérifier avec vos cours magistraux et textes en vigueur.
-</footer>
-
-<script>
-  const SUBJECTS = [
-    "Toutes",
-    "Droit civil",
-    "Introduction au droit",
-    "Histoire du droit",
-    "Droit constitutionnel",
-    "Méthodologies",
-    "Relations internationales",
-    "Anglais juridique"
-  ];
-
-  const DEFAULT_FICHES = [
-    {
-      id: 1,
-      subject: "Introduction au droit",
-      title: "La hiérarchie des normes",
-      pro: false,
-      summary: "L'ordre de supériorité des règles de droit : Constitution, traités, lois, ordonnances et règlements.",
-      content: `
-        <h4>1. Principe général (pyramide de Kelsen)</h4>
-        <p>Dans un État de droit, l'ordre juridique est hiérarchisé : chaque norme inférieure doit être conforme à la norme supérieure qui la fonde et l'encadre.</p>
-        <h4>2. Ordre classique des normes en Côte d'Ivoire</h4>
-        <ul>
-          <li><strong>La Constitution</strong> (norme suprême, actuellement la Constitution de 2016) et le bloc de constitutionnalité (préambule, droits fondamentaux).</li>
-          <li><strong>Les traités et accords internationaux</strong> régulièrement ratifiés et publiés : ils ont, dès leur publication, une autorité supérieure à celle des lois, sous réserve d'application par l'autre partie (réciprocité).</li>
-          <li><strong>La loi</strong> votée par le Parlement : on distingue la <em>loi organique</em> (qui complète la Constitution) de la <em>loi ordinaire</em>. Les <strong>ordonnances</strong> ratifiées ont valeur législative.</li>
-          <li><strong>Les actes réglementaires</strong> : décrets du Président de la République, arrêtés ministériels, préfectoraux et municipaux.</li>
-        </ul>
-        <h4>3. Contrôle et sanctions</h4>
-        <p>Le <strong>Conseil constitutionnel</strong> contrôle la conformité des lois à la Constitution (contrôle de constitutionnalité), tandis que le <strong>juge administratif</strong> (Conseil d'État) contrôle la légalité des actes réglementaires.</p>
-      `
-    },
-    {
-      id: 2,
-      subject: "Droit civil",
-      title: "La personnalité juridique",
-      pro: false,
-      summary: "L'aptitude à être titulaire de droits et à répondre d'obligations, de la naissance à la mort.",
-      content: `
-        <h4>1. Définition</h4>
-        <p>La personnalité juridique est <strong>l'aptitude à être titulaire de droits et à répondre d'obligations</strong> (c'est-à-dire être un <em>sujet de droit</em>). Elle permet par exemple de conclure un contrat, d'être propriétaire ou d'être tenu de réparer un dommage.</p>
-        <p>On distingue deux catégories :</p>
-        <ul>
-          <li><strong>Les personnes physiques :</strong> tous les êtres humains, sans exception.</li>
-          <li><strong>Les personnes morales :</strong> des groupements dotés d'une existence juridique propre (État, communes, sociétés commerciales, associations déclarées).</li>
-        </ul>
-        <h4>2. Début et fin de la personnalité (personne physique)</h4>
-        <ul>
-          <li><strong>Début :</strong> à la naissance, à condition que l'enfant naisse <em>vivant et viable</em>. Par exception, l'adage <em>infans conceptus</em> permet de réputer né l'enfant simplement conçu chaque fois qu'il y va de son intérêt (ex. recueillir une succession).</li>
-          <li><strong>Fin :</strong> au décès constaté médicalement. En cas d'incertitude prolongée, la loi prévoit les régimes de l'<strong>absence</strong> et de la <strong>disparition</strong>.</li>
-        </ul>
-        <h4>3. Attributs et identification</h4>
-        <p>Toute personne physique est identifiée par son <strong>nom</strong>, son <strong>domicile</strong>, sa <strong>nationalité</strong> et les actes de l'<strong>état civil</strong> (naissance, mariage, décès). Elle dispose aussi d'un <strong>patrimoine</strong> (ensemble de droits et d'obligations évaluables en argent).</p>
-      `
-    },
-    {
-      id: 3,
-      subject: "Droit constitutionnel",
-      title: "La séparation des pouvoirs",
-      pro: false,
-      summary: "Répartition des fonctions législative, exécutive et judiciaire pour prévenir l'arbitraire et garantir les libertés.",
-      content: `
-        <h4>1. Origine et idée directrice</h4>
-        <p>Théorisée par John Locke puis systématisée par <strong>Montesquieu</strong> dans <em>De l'esprit des lois</em> (1748), la séparation des pouvoirs repose sur une idée simple : « pour qu'on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir ».</p>
-        <h4>2. Les trois fonctions de l'État</h4>
-        <ul>
-          <li><strong>Pouvoir législatif :</strong> élabore et vote la loi, consent à l'impôt et contrôle l'action du gouvernement (Parlement : Assemblée nationale et Sénat).</li>
-          <li><strong>Pouvoir exécutif :</strong> exécute les lois, dispose de l'administration et de la force publique, conduit la politique de la Nation (Président de la République et Gouvernement).</li>
-          <li><strong>Pouvoir judiciaire :</strong> tranche les litiges entre particuliers ou entre l'État et les citoyens en appliquant la règle de droit (juges et tribunaux indépendants).</li>
-        </ul>
-        <h4>3. Deux grandes applications</h4>
-        <ul>
-          <li><strong>Séparation stricte (régime présidentiel) :</strong> aucun pouvoir ne peut renverser l'autre (ex. États-Unis).</li>
-          <li><strong>Séparation souple (régime parlementaire) :</strong> collaboration des pouvoirs avec moyens d'action réciproques (question de confiance, motion de censure, droit de dissolution).</li>
-        </ul>
-      `
-    },
-    {
-      id: 4,
-      subject: "Histoire du droit",
-      title: "Les sources anciennes du droit",
-      pro: false,
-      summary: "De la coutume orale aux grandes codifications : Orient ancien, droit romain et droit coutumier.",
-      content: `
-        <h4>1. Des règles orales aux premiers écrits</h4>
-        <p>Les sociétés anciennes ont d'abord été régies par des règles orales, mêlant morale, religion et coutumes transmises par les anciens. L'apparition de l'écriture a permis de fixer les règles et de limiter l'arbitraire.</p>
-        <h4>2. Les grands repères antiques</h4>
-        <ul>
-          <li><strong>Orient ancien :</strong> le <strong>Code d'Hammourabi</strong> (vers 1750 av. J.-C., Babylone), célèbre recueil gravé sur pierre, marque une étape majeure dans la publicité de la loi.</li>
-          <li><strong>Droit romain :</strong> la <em>Loi des XII Tables</em> (451 av. J.-C.) puis la grande compilation de l'empereur Justinien, le <em>Corpus Juris Civilis</em> (VIe siècle), constituent le socle historique du droit civil moderne.</li>
-        </ul>
-        <h4>3. Époque médiévale et codification moderne</h4>
-        <p>Au Moyen Âge coexistent le droit écrit (au sud, influencé par Rome) et les coutumes locales (au nord). La codification moderne (notamment le Code civil de 1804) a unifié ces règles pour plus de clarté et de sécurité juridique.</p>
-      `
-    },
-    {
-      id: 5,
-      subject: "Méthodologies",
-      title: "Réussir le cas pratique en droit",
-      pro: false,
-      summary: "La méthode complète du syllogisme juridique : faits, problème, règle, application et conclusion.",
-      content: `
-        <h4>Le syllogisme juridique en 5 étapes obligatoires</h4>
-        <ul>
-          <li><strong>1. Rappel des faits :</strong> résumer de façon neutre, chronologique et sans détail inutile uniquement les faits juridiquement pertinents.</li>
-          <li><strong>2. Problème de droit :</strong> transformer le conflit en une question juridique abstraite, générale et précise.</li>
-          <li><strong>3. Règle de droit (majeure) :</strong> énoncer la règle applicable en citant les articles de loi, les principes généraux et, si possible, la jurisprudence.</li>
-          <li><strong>4. Application aux faits (mineure) :</strong> comparer méthodiquement les faits de l'énoncé à chaque condition posée par la règle (mot pour mot).</li>
-          <li><strong>5. Conclusion :</strong> répondre clairement et sans détour à la question posée (oui/non, solution pratique).</li>
-        </ul>
-        <h4>Conseil d'examen</h4>
-        <p>S'il y a plusieurs problèmes juridiques dans l'énoncé, traite chaque problème l'un après l'autre avec son propre syllogisme complet.</p>
-      `
-    },
-    {
-      id: 6,
-      subject: "Relations internationales",
-      title: "Les sujets du droit international",
-      pro: true,
-      summary: "L'État (sujet originaire), les organisations internationales et la place croissante des individus.",
-      content: `
-        <h4>1. L'État : sujet originaire et principal</h4>
-        <p>Pour exister en droit international, un État doit réunir trois éléments constitutifs :</p>
-        <ul>
-          <li>Un <strong>territoire</strong> délimité (terrestre, maritime, aérien).</li>
-          <li>Une <strong>population</strong> permanente.</li>
-          <li>Un <strong>gouvernement effectif</strong> capable d'exercer son autorité de manière indépendante (souveraineté).</li>
-        </ul>
-        <h4>2. Les organisations internationales (OI)</h4>
-        <p>Créées par des États au moyen d'un traité (ex. <strong>ONU</strong>, <strong>Union Africaine</strong>, <strong>CEDEAO</strong>), elles sont des sujets <em>dérivés</em> : elles disposent d'une personnalité juridique limitée aux fonctions prévues par leur acte constitutif.</p>
-        <h4>3. Les individus et les ONG</h4>
-        <p>Longtemps simples objets du droit international, les individus peuvent aujourd'hui saisir certaines juridictions (droits de l'homme) et engager leur responsabilité pénale devant la Cour pénale internationale (CPI).</p>
-      `
-    },
-    {
-      id: 7,
-      subject: "Anglais juridique",
-      title: "Vocabulaire essentiel de Legal English",
-      pro: false,
-      summary: "Les termes clés de la procédure, du contrat et des institutions pour réussir son examen.",
-      content: `
-        <h4>1. Sources du droit & institutions</h4>
-        <ul>
-          <li><strong>Statute / Act :</strong> loi votée par le Parlement</li>
-          <li><strong>Bill :</strong> projet / proposition de loi</li>
-          <li><strong>Case law :</strong> jurisprudence</li>
-          <li><strong>Rule of law :</strong> État de droit</li>
-          <li><strong>Jurisdiction :</strong> compétence d'un tribunal</li>
-        </ul>
-        <h4>2. Procédure & contentieux</h4>
-        <ul>
-          <li><strong>Plaintiff / Claimant :</strong> demandeur (au civil)</li>
-          <li><strong>Defendant :</strong> défendeur (au civil) / prévenu (au pénal)</li>
-          <li><strong>Trial / Hearing :</strong> procès / audience</li>
-          <li><strong>Court ruling / Judgment :</strong> décision de justice</li>
-          <li><strong>Appeal :</strong> appel / recours</li>
-        </ul>
-        <h4>3. Contrats & responsabilité</h4>
-        <ul>
-          <li><strong>Binding contract :</strong> contrat contraignant (obligatoire)</li>
-          <li><strong>Breach of contract :</strong> rupture / inexécution du contrat</li>
-          <li><strong>Liability :</strong> responsabilité juridique</li>
-          <li><strong>Damages :</strong> dommages-intérêts</li>
-        </ul>
-      `
-    },
-    {
-      id: 8,
-      subject: "Méthodologies",
-      title: "Plan de la dissertation juridique",
-      pro: true,
-      summary: "Construire une introduction en entonnoir et un plan binaire équilibré (I / II, A / B).",
-      content: `
-        <h4>1. L'introduction en entonnoir</h4>
-        <ul>
-          <li><strong>Accroche :</strong> une idée générale, un fait d'actualité ou une citation liée au thème.</li>
-          <li><strong>Définition des termes :</strong> définir avec précision chaque mot-clé du sujet.</li>
-          <li><strong>Délimitation :</strong> préciser le périmètre exact (ce qui est traité et ce qui est écarté).</li>
-          <li><strong>Problématique :</strong> la question centrale à laquelle tout le devoir répond.</li>
-          <li><strong>Annonce du plan :</strong> présenter clairement les deux grandes parties (I et II).</li>
-        </ul>
-        <h4>2. Le corps du devoir (plan binaire)</h4>
-        <p>En droit, le plan classique est divisé en <strong>I</strong> et <strong>II</strong>, chacun comprenant un <strong>A</strong> et un <strong>B</strong>. Les titres doivent être <em>apparents, équilibrés, sans verbe conjugué</em>, et reliés par des <strong>chapeaux introductifs</strong> et des <strong>transitions</strong>.</p>
-      `
-    }
-  ];
-
-  const QUIZ_QUESTIONS = [
-    {
-      subject: "Introduction au droit",
-      q: "Dans la hiérarchie des normes, quelle est la norme suprême au sein de l'ordre juridique interne ?",
-      options: ["La loi ordinaire", "La Constitution", "Le décret présidentiel", "L'arrêté ministériel"],
-      answer: 1,
-      explain: "La Constitution est placée au sommet de la hiérarchie des normes internes : toutes les autres règles doivent lui être conformes."
-    },
-    {
-      subject: "Introduction au droit",
-      q: "Quelle juridiction contrôle en principe la conformité des lois à la Constitution en Côte d'Ivoire ?",
-      options: ["Le Conseil constitutionnel", "Le tribunal de commerce", "La cour d'assises", "Le juge de paix"],
-      answer: 0,
-      explain: "Le Conseil constitutionnel est l'organe chargé du contrôle de constitutionnalité des lois."
-    },
-    {
-      subject: "Droit civil",
-      q: "Qu'est-ce que la personnalité juridique ?",
-      options: [
-        "La capacité de voter aux élections",
-        "L'aptitude à être titulaire de droits et à répondre d'obligations",
-        "Le fait d'avoir un diplôme de droit",
-        "L'appartenance à une entreprise privée"
-      ],
-      answer: 1,
-      explain: "La personnalité juridique est l'aptitude à être titulaire de droits et à répondre d'obligations (être sujet de droit)."
-    },
-    {
-      subject: "Droit civil",
-      q: "À quel moment une personne physique acquiert-elle en principe la personnalité juridique ?",
-      options: ["À sa majorité", "À sa naissance (vivant et viable)", "À son premier contrat", "À l'inscription scolaire"],
-      answer: 1,
-      explain: "La personnalité juridique débute à la naissance, à condition que l'enfant naisse vivant et viable (sauf exception de l'infans conceptus)."
-    },
-    {
-      subject: "Droit constitutionnel",
-      q: "Quel auteur a popularisé la théorie moderne de la séparation des pouvoirs dans De l'esprit des lois ?",
-      options: ["Montesquieu", "Kelsen", "Machiavel", "Platon"],
-      answer: 0,
-      explain: "Montesquieu a systématisé la séparation entre les pouvoirs législatif, exécutif et judiciaire dans De l'esprit des lois (1748)."
-    },
-    {
-      subject: "Droit constitutionnel",
-      q: "Quel régime politique se caractérise par une séparation souple et une collaboration des pouvoirs ?",
-      options: ["Le régime parlementaire", "La monarchie absolue", "La dictature", "Le régime militaire"],
-      answer: 0,
-      explain: "Dans le régime parlementaire, l'exécutif et le législatif collaborent et disposent de moyens d'action réciproques (motion de censure, dissolution)."
-    },
-    {
-      subject: "Méthodologies",
-      q: "Quelle est la bonne structure du syllogisme juridique dans un cas pratique ?",
-      options: [
-        "Conclusion → Faits → Règle",
-        "Faits → Problème → Règle → Application → Conclusion",
-        "Plan en I/II sans faits",
-        "Introduction libre uniquement"
-      ],
-      answer: 1,
-      explain: "Le cas pratique repose sur le syllogisme juridique : faits pertinents, problème de droit, règle applicable (majeure), application (mineure), puis conclusion."
-    },
-    {
-      subject: "Méthodologies",
-      q: "Dans une dissertation juridique, comment doivent être construits les titres du plan (I/II, A/B) ?",
-      options: [
-        "Sous forme de longues phrases avec verbes conjugués",
-        "Apparents, équilibrés et sans verbe conjugué",
-        "En une seule grande partie sans sous-partie",
-        "Sans aucun lien entre eux"
-      ],
-      answer: 1,
-      explain: "Les titres de dissertation juridique doivent être apparents, qualifiés, équilibrés et formulés sans verbe conjugué."
-    },
-    {
-      subject: "Relations internationales",
-      q: "Quel élément ne fait PAS partie des trois éléments constitutifs de l'État ?",
-      options: ["Le territoire", "La population", "Le gouvernement effectif", "La monnaie unique"],
-      answer: 3,
-      explain: "Les trois éléments classiques constitutifs de l'État sont le territoire, la population et un gouvernement effectif (souveraineté)."
-    },
-    {
-      subject: "Relations internationales",
-      q: "Par quel type d'acte une organisation internationale (ONU, UA, CEDEAO) est-elle créée ?",
-      options: ["Un arrêté municipal", "Un traité international conclu entre États", "Une décision de police", "Un contrat de travail"],
-      answer: 1,
-      explain: "Les organisations internationales sont des sujets dérivés créés par des États au moyen d'un traité constitutif."
-    },
-    {
-      subject: "Anglais juridique",
-      q: "Que signifie l'expression anglaise « breach of contract » ?",
-      options: ["Signature d'un contrat", "Rupture / inexécution du contrat", "Nullité du mariage", "Audience publique"],
-      answer: 1,
-      explain: "« Breach of contract » désigne la violation ou l'inexécution d'une obligation contractuelle."
-    },
-    {
-      subject: "Anglais juridique",
-      q: "En anglais juridique, comment appelle-t-on le « demandeur » dans un procès civil ?",
-      options: ["Defendant", "Plaintiff / Claimant", "Witness", "Damages"],
-      answer: 1,
-      explain: "Le demandeur est appelé « plaintiff » ou « claimant », tandis que le défendeur est appelé « defendant »."
-    },
-    {
-      subject: "Histoire du droit",
-      q: "Quel célèbre recueil antique est attribué au roi de Babylone ?",
-      options: ["Le Code d'Hammourabi", "Le Code civil français", "La Magna Carta", "La Charte de l'ONU"],
-      answer: 0,
-      explain: "Le Code d'Hammourabi (vers 1750 av. J.-C.) est l'un des plus anciens textes législatifs écrits connus."
-    },
-    {
-      subject: "Histoire du droit",
-      q: "Quelle grande compilation de droit romain a été réalisée sous l'empereur Justinien ?",
-      options: ["La Déclaration universelle des droits de l'homme", "Le Corpus Juris Civilis", "Le Traité de Rome", "La Charte africaine"],
-      answer: 1,
-      explain: "Le Corpus Juris Civilis (VIe siècle) a compilé le droit romain et fortement influencé les droits civils modernes."
-    }
-  ];
-
-  // State
-  let selectedSubject = "Toutes";
-  let quizSubject = "Toutes";
-  let quizList = [];
-  let quizIndex = 0;
-  let quizScore = 0;
-  let answered = false;
-
-  function loadCustomFiches() {
-    try {
-      return JSON.parse(localStorage.getItem("droitci_custom_fiches") || "[]");
-    } catch {
-      return [];
-    }
-  }
-
-  function getAllFiches() {
-    return [...loadCustomFiches(), ...DEFAULT_FICHES];
-  }
-
-  function switchView(view) {
-    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    document.getElementById("view-" + view).classList.add("active");
-    document.querySelectorAll(".nav-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.view === view);
-    });
-    if (view === "quiz") startQuiz();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function updateStats() {
-    document.getElementById("statFiches").textContent = getAllFiches().length;
-    document.getElementById("statQuestions").textContent = QUIZ_QUESTIONS.length;
-    const best = localStorage.getItem("droitci_best_score") || 0;
-    document.getElementById("statBest").textContent = best + "%";
-  }
-
-  function renderPills() {
-    const p1 = document.getElementById("subjectPills");
-    const p2 = document.getElementById("quizPills");
-    p1.innerHTML = SUBJECTS.map(s =>
-      `<button class="pill ${s === selectedSubject ? "active" : ""}" onclick="selectSubject('${s.replace(/'/g, "\\'")}')">${s}</button>`
-    ).join("");
-    p2.innerHTML = SUBJECTS.map(s =>
-      `<button class="pill ${s === quizSubject ? "active" : ""}" onclick="selectQuizSubject('${s.replace(/'/g, "\\'")}')">${s}</button>`
-    ).join("");
-
-    const sel = document.getElementById("newSubject");
-    if (sel.options.length === 0) {
-      SUBJECTS.filter(s => s !== "Toutes").forEach(s => {
-        const opt = document.createElement("option");
-        opt.value = s;
-        opt.textContent = s;
-        sel.appendChild(opt);
-      });
-    }
-  }
-
-  function selectSubject(s) {
-    selectedSubject = s;
-    renderPills();
-    renderFiches();
-  }
-
-  function selectQuizSubject(s) {
-    quizSubject = s;
-    renderPills();
-    startQuiz();
-  }
-
-  function renderFiches() {
-    const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-    const list = getAllFiches().filter(f => {
-      const okSub = selectedSubject === "Toutes" || f.subject === selectedSubject;
-      const okQ = !query || f.title.toLowerCase().includes(query) || f.summary.toLowerCase().includes(query) || f.subject.toLowerCase().includes(query);
-      return okSub && okQ;
-    });
-
-    document.getElementById("fichesCount").textContent = list.length + (list.length > 1 ? " fiches disponibles" : " fiche disponible");
-
-    const grid = document.getElementById("fichesGrid");
-    if (list.length === 0) {
-      grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><p style="margin:0;">Aucune fiche ne correspond à ta recherche.</p></div>`;
-      return;
-    }
-
-    grid.innerHTML = list.map(f => `
-      <div class="card">
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="switchView('quiz')">
+        <div class="brand-badge">∞</div>
         <div>
+          <span class="brand-title">DroitCI</span>
+          <span class="brand-sub">Développé par Othniel Atsin</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-view="quiz" onclick="switchView('quiz')">Quiz QCM</button>
+        <button class="nav-btn" data-view="ajouter" onclick="switchView('ajouter')">+ Ajouter une fiche</button>
+        <button class="nav-btn admin" data-view="admin" onclick="switchView('admin')">Accès Modérateur</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-pill">∞ Développé par Othniel Atsin</span>
+      <h1>Apprends le droit directement par les QCM corrigés.</h1>
+      <p>Chaque erreur affiche l'explication complète du cours. Entraîne-toi sur les 7 matières fondamentales, ou importe tes propres fiches de révision soumises à validation.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-val">7</div>
+        <div class="stat-lbl">Matières juridiques</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statQuestions">0</div>
+        <div class="stat-lbl">Questions QCM</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statFiches">0</div>
+        <div class="stat-lbl">Fiches validées</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statBest">0%</div>
+        <div class="stat-lbl">Meilleur score</div>
+      </div>
+    </div>
+
+    <!-- VUE 1 : QUIZ QCM (Principale) -->
+    <section id="view-quiz" class="view active">
+      <div class="section-head">
+        <h2>Quiz QCM — Cours intégrés dans les corrections</h2>
+        <span>Choisis une matière ou révise tout</span>
+      </div>
+      <div class="pills" id="quizPills"></div>
+      <div class="quiz-box" id="quizContainer"></div>
+    </section>
+
+    <!-- VUE 2 : AJOUTER / PARTAGER / SUPPRIMER DES FICHES -->
+    <section id="view-ajouter" class="view">
+      <div class="section-head">
+        <h2>Ajouter & importer une fiche de révision</h2>
+        <span>Toute nouvelle fiche est vérifiée par l'administrateur avant publication</span>
+      </div>
+
+      <div class="form-card">
+        <div class="field">
+          <label for="newAuthor">Ton nom ou pseudo</label>
+          <input type="text" id="newAuthor" placeholder="Ex : Kouadio A." />
+        </div>
+        <div class="field">
+          <label for="newTitle">Titre de la fiche / du dossier</label>
+          <input type="text" id="newTitle" placeholder="Ex : Résumé sources du droit" />
+        </div>
+        <div class="field">
+          <label for="newSubject">Matière</label>
+          <select id="newSubject"></select>
+        </div>
+        <div class="field">
+          <label for="newFile">Importer un fichier / dossier (PDF, TXT, DOC, image)</label>
+          <input type="file" id="newFile" accept=".pdf,.txt,.doc,.docx,.png,.jpg,.jpeg" />
+        </div>
+        <div class="field">
+          <label for="newContent">Résumé ou notes de la fiche</label>
+          <textarea id="newContent" placeholder="Écris les points clés ou décris le fichier importé..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="submitFiche()">Envoyer pour validation</button>
+        <p id="addMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        <div class="note-box">
+          <strong>Important :</strong> sur cette version sans serveur (GitHub Pages), les fiches et fichiers importés sont enregistrés localement dans ton navigateur (<code>localStorage</code>). Pour que les étudiants s'envoient réellement des fichiers entre différents téléphones, il faudra connecter une base de données (ex. Firebase ou Supabase gratuit).
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Fiches validées de la communauté</h2>
+        <span id="approvedCount"></span>
+      </div>
+      <div class="grid" id="approvedGrid"></div>
+    </section>
+
+    <!-- VUE 3 : ACCÈS MODÉRATEUR UNIQUE -->
+    <section id="view-admin" class="view">
+      <div class="section-head">
+        <h2>Accès Modérateur — Othniel Atsin</h2>
+        <span>Autorise, refuse ou supprime les fiches soumises</span>
+      </div>
+
+      <div id="adminLogin" class="form-card" style="max-width:460px;">
+        <div class="field">
+          <label for="adminCode">Code secret modérateur</label>
+          <input type="password" id="adminCode" placeholder="Entre ton code secret" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="loginAdmin()">Se connecter</button>
+        <p id="adminErr" style="margin-top:10px;font-size:13px;color:var(--red);display:none;"></p>
+        <div class="note-box">
+          Code par défaut : <strong>OTHNIEL2026</strong> (tu peux le changer directement dans le fichier <code>index.html</code> sur GitHub à la ligne <code>const ADMIN_PIN</code>).
+        </div>
+      </div>
+
+      <div id="adminPanel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+          <span style="color:var(--green);font-weight:600;">✓ Mode modérateur actif</span>
+          <button class="btn btn-outline" onclick="logoutAdmin()">Verrouiller l'accès</button>
+        </div>
+        <div class="grid" id="adminGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ∞ DroitCI — Développé par Othniel Atsin • Plateforme de QCM & révisions juridiques (Côte d'Ivoire)
+  </footer>
+
+  <script>
+    const ADMIN_PIN = "OTHNIEL2026";
+
+    const SUBJECTS = [
+      "Toutes",
+      "Droit civil",
+      "Introduction au droit",
+      "Histoire du droit",
+      "Droit constitutionnel",
+      "Méthodologies",
+      "Relations internationales",
+      "Anglais juridique"
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // Introduction au droit (4)
+      {
+        subject: "Introduction au droit",
+        q: "Dans la hiérarchie des normes, quelle est la norme suprême au sein de l'ordre juridique interne ?",
+        options: ["La loi ordinaire", "La Constitution", "Le décret présidentiel", "L'arrêté ministériel"],
+        answer: 1,
+        explain: "La Constitution (en Côte d'Ivoire : Constitution de 2016) est au sommet de la pyramide de Kelsen. Toutes les normes inférieures (traités, lois, décrets, arrêtés) doivent lui être conformes."
+      },
+      {
+        subject: "Introduction au droit",
+        q: "Quelle juridiction contrôle en principe la conformité des lois à la Constitution en Côte d'Ivoire ?",
+        options: ["Le Conseil constitutionnel", "Le tribunal de commerce", "La cour d'assises", "Le juge de paix"],
+        answer: 0,
+        explain: "Le Conseil constitutionnel exerce le contrôle de constitutionnalité des lois afin de garantir la suprématie de la Constitution."
+      },
+      {
+        subject: "Introduction au droit",
+        q: "Quelle est la place des traités internationaux régulièrement ratifiés et publiés par rapport aux lois ordinaires ?",
+        options: ["Inférieure aux lois", "Supérieure aux lois (sous réserve de réciprocité)", "Égale aux arrêtés municipaux", "Sans valeur juridique"],
+        answer: 1,
+        explain: "Dès leur publication, les traités et accords régulièrement ratifiés ont une autorité supérieure à celle des lois, sous réserve d'application par l'autre partie (réciprocité)."
+      },
+      {
+        subject: "Introduction au droit",
+        q: "Parmi ces caractéristiques, laquelle définit la règle de droit ?",
+        options: ["Secrète et facultative", "Générale, abstraite et assortie d'une sanction étatique", "Réservée aux juges uniquement", "Pure recommandation morale"],
+        answer: 1,
+        explain: "La règle de droit est générale et abstraite (elle s'applique à tous dans une même situation), obligatoire et garantie par la puissance publique (sanction)."
+      },
+      // Droit civil (4)
+      {
+        subject: "Droit civil",
+        q: "Qu'est-ce que la personnalité juridique ?",
+        options: [
+          "La capacité de voter aux élections",
+          "L'aptitude à être titulaire de droits et à répondre d'obligations",
+          "Le fait d'avoir un diplôme de droit",
+          "L'appartenance à une entreprise privée"
+        ],
+        answer: 1,
+        explain: "La personnalité juridique est l'aptitude à être titulaire de droits et à répondre d'obligations (être sujet de droit). Elle appartient aux personnes physiques et aux personnes morales."
+      },
+      {
+        subject: "Droit civil",
+        q: "À quel moment une personne physique acquiert-elle en principe la personnalité juridique ?",
+        options: ["À sa majorité", "À sa naissance (vivant et viable)", "À son premier contrat", "À l'inscription scolaire"],
+        answer: 1,
+        explain: "Elle commence à la naissance si l'enfant naît vivant et viable. Exception : l'adage infans conceptus protège l'enfant simplement conçu s'il y va de son intérêt (ex. succession)."
+      },
+      {
+        subject: "Droit civil",
+        q: "Quels éléments permettent d'identifier une personne physique en droit civil ?",
+        options: ["Son salaire et son métier", "Le nom, le domicile, la nationalité et l'état civil", "Sa marque de téléphone", "Son groupe d'étude"],
+        answer: 1,
+        explain: "L'individualisation de la personne physique repose sur le nom, le domicile, la nationalité et les actes de l'état civil (naissance, mariage, décès)."
+      },
+      {
+        subject: "Droit civil",
+        q: "Que désigne le « patrimoine » d'une personne en droit civil ?",
+        options: ["Uniquement ses maisons", "L'ensemble de ses droits (actif) et obligations (passif) évaluables en argent", "Ses diplômes scolaires", "Son casier judiciaire"],
+        answer: 1,
+        explain: "Le patrimoine est une universalité juridique composée de l'actif (biens, créances) et du passif (dettes, obligations) d'une personne."
+      },
+      // Droit constitutionnel (4)
+      {
+        subject: "Droit constitutionnel",
+        q: "Quel auteur a popularisé la théorie moderne de la séparation des pouvoirs dans De l'esprit des lois ?",
+        options: ["Montesquieu", "Kelsen", "Machiavel", "Platon"],
+        answer: 0,
+        explain: "Montesquieu (1748) affirme que « pour qu'on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir »."
+      },
+      {
+        subject: "Droit constitutionnel",
+        q: "Quel régime politique se caractérise par une séparation souple et une collaboration des pouvoirs ?",
+        options: ["Le régime parlementaire", "La monarchie absolue", "La dictature", "Le régime militaire"],
+        answer: 0,
+        explain: "Le régime parlementaire organise la collaboration entre exécutif et législatif avec des moyens d'action réciproques (motion de censure, droit de dissolution)."
+      },
+      {
+        subject: "Droit constitutionnel",
+        q: "Quel organe exerce principalement le pouvoir législatif ?",
+        options: ["Le Parlement (Assemblée nationale et Sénat)", "La police municipale", "Le tribunal de première instance", "La Banque centrale"],
+        answer: 0,
+        explain: "Le pouvoir législatif vote les lois, consent à l'impôt et contrôle l'action du Gouvernement."
+      },
+      {
+        subject: "Droit constitutionnel",
+        q: "Dans un régime présidentiel strict, l'exécutif peut-il dissoudre le Parlement ?",
+        options: ["Oui, à tout moment", "Non, les pouvoirs sont strictement séparés", "Seulement en été", "Oui, sur simple décret"],
+        answer: 1,
+        explain: "Dans une séparation stricte (régime présidentiel, ex. États-Unis), ni l'exécutif ne peut dissoudre le Parlement, ni le Parlement ne peut renverser le Président par motion de censure."
+      },
+      // Histoire du droit (3)
+      {
+        subject: "Histoire du droit",
+        q: "Quel célèbre recueil antique est attribué au roi de Babylone ?",
+        options: ["Le Code d'Hammourabi", "Le Code civil français", "La Magna Carta", "La Charte de l'ONU"],
+        answer: 0,
+        explain: "Gravé vers 1750 av. J.-C., le Code d'Hammourabi est l'un des plus anciens recueils juridiques écrits connus."
+      },
+      {
+        subject: "Histoire du droit",
+        q: "Quelle grande compilation de droit romain a été réalisée sous l'empereur Justinien ?",
+        options: ["La Déclaration universelle des droits de l'homme", "Le Corpus Juris Civilis", "Le Traité de Rome", "La Charte africaine"],
+        answer: 1,
+        explain: "Le Corpus Juris Civilis (VIe siècle) a compilé le droit romain et fortement influencé les droits civils modernes."
+      },
+      {
+        subject: "Histoire du droit",
+        q: "Quel texte romain fondateur (451 av. J.-C.) a permis de rendre les lois écrites et connues de tous ?",
+        options: ["La Loi des XII Tables", "Le Code de commerce", "La Constitution américaine", "Le Traité de Westphalie"],
+        answer: 0,
+        explain: "La Loi des XII Tables a marqué la première grande codification écrite du droit romain, limitant l'arbitraire."
+      },
+      // Méthodologies (3)
+      {
+        subject: "Méthodologies",
+        q: "Quelle est la bonne structure du syllogisme juridique dans un cas pratique ?",
+        options: [
+          "Conclusion → Faits → Règle",
+          "Faits → Problème → Règle → Application → Conclusion",
+          "Plan en I/II sans faits",
+          "Introduction libre uniquement"
+        ],
+        answer: 1,
+        explain: "Le cas pratique suit toujours le syllogisme juridique : rappel des faits pertinents, problème de droit, règle applicable (majeure), application aux faits (mineure) et conclusion."
+      },
+      {
+        subject: "Méthodologies",
+        q: "Dans une dissertation juridique, comment doivent être construits les titres du plan (I/II, A/B) ?",
+        options: [
+          "Sous forme de longues phrases avec verbes conjugués",
+          "Apparents, équilibrés et sans verbe conjugué",
+          "En une seule grande partie sans sous-partie",
+          "Sans aucun lien entre eux"
+        ],
+        answer: 1,
+        explain: "Les titres de dissertation juridique doivent être apparents, qualifiés, équilibrés et formulés sans verbe conjugué, reliés par des transitions."
+      },
+      {
+        subject: "Méthodologies",
+        q: "Quelle est la bonne progression d'une introduction juridique « en entonnoir » ?",
+        options: [
+          "Conclusion puis accroche",
+          "Accroche → Définitions → Délimitation → Problématique → Annonce du plan",
+          "Plan direct sans problématique",
+          "Exemples personnels uniquement"
+        ],
+        answer: 1,
+        explain: "L'introduction part du général vers le particulier : accroche, définition des termes, délimitation, problématique claire et annonce du plan (I et II)."
+      },
+      // Relations internationales (3)
+      {
+        subject: "Relations internationales",
+        q: "Quel élément ne fait PAS partie des trois éléments constitutifs de l'État ?",
+        options: ["Le territoire", "La population", "Le gouvernement effectif", "La monnaie unique"],
+        answer: 3,
+        explain: "Les trois éléments constitutifs classiques de l'État sont le territoire, la population permanente et un gouvernement effectif (souveraineté)."
+      },
+      {
+        subject: "Relations internationales",
+        q: "Par quel type d'acte une organisation internationale (ONU, UA, CEDEAO) est-elle créée ?",
+        options: ["Un arrêté municipal", "Un traité international conclu entre États", "Une décision de police", "Un contrat de travail"],
+        answer: 1,
+        explain: "Les organisations internationales sont des sujets dérivés créés par des États au moyen d'un traité constitutif."
+      },
+      {
+        subject: "Relations internationales",
+        q: "Quelle juridiction internationale juge des individus accusés de crimes graves (génocide, crimes de guerre) ?",
+        options: ["La Cour pénale internationale (CPI)", "Le tribunal de commerce", "Le Conseil constitutionnel", "La cour d'appel locale"],
+        answer: 0,
+        explain: "La CPI juge la responsabilité pénale individuelle pour les crimes les plus graves touchant la communauté internationale."
+      },
+      // Anglais juridique (3)
+      {
+        subject: "Anglais juridique",
+        q: "Que signifie l'expression anglaise « breach of contract » ?",
+        options: ["Signature d'un contrat", "Rupture / inexécution du contrat", "Nullité du mariage", "Audience publique"],
+        answer: 1,
+        explain: "« Breach of contract » désigne la violation ou l'inexécution d'une obligation contractuelle."
+      },
+      {
+        subject: "Anglais juridique",
+        q: "En anglais juridique, comment appelle-t-on le « demandeur » dans un procès civil ?",
+        options: ["Defendant", "Plaintiff / Claimant", "Witness", "Damages"],
+        answer: 1,
+        explain: "Le demandeur est « plaintiff » ou « claimant ». Le défendeur est « defendant », et les dommages-intérêts se disent « damages »."
+      },
+      {
+        subject: "Anglais juridique",
+        q: "Que signifie « Rule of law » en anglais juridique ?",
+        options: ["Règle de grammaire", "État de droit", "Droit de grève", "Contrat de travail"],
+        answer: 1,
+        explain: "« Rule of law » désigne le principe de l'État de droit : nul n'est au-dessus de la loi."
+      }
+    ];
+
+    // State
+    let quizSubject = "Toutes";
+    let quizList = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let answered = false;
+    let adminLoggedIn = false;
+
+    function loadSubmissions() {
+      try { return JSON.parse(localStorage.getItem("droitci_submissions") || "[]"); }
+      catch { return []; }
+    }
+    function saveSubmissions(list) {
+      localStorage.setItem("droitci_submissions", JSON.stringify(list));
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      if (view === "quiz") startQuiz();
+      if (view === "ajouter") renderApproved();
+      if (view === "admin") renderAdmin();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateStats() {
+      document.getElementById("statQuestions").textContent = QUIZ_QUESTIONS.length;
+      const approved = loadSubmissions().filter(x => x.status === "approved").length;
+      document.getElementById("statFiches").textContent = approved;
+      document.getElementById("statBest").textContent = (localStorage.getItem("droitci_best_score") || 0) + "%";
+    }
+
+    function renderPills() {
+      document.getElementById("quizPills").innerHTML = SUBJECTS.map(s =>
+        `<button class="pill ${s === quizSubject ? "active" : ""}" onclick="selectQuizSubject('${s.replace(/'/g, "\\'")}')">${s}</button>`
+      ).join("");
+
+      const sel = document.getElementById("newSubject");
+      if (sel.options.length === 0) {
+        SUBJECTS.filter(s => s !== "Toutes").forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = s;
+          sel.appendChild(opt);
+        });
+      }
+    }
+
+    function selectQuizSubject(s) {
+      quizSubject = s;
+      renderPills();
+      startQuiz();
+    }
+
+    function startQuiz() {
+      quizList = quizSubject === "Toutes" ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q => q.subject === quizSubject);
+      quizIndex = 0;
+      quizScore = 0;
+      answered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      if (quizList.length === 0) {
+        box.innerHTML = `<p style="text-align:center;color:var(--ink-muted);">Aucune question dans cette matière.</p>`;
+        return;
+      }
+      if (quizIndex >= quizList.length) {
+        const pct = Math.round((quizScore / quizList.length) * 100);
+        const prev = Number(localStorage.getItem("droitci_best_score") || 0);
+        if (pct > prev) localStorage.setItem("droitci_best_score", pct);
+        updateStats();
+        box.innerHTML = `
+          <div style="text-align:center;padding:12px 0;">
+            <div style="font-family:var(--font-serif);font-size:42px;font-weight:700;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${pct}%</div>
+            <h3 style="margin:6px 0 8px;color:#fff;">Score final : ${quizScore} / ${quizList.length}</h3>
+            <p style="color:var(--ink-muted);margin-bottom:20px;">${pct >= 70 ? "Excellent ! Continue sur cette lancée." : "Relis bien les explications après chaque question pour progresser vite."}</p>
+            <button class="btn btn-primary" onclick="startQuiz()">Recommencer le quiz</button>
+          </div>`;
+        return;
+      }
+
+      const item = quizList[quizIndex];
+      const progress = Math.round((quizIndex / quizList.length) * 100);
+      box.innerHTML = `
+        <div class="quiz-meta">
+          <span class="tag">${item.subject}</span>
+          <span>Question ${quizIndex + 1} / ${quizList.length} • Score : ${quizScore}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="options">
+          ${item.options.map((opt, idx) => `<button class="opt-btn" id="opt-${idx}" onclick="answerQuiz(${idx})">${opt}</button>`).join("")}
+        </div>
+        <div class="feedback" id="quizFeedback"></div>
+        <button class="btn btn-primary" id="nextBtn" style="display:none;width:100%;" onclick="nextQuestion()">
+          ${quizIndex + 1 === quizList.length ? "Voir mon score" : "Question suivante"}
+        </button>`;
+    }
+
+    function answerQuiz(idx) {
+      if (answered) return;
+      answered = true;
+      const item = quizList[quizIndex];
+      const isOk = idx === item.answer;
+      if (isOk) quizScore++;
+
+      item.options.forEach((_, i) => {
+        const btn = document.getElementById("opt-" + i);
+        btn.disabled = true;
+        if (i === item.answer) btn.classList.add("correct");
+        else if (i === idx && !isOk) btn.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("quizFeedback");
+      fb.className = "feedback show " + (isOk ? "ok" : "ko");
+      fb.innerHTML = `<strong>${isOk ? "✓ Bonne réponse !" : "✗ Erreur — voici le cours :"}</strong> ${item.explain}`;
+      document.getElementById("nextBtn").style.display = "block";
+    }
+
+    function nextQuestion() {
+      quizIndex++;
+      answered = false;
+      renderQuiz();
+    }
+
+    function submitFiche() {
+      const author = document.getElementById("newAuthor").value.trim() || "Étudiant anonyme";
+      const title = document.getElementById("newTitle").value.trim();
+      const subject = document.getElementById("newSubject").value;
+      const content = document.getElementById("newContent").value.trim();
+      const fileInput = document.getElementById("newFile");
+      const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "";
+      const msg = document.getElementById("addMsg");
+
+      if (!title || (!content && !fileName)) {
+        msg.style.display = "block";
+        msg.style.color = "var(--red)";
+        msg.textContent = "Ajoute un titre et soit un résumé, soit un fichier importé.";
+        return;
+      }
+
+      const list = loadSubmissions();
+      list.unshift({
+        id: Date.now(),
+        author,
+        title,
+        subject,
+        content,
+        fileName,
+        status: "pending",
+        date: new Date().toLocaleDateString("fr-FR")
+      });
+      saveSubmissions(list);
+
+      document.getElementById("newAuthor").value = "";
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newContent").value = "";
+      fileInput.value = "";
+      msg.style.display = "block";
+      msg.style.color = "var(--green)";
+      msg.textContent = "Fiche envoyée ! Elle est en attente de validation dans l'Accès Modérateur.";
+      updateStats();
+      renderApproved();
+    }
+
+    function deleteFiche(id) {
+      const list = loadSubmissions().filter(x => x.id !== id);
+      saveSubmissions(list);
+      updateStats();
+      renderApproved();
+      renderAdmin();
+    }
+
+    function approveFiche(id) {
+      const list = loadSubmissions().map(x => x.id === id ? { ...x, status: "approved" } : x);
+      saveSubmissions(list);
+      updateStats();
+      renderApproved();
+      renderAdmin();
+    }
+
+    function renderApproved() {
+      const approved = loadSubmissions().filter(x => x.status === "approved");
+      document.getElementById("approvedCount").textContent = approved.length + (approved.length > 1 ? " fiches validées" : " fiche validée");
+      const grid = document.getElementById("approvedGrid");
+      if (approved.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><p>Aucune fiche validée pour le moment. Soumets-en une ci-dessus puis valide-la dans l'Accès Modérateur.</p></div>`;
+        return;
+      }
+      grid.innerHTML = approved.map(f => `
+        <div class="card">
           <div class="card-top">
             <span class="tag">${f.subject}</span>
-            ${f.pro ? '<span class="tag pro">Pack Pro</span>' : '<span style="font-size:12px;color:var(--green);font-weight:600;">Gratuit</span>'}
+            <span class="status-badge status-approved">Validée</span>
           </div>
-          <h3>${f.title}</h3>
-          <p>${f.summary}</p>
+          <h3>${escapeHtml(f.title)}</h3>
+          <p>${escapeHtml(f.content || "Fichier joint.")}</p>
+          ${f.fileName ? `<p style="font-size:12.5px;color:var(--cyan);">📎 ${escapeHtml(f.fileName)}</p>` : ""}
+          <p style="font-size:12px;">Par ${escapeHtml(f.author)} • ${f.date}</p>
+          <div class="card-actions">
+            <button class="btn btn-danger" onclick="deleteFiche(${f.id})">Supprimer</button>
+          </div>
         </div>
-        <div class="card-actions">
-          <button class="btn ${f.pro ? "btn-gold" : "btn-primary"}" onclick="openFiche(${f.id})">Lire la fiche</button>
-          <button class="btn btn-outline" onclick="selectQuizSubject('${f.subject.replace(/'/g, "\\'")}'); switchView('quiz');">Quiz</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function openFiche(id) {
-    const f = getAllFiches().find(x => x.id === id);
-    if (!f) return;
-    document.getElementById("modalTag").textContent = f.subject;
-    document.getElementById("modalTitle").textContent = f.title;
-    document.getElementById("modalBody").innerHTML = f.content +
-      (f.pro ? `<div class="momo-note">Aperçu gratuit de la fiche du <strong>Pack Partiels</strong> (1 000 FCFA/semestre).</div>` : "");
-    document.getElementById("ficheModal").classList.add("open");
-  }
-
-  function openPayModal(title) {
-    document.getElementById("payTitle").textContent = title;
-    document.getElementById("payModal").classList.add("open");
-  }
-
-  function closeModal(e, id) {
-    if (e.target.id === id) document.getElementById(id).classList.remove("open");
-  }
-
-  function startQuiz() {
-    quizList = quizSubject === "Toutes"
-      ? [...QUIZ_QUESTIONS]
-      : QUIZ_QUESTIONS.filter(q => q.subject === quizSubject);
-    quizIndex = 0;
-    quizScore = 0;
-    answered = false;
-    renderQuiz();
-  }
-
-  function renderQuiz() {
-    const box = document.getElementById("quizContainer");
-    if (quizList.length === 0) {
-      box.innerHTML = `<p style="text-align:center;color:var(--ink-muted);">Aucune question pour cette matière pour le moment.</p>`;
-      return;
+      `).join("");
     }
 
-    if (quizIndex >= quizList.length) {
-      const pct = Math.round((quizScore / quizList.length) * 100);
-      const prev = Number(localStorage.getItem("droitci_best_score") || 0);
-      if (pct > prev) localStorage.setItem("droitci_best_score", pct);
-      updateStats();
-      box.innerHTML = `
-        <div style="text-align:center;padding:10px 0;">
-          <div style="font-family:var(--font-serif);font-size:38px;color:var(--navy);font-weight:700;">${pct}%</div>
-          <h3 style="margin:6px 0 8px;color:var(--navy);">Quiz terminé : ${quizScore} / ${quizList.length}</h3>
-          <p style="color:var(--ink-muted);margin-bottom:20px;">${pct >= 70 ? "Solide ! Tu es prêt pour les TD et partiels." : "Continue de réviser les fiches, tu vas y arriver."}</p>
-          <button class="btn btn-primary" onclick="startQuiz()">Recommencer le quiz</button>
+    function loginAdmin() {
+      const code = document.getElementById("adminCode").value.trim();
+      const err = document.getElementById("adminErr");
+      if (code === ADMIN_PIN) {
+        adminLoggedIn = true;
+        err.style.display = "none";
+        document.getElementById("adminLogin").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        renderAdmin();
+      } else {
+        err.style.display = "block";
+        err.textContent = "Code incorrect.";
+      }
+    }
+
+    function logoutAdmin() {
+      adminLoggedIn = false;
+      document.getElementById("adminCode").value = "";
+      document.getElementById("adminLogin").style.display = "block";
+      document.getElementById("adminPanel").style.display = "none";
+    }
+
+    function renderAdmin() {
+      if (!adminLoggedIn) return;
+      const list = loadSubmissions();
+      const grid = document.getElementById("adminGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><p>Aucune fiche soumise pour l'instant.</p></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(f => `
+        <div class="card">
+          <div class="card-top">
+            <span class="tag">${f.subject}</span>
+            <span class="status-badge ${f.status === "approved" ? "status-approved" : "status-pending"}">${f.status === "approved" ? "Validée" : "En attente"}</span>
+          </div>
+          <h3>${escapeHtml(f.title)}</h3>
+          <p>${escapeHtml(f.content || "Fichier joint.")}</p>
+          ${f.fileName ? `<p style="font-size:12.5px;color:var(--cyan);">📎 ${escapeHtml(f.fileName)}</p>` : ""}
+          <p style="font-size:12px;">Par ${escapeHtml(f.author)} • ${f.date}</p>
+          <div class="card-actions">
+            ${f.status !== "approved" ? `<button class="btn btn-success" onclick="approveFiche(${f.id})">Autoriser</button>` : ""}
+            <button class="btn btn-danger" onclick="deleteFiche(${f.id})">Refuser / Supprimer</button>
+          </div>
         </div>
-      `;
-      return;
+      `).join("");
     }
 
-    const item = quizList[quizIndex];
-    const progress = Math.round((quizIndex / quizList.length) * 100);
-
-    box.innerHTML = `
-      <div class="quiz-meta">
-        <span>${item.subject}</span>
-        <span>Question ${quizIndex + 1} / ${quizList.length} • Score : ${quizScore}</span>
-      </div>
-      <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
-      <div class="quiz-q">${item.q}</div>
-      <div class="options">
-        ${item.options.map((opt, idx) => `
-          <button class="opt-btn" id="opt-${idx}" onclick="answerQuiz(${idx})">${opt}</button>
-        `).join("")}
-      </div>
-      <div class="feedback" id="quizFeedback"></div>
-      <button class="btn btn-primary" id="nextBtn" style="display:none;width:100%;" onclick="nextQuestion()">
-        ${quizIndex + 1 === quizList.length ? "Voir mon score" : "Question suivante"}
-      </button>
-    `;
-  }
-
-  function answerQuiz(idx) {
-    if (answered) return;
-    answered = true;
-    const item = quizList[quizIndex];
-    const isOk = idx === item.answer;
-    if (isOk) quizScore++;
-
-    item.options.forEach((_, i) => {
-      const btn = document.getElementById("opt-" + i);
-      btn.disabled = true;
-      if (i === item.answer) btn.classList.add("correct");
-      else if (i === idx && !isOk) btn.classList.add("wrong");
-    });
-
-    const fb = document.getElementById("quizFeedback");
-    fb.className = "feedback show " + (isOk ? "ok" : "ko");
-    fb.innerHTML = `<strong>${isOk ? "Bonne réponse !" : "Pas tout à fait."}</strong> ${item.explain}`;
-    document.getElementById("nextBtn").style.display = "block";
-  }
-
-  function nextQuestion() {
-    quizIndex++;
-    answered = false;
-    renderQuiz();
-  }
-
-  function addCustomFiche() {
-    const title = document.getElementById("newTitle").value.trim();
-    const subject = document.getElementById("newSubject").value;
-    const summary = document.getElementById("newSummary").value.trim();
-    const rawContent = document.getElementById("newContent").value.trim();
-    const msg = document.getElementById("addMsg");
-
-    if (!title || !summary || !rawContent) {
-      msg.style.display = "block";
-      msg.style.color = "var(--red)";
-      msg.textContent = "Merci de remplir tous les champs avant d'enregistrer.";
-      return;
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    const custom = loadCustomFiches();
-    const formatted = rawContent.split(/\n+/).map(p => `<p>${p.replace(/</g, "&lt;")}</p>`).join("");
-    custom.unshift({
-      id: Date.now(),
-      subject,
-      title,
-      pro: false,
-      summary,
-      content: formatted
-    });
-    localStorage.setItem("droitci_custom_fiches", JSON.stringify(custom));
-
-    document.getElementById("newTitle").value = "";
-    document.getElementById("newSummary").value = "";
-    document.getElementById("newContent").value = "";
-    msg.style.display = "block";
-    msg.style.color = "var(--green)";
-    msg.textContent = "Fiche ajoutée ! Elle apparaît maintenant dans l'onglet Fiches.";
+    // Init
+    renderPills();
     updateStats();
-    renderFiches();
-  }
-
-  // Init
-  renderPills();
-  renderFiches();
-  updateStats();
-</script>
+    startQuiz();
+  </script>
 </body>
 </html>
