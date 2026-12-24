@@ -10,7 +10,7 @@ QCM et fiches de droit pour étudiants ivoiriens. PWA hors-ligne, sans compte : 
 
 ## Vendre un accès
 
-L'étudiant touche « Demander mon code sur WhatsApp » : son identifiant est déjà dans le message. Vérifie dans Wave que l'argent est bien arrivé, puis ouvre `https://mhyre94.github.io/droitci/admin/`, charge ta clé (une seule fois), colle son message, choisis la durée, envoie. Il active en touchant le lien. Un code ne marche que sur l'appareil pour lequel il a été créé.
+L'étudiant touche « Demander mon code sur WhatsApp » : son identifiant est déjà dans le message. Vérifie dans Wave que l'argent est bien arrivé, puis ouvre `https://mhyre94.github.io/cortex/admin/`, charge ta clé (une seule fois), colle son message, choisis la durée, envoie. Il active en touchant le lien. Un code ne marche que sur l'appareil pour lequel il a été créé.
 
 ## Quand les questions arrivent-elles ?
 

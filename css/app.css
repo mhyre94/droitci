@@ -7,26 +7,32 @@
   --or: #D8B46A; --or-clair: #E9CD92; --or-creux: #B98F43; --sur-or: #15110A; --or-texte: #E2C27E; --or-fond: #241D10;
   --ok: #8FE3B0; --ok-fond: #10291C; --ko: #FF9A8B; --ko-fond: #331714; --lumiere: #FFF6E0;
   --dock: #15181AF7; --point: #34383D;
-  --r: 24px; --r2: 14px;
+  --r: 28px; --r2: 18px;
+  /* Verre liquide : corps translucide, liseré lumineux, reflet haut et bas. */
+  --verre: linear-gradient(155deg, #ffffff1f, #ffffff0b 42%, #ffffff14); --verre-vif: linear-gradient(155deg, #ffffff38, #ffffff14 45%, #ffffff24); --voile: #0b0d10a8;
+  --reflet: inset 0 1px 0 #ffffff59, inset 1px 0 0 #ffffff1c, inset 0 -1px 0 #ffffff1f, inset 0 14px 22px -18px #ffffff80, 0 10px 30px -16px #000c;
+  --lum1: #E07B3E; --lum2: #2F6BFF; --lum3: #B23A8E; --force: .34;
   --titre: Display, system-ui, sans-serif; --texte: Sans, system-ui, sans-serif;
   color-scheme: dark;
 }
 :root[data-theme=light] {
   --fond: #E9E9E5; --carte: #F8F8F5; --creux: #DDDDD8; --encre: #0B0C0E; --doux: #56585A; --trait: #CFCFC9;
   --or-texte: #715010; --or-fond: #F0E2C3; --ok: #0B6B3C; --ok-fond: #D3EEDD; --ko: #A62A1B; --ko-fond: #F8DAD4; --lumiere: #B98F43;
-  --dock: #F8F8F5F8; --point: #BDBEB9; color-scheme: light;
+  --dock: #F8F8F5F8; --point: #BDBEB9; color-scheme: light; --verre: linear-gradient(155deg, #ffffffc4, #ffffff70 45%, #ffffffa8); --verre-vif: linear-gradient(155deg, #fff, #ffffff9c 45%, #ffffffd8); --voile: #f4f4f1b0;
+    --reflet: inset 0 1px 0 #fff, inset 1px 0 0 #ffffffb0, inset 0 -1px 0 #0000000f, inset 0 14px 22px -18px #fff, 0 10px 28px -16px #3a2b1a59, 0 0 0 1px #0000000d; --force: .30;
 }
 @media (prefers-color-scheme: light) {
   :root[data-theme=auto] {
     --fond: #E9E9E5; --carte: #F8F8F5; --creux: #DDDDD8; --encre: #0B0C0E; --doux: #56585A; --trait: #CFCFC9;
     --or-texte: #715010; --or-fond: #F0E2C3; --ok: #0B6B3C; --ok-fond: #D3EEDD; --ko: #A62A1B; --ko-fond: #F8DAD4; --lumiere: #B98F43;
-    --dock: #F8F8F5F8; --point: #BDBEB9; color-scheme: light;
+    --dock: #F8F8F5F8; --point: #BDBEB9; color-scheme: light; --verre: linear-gradient(155deg, #ffffffc4, #ffffff70 45%, #ffffffa8); --verre-vif: linear-gradient(155deg, #fff, #ffffff9c 45%, #ffffffd8); --voile: #f4f4f1b0;
+    --reflet: inset 0 1px 0 #fff, inset 1px 0 0 #ffffffb0, inset 0 -1px 0 #0000000f, inset 0 14px 22px -18px #fff, 0 10px 28px -16px #3a2b1a59, 0 0 0 1px #0000000d; --force: .30;
   }
 }
 
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding: 90px; background: var(--fond); }
-body { font: 16px/1.5 var(--texte); background: var(--fond); color: var(--encre); min-height: 100dvh;
+body { font: 16px/1.5 var(--texte); color: var(--encre); min-height: 100dvh;
   padding-bottom: calc(112px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
 h1, h2, h3 { font-family: var(--titre); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 h1 { font-size: 2.1rem; font-weight: 350; } h2 { font-size: 1.3rem; font-weight: 500; } h3 { font-size: 1.05rem; font-weight: 550; }
@@ -65,8 +71,8 @@ main.entre { animation: entre .32s cubic-bezier(.2, .8, .2, 1); }
 .ligne { display: flex; align-items: center; gap: 12px; } .ligne > .pousse { flex: 1; min-width: 0; }
 
 /* Trajet : une lumière par question */
-.trajet { display: grid; gap: 18px; justify-items: center; text-align: center; }
-.champ-neuro { position: relative; width: min(100%, 400px); aspect-ratio: 1; }
+.trajet { display: grid; gap: 15px; justify-items: center; text-align: center; }
+.champ-neuro { position: relative; width: min(100%, 400px, 40dvh); aspect-ratio: 1; }
 .champ-neuro canvas { width: 100%; height: 100%; display: block; }
 .champ-neuro > div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; pointer-events: none; }
 .champ-neuro b { font: 300 2.5rem/1 var(--titre); letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .champ-neuro span { color: var(--doux); font-size: .92rem; }
@@ -160,43 +166,57 @@ mark { background: var(--or); color: var(--sur-or); border-radius: 3px; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 .focus #haut, .focus #bas { display: none; } .focus { padding-bottom: 0; }
 
+/* ---------- Verre liquide ----------
+   Le flou réel (backdrop-filter) coûte cher : il est réservé à l'en-tête, au dock et au message.
+   Les cartes n'en ont pas besoin, car le fond derrière elles est déjà flou. */
+#ambiance { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#ambiance i { position: absolute; width: 95vmax; height: 95vmax; border-radius: 50%; opacity: var(--force); will-change: transform; animation: derive 26s ease-in-out infinite alternate; }
+#ambiance i:nth-child(1) { left: -45vmax; top: -40vmax; background: radial-gradient(closest-side, var(--lum1), #0000); }
+#ambiance i:nth-child(2) { right: -55vmax; top: 12vmax; background: radial-gradient(closest-side, var(--lum2), #0000); animation-duration: 34s; animation-delay: -9s; }
+#ambiance i:nth-child(3) { left: -30vmax; bottom: -60vmax; background: radial-gradient(closest-side, var(--lum3), #0000); animation-duration: 41s; animation-delay: -20s; }
+@keyframes derive { to { transform: translate(16vmax, 10vmax) scale(1.15); } }
+#haut, #bas, #toast { background: var(--voile); backdrop-filter: blur(20px) saturate(1.7); -webkit-backdrop-filter: blur(20px) saturate(1.7); }
+#haut { border-radius: 0 0 26px 26px; } .barre { left: 26px; right: 26px; }
+#bas { border: 0; box-shadow: var(--reflet), 0 18px 40px -12px #000a; border-radius: 32px; } #bas a { border-radius: 26px; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1); } #bas a:active { transform: scale(.88); }
+#bas a[aria-current] { background: linear-gradient(170deg, #F2D79C, var(--or) 45%, #C89B4B); box-shadow: inset 0 1px 0 #fffc, inset 0 -6px 10px -6px #fff8, 0 4px 14px -4px #d8b46a99; } #bas a[aria-current] svg { animation: gelee .5s; }
+#toast { background: var(--voile); color: var(--encre); box-shadow: var(--reflet); }
+.carte, .arrivee, .liste, .puce, .radio, .avis:not(.ko, .ok), .btn:not(.plein, .orange, .danger), input[type=text], input[type=search], input[type=password], select, textarea { background: var(--verre); border-color: #0000; box-shadow: var(--reflet); }
+select option { background: var(--carte); color: var(--encre); }
+.item:hover, .rond:hover { background: #ffffff14; } .item + .item { border-top-color: #8882; }
+.btn { border-radius: 30px; transition: transform .35s cubic-bezier(.3, 1.9, .5, 1), background .15s; } .btn:active { transform: scale(1.03, .93); transition-duration: .08s; }
+.btn.plein, .btn.orange { background: linear-gradient(170deg, #F5DDA8, var(--or) 42%, #C4964A); box-shadow: inset 0 1px 0 #fffd, inset 0 -8px 14px -8px #fff9, inset 0 12px 16px -12px #fffc, 0 10px 26px -12px #d8b46ab0; }
+.puce[aria-pressed=true] { background: var(--encre); } .radio[aria-checked=true] { box-shadow: var(--reflet), inset 0 0 0 1.5px var(--or); } input:focus, select:focus, textarea:focus { outline: 2px solid var(--or); }
+.semaine .auj i { box-shadow: 0 0 0 2px var(--or), 0 0 14px #d8b46a80; } .semaine i, .jauge, .route i, .bascule i { box-shadow: inset 0 1px 2px #0005, inset 0 -1px 0 #ffffff24; }
+.offre, .demo { background: linear-gradient(155deg, #26221cf2, #0d0e11f2 45%, #1c1712f2); border-color: #0000; box-shadow: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #ffffff1f, inset 0 16px 24px -20px #fff9, 0 14px 36px -20px #000; }
+.demo .duo button { background: linear-gradient(155deg, #ffffff2e, #ffffff12); box-shadow: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #ffffff1f; }
+.qcm { position: relative; border-radius: 34px; background: radial-gradient(120% 60% at 15% 0, #FFF3D2, #fff0 60%), linear-gradient(168deg, var(--or-clair), var(--or) 40%, #C08F45); box-shadow: inset 0 1.5px 0 #fffe, inset 0 -1.5px 0 #ffffff80, inset 0 -26px 34px -26px #fffb, 0 22px 50px -26px #d8b46aa0; }
+.opt { border-radius: 22px; background: linear-gradient(165deg, #35302a, #0d0c0b 38%, #171411); box-shadow: inset 0 1px 0 #ffffff52, inset 0 -1px 0 #ffffff1c; transition: transform .35s cubic-bezier(.3, 1.9, .5, 1); } .opt:not([disabled]):active { transform: scale(1.02, .92); transition-duration: .08s; }
+.opt.bon { background: linear-gradient(170deg, #E4FFEE, #A9EDC2); box-shadow: inset 0 1px 0 #fff, 0 6px 20px -8px #0b6b3c90; animation: gelee .55s; } .opt.faux { background: linear-gradient(170deg, #7A2317, #4A0F08); animation: secoue .5s; } .opt.choisi { background: linear-gradient(170deg, #fff, #F7E9C6); }
+.opt[disabled]:not(.bon, .faux) { background: #0c0c0c1a; box-shadow: inset 0 1px 0 #ffffff4d; }
+.qcm .btn:not(.second) { background: linear-gradient(165deg, #3a342c, #0d0c0b 45%, #191512); box-shadow: inset 0 1px 0 #ffffff66, inset 0 -1px 0 #ffffff24; } .qcm .btn.second { background: #0c0c0c17; box-shadow: inset 0 1px 0 #ffffff70; }
+.verdict em { font-style: normal; font-weight: 550; opacity: .82; } .combo { display: inline-block; padding: 1px 11px; margin-left: 4px; border-radius: 99px; font-size: .95rem; background: #15110A; color: #FFD58A; animation: gelee .6s; }
+@keyframes gelee { 0% { transform: none; } 25% { transform: scale(1.07, .92); } 50% { transform: scale(.97, 1.05); } 75% { transform: scale(1.02, .985); } 100% { transform: none; } }
+@keyframes secoue { 0%, 100% { transform: none; } 18% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 62% { transform: translateX(-4px); } 82% { transform: translateX(2px); } }
+main.entre > *, main.entre .col > * { animation: bulle .55s cubic-bezier(.25, 1.35, .5, 1) backwards; } main.entre > :nth-child(2), main.entre .col > :nth-child(2) { animation-delay: .06s; } main.entre > :nth-child(n+3), main.entre .col > :nth-child(n+3) { animation-delay: .12s; }
+@keyframes bulle { from { opacity: 0; transform: translateY(22px) scale(.965); } }
+
+/* Boule, langues, rang */
+.orbe { display: block; width: 100%; height: 100%; }
+.vivant { display: block; width: 190px; height: 190px; justify-self: center; margin: -22px 0 -26px; border-radius: 50%; } .champ-neuro > div .vivant { width: 65%; height: auto; aspect-ratio: 1; margin: 0; pointer-events: auto; } .champ-neuro > div { place-items: center; place-content: normal; }
+.compte { color: var(--doux); } .compte b { font: 350 1.7rem/1 var(--titre); color: var(--encre); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.saluts { display: flex; justify-content: center; align-items: baseline; gap: 9px; min-height: 1.9em; justify-self: center; } .saluts b { font: 500 1.15rem var(--titre); color: var(--or-texte); animation: bulle .45s cubic-bezier(.25, 1.35, .5, 1); } .saluts small { color: var(--doux); font-size: .85rem; }
+.trajet .saluts { margin-bottom: -14px; } .rang { display: grid; gap: 7px; } .rang b { font-weight: 550; color: var(--or-texte); } .rang small { color: var(--doux); font-size: .88rem; }
+[data-humeur=juste] .marque img { animation: gelee .6s; } [data-humeur=faux] .marque img { animation: secoue .5s; } [data-humeur=question] .marque img { animation: gelee .6s 2; }
+.effet { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 101; }
+
+/* Ouverture */
+#ouverture { display: none; }
+#ouverture.joue { display: grid; place-content: center; justify-items: center; gap: 4px; position: fixed; inset: 0; z-index: 100; color: #F1F0EA; color-scheme: dark; }
+#ouverture::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70vmax 60vmax at 50% 40%, #2a160c, #060708 75%); transition: opacity .55s; }
+#ouverture .scene { width: min(88vw, 52vh, 460px); aspect-ratio: 1; } #ouverture .mot { font: 400 2rem/1.2 var(--titre); min-height: 1.3em; text-align: center; transition: opacity .2s; } #ouverture .mot b { font-weight: inherit; }
+#ouverture.final .mot { font-size: 2.6rem; animation: gelee .6s; } #ouverture.part { pointer-events: none; } #ouverture.part::before, #ouverture.part .mot { opacity: 0; }
+
 @media (min-width: 1000px) {
   .double #haut { max-width: 1140px; } .double main { max-width: 1140px; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 32px; }
 }
-/* Cerveau vivant : transform et opacity seulement. body[data-humeur] déclenche les réactions. */
-.vivant { position: relative; display: grid; place-items: center; height: 104px; width: 100%; max-width: 340px; justify-self: center; margin: -6px 0 -8px; }
-.vivant img { position: relative; width: 78px; height: 78px; animation: respire 3.8s ease-in-out infinite; }
-.vivant .onde { position: absolute; inset: 24px 0; overflow: hidden; transform: scaleY(.3); opacity: .55; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .4s; -webkit-mask: linear-gradient(90deg, #0000, #000 22%, #000 78%, #0000); mask: linear-gradient(90deg, #0000, #000 22%, #000 78%, #0000); }
-.vivant .onde svg { display: block; height: 100%; width: 200%; animation: defile 5s linear infinite; }
-.vivant .onde path { fill: none; stroke: var(--or); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.vivant.attentif .onde { transform: scaleY(.8); opacity: .9; }
-.vivant .orbite { position: absolute; left: calc(50% - 48px); top: calc(50% - 48px); width: 96px; height: 96px; animation: orbite 7s linear infinite; }
-.vivant .orbite::before { content: ""; position: absolute; left: 45px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--or); transition: transform .3s; }
-.vivant .orbite.deux { animation-duration: 11s; animation-direction: reverse; } .vivant .orbite.deux::before { width: 5px; height: 5px; background: var(--encre); }
-.champ-neuro .vivant { height: 96px; width: 150px; margin: -8px 0 0; } .champ-neuro .vivant img { width: 64px; height: 64px; }
-[data-humeur=juste] .vivant img, [data-humeur=juste] .marque img { animation: saute .9s cubic-bezier(.3, .7, .4, 1); }
-[data-humeur=juste] .vivant .onde { transform: scaleY(1.25); opacity: 1; } [data-humeur=juste] .vivant .orbite::before { transform: scale(2.1); }
-[data-humeur=faux] .vivant img, [data-humeur=faux] .marque img { animation: secoue .6s ease-in-out; }
-[data-humeur=faux] .vivant .onde { transform: scaleY(.14); opacity: 1; }
-[data-humeur=question] .vivant img, [data-humeur=question] .marque img { animation: appelle 1.3s ease-in-out; } [data-humeur=question] .vivant .onde { transform: scaleY(1); opacity: 1; }
-@keyframes respire { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) scale(1.05); } }
-@keyframes defile { to { transform: translateX(-50%); } }
-@keyframes orbite { to { transform: rotate(1turn); } }
-@keyframes saute { 0%, 100% { transform: none; } 14% { transform: scale(1.12, .84); } 42% { transform: translateY(-15px) rotate(-7deg) scale(.97, 1.07); } 68% { transform: translateY(0) scale(1.08, .92); } 84% { transform: translateY(-4px); } }
-@keyframes secoue { 0%, 100% { transform: none; } 18% { transform: translateX(-7px) rotate(-6deg); } 40% { transform: translateX(6px) rotate(5deg); } 62% { transform: translateX(-4px) rotate(-3deg); } 82% { transform: translateX(2px); } }
-@keyframes appelle { 0%, 100% { transform: none; } 20%, 60% { transform: scale(1.16) rotate(-5deg); } 40%, 80% { transform: scale(1.02) rotate(5deg); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-
-/* Animation d'ouverture : seulement transform et opacity, pour rester fluide sur un petit téléphone. */
-#ouverture { display: none; }
-#ouverture.joue { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: #060708; animation: ouv-fin .25s 1.75s ease-in both; }
-#ouverture > div { position: relative; width: min(56vw, 240px); aspect-ratio: 1; animation: ouv-pouls .34s 1.24s ease-out both; }
-#ouverture svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-#ouverture .haut { transform-origin: 85% 48%; animation: ouv-couvercle 1.1s .15s both; }
-#ouverture .livre { left: -9%; animation: ouv-livre .4s cubic-bezier(.5, 0, .8, .6) both; } #ouverture .l1 { animation-delay: .36s; } #ouverture .l2 { animation-delay: .54s; } #ouverture .l3 { animation-delay: .7s; }
-#ouverture .entier { animation: ouv-entier 1.25s linear both; }
-@keyframes ouv-couvercle { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1.1); } 26%, 84% { transform: rotate(62deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 100% { transform: none; } }
-@keyframes ouv-livre { 0% { transform: translateY(-115%) rotate(-14deg); opacity: 0; } 25% { opacity: 1; } 99% { opacity: 1; } 100% { transform: translateY(6%); opacity: 0; } }
-@keyframes ouv-entier { 0%, 11% { opacity: 1; } 12%, 99% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes ouv-pouls { 0%, 100% { transform: none; } 40% { transform: scale(1.07, .95); } }
-@keyframes ouv-fin { to { opacity: 0; } }

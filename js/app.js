@@ -15,7 +15,7 @@
   const ico = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACES[n]}"/></svg>`;
   const toast = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); };
 
-  const E = { matieres: [], questions: [], fiches: [], ateliers: [], lexique: {}, examens: [], prem: { premium: false }, session: null, flash: null, filtre: {}, achat: { formule: 'mois' } };
+  const E = { matieres: [], questions: [], fiches: [], ateliers: [], lexique: {}, examens: [], prem: { premium: false }, session: null, flash: null, combo: 0, filtre: {}, achat: { formule: 'mois' } };
   const nomMatiere = (id) => E.matieres.find((m) => m.id === id)?.nom || id;
   const question = (id) => E.questions.find((q) => q.id === id);
   const reg = async () => ('serviceWorker' in navigator ? navigator.serviceWorker.ready : null);
@@ -26,11 +26,17 @@
   const item = (href, titre, detail, icone = 'suite') => `<a class="item" href="${href}"><span><b>${esc(titre)}</b>${detail ? `<small>${esc(detail)}</small>` : ''}</span>${ico(icone)}</a>`;
   const puces = (action, options, actif) => options.map(([id, nom]) => `<button class="puce" data-a="${action}" data-v="${esc(id)}" aria-pressed="${Array.isArray(actif) ? actif.includes(id) : id === actif}">${esc(nom)}</button>`).join('');
 
-  /* ---------- Cerveau vivant : respire au repos, réagit aux réponses (voir css, « Cerveau vivant ») ---------- */
-  const vivant = (etat = '') => `<div class="vivant ${etat}" aria-hidden="true"><i class="onde"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20.0 4 15.6 8 12.1 12 11.1 16 13.1 20 17.1 24 21.1 28 23.3 32 23.5 36 23.1 40 23.7 44 25.3 48 26.3 52 24.6 56 19.6 60 13.0 64 8.4 68 8.3 72 12.9 76 19.9 80 26.2 84 29.6 88 29.9 92 27.8 96 24.3 100 20.0 104 15.6 108 12.1 112 11.1 116 13.1 120 17.1 124 21.1 128 23.3 132 23.5 136 23.1 140 23.7 144 25.3 148 26.3 152 24.6 156 19.6 160 13.0 164 8.4 168 8.3 172 12.9 176 19.9 180 26.2 184 29.6 188 29.9 192 27.8 196 24.3 200 20.0 204 15.6 208 12.1 212 11.1 216 13.1 220 17.1 224 21.1 228 23.3 232 23.5 236 23.1 240 23.7 244 25.3 248 26.3 252 24.6 256 19.6 260 13.0 264 8.4 268 8.3 272 12.9 276 19.9 280 26.2 284 29.6 288 29.9 292 27.8 296 24.3 300 20.0 304 15.6 308 12.1 312 11.1 316 13.1 320 17.1 324 21.1 328 23.3 332 23.5 336 23.1 340 23.7 344 25.3 348 26.3 352 24.6 356 19.6 360 13.0 364 8.4 368 8.3 372 12.9 376 19.9 380 26.2 384 29.6 388 29.9 392 27.8 396 24.3 400 20.0"/></svg></i><i class="orbite"></i><i class="orbite deux"></i><img src="icons/logo.svg" alt=""></div>`;
-  function humeur(h) {
+  /* ---------- Boule vivante (js/orbe.js) et petits plaisirs ---------- */
+  const vivant = () => '<button class="vivant" data-a="orbe" aria-label="Toucher la boule Cortex"></button>';
+  const saluts = () => `<p class="saluts" data-saluts aria-hidden="true"><b lang="bci">Akwaba</b><small>baoulé</small></p>`;
+  const BRAVOS = ['En plein dans le mille', 'Tes neurones applaudissent', 'Trop facile pour toi', 'Le jury est debout', 'Maître, chapeau', 'Une synapse de plus'];
+  const RANGS = [[0, 'Neurone curieux'], [100, 'Synapse agile'], [300, 'Matière grise'], [800, 'Cerveau en feu'], [2000, 'Génie du campus'], [5000, 'Légende Cortex']];
+  const rang = (xp) => { const i = RANGS.findLastIndex(([m]) => xp >= m), suite = RANGS[i + 1]; return { nom: RANGS[i][1], reste: suite ? suite[0] - xp : 0, suivant: suite?.[1], pct: suite ? 100 * (xp - RANGS[i][0]) / (suite[0] - RANGS[i][0]) : 100 }; };
+  function humeur(h, b) {
     clearTimeout(humeur.t); delete document.body.dataset.humeur; void document.body.offsetWidth;
     document.body.dataset.humeur = h; humeur.t = setTimeout(() => { delete document.body.dataset.humeur; }, 1500);
+    Orbe.humeur(h);
+    if (h === 'juste') { const r = b?.getBoundingClientRect?.(); Bienvenue.gouttes(r ? r.x + r.width / 2 : innerWidth / 2, r ? r.y + r.height / 2 : innerHeight / 2, 22 + 8 * Math.min(6, E.combo)); if (!Orbe.calme) navigator.vibrate?.(E.combo > 2 ? [15, 40, 15] : 15); }
   }
 
   /* ---------- Carte question, commune à tous les modes ---------- */
@@ -45,7 +51,7 @@
         const c = fait ? (o === q.bonne ? 'bon' : o === it.choix ? 'faux' : '') : it.choix === o ? 'choisi' : '';
         return `<button class="opt ${c}" data-a="repondre" data-v="${o}" ${fait ? 'disabled' : ''} ${examen ? `aria-pressed="${it.choix === o}"` : ''}><b>${'ABCD'[i]}</b><span>${esc(q.options[o])}</span></button>`;
       }).join('')}</div>
-      ${fait ? `<div class="verdict"><strong>${it.choix === q.bonne ? `Exact !${it.gain ? ` +${it.gain} XP` : ''}` : 'Raté, voici le rappel'}</strong><p>${esc(q.explication)}</p></div>` : ''}
+      ${fait ? `<div class="verdict"><strong>${it.choix === q.bonne ? `Exact !${it.gain ? ` +${it.gain} XP` : ''}` : 'Raté, voici le rappel'}${it.combo > 1 ? ` <span class="combo">${it.combo} d'affilée 🔥</span>` : ''}</strong>${it.bravo ? `<em>${it.bravo}</em>` : ''}<p>${esc(q.explication)}</p></div>` : ''}
       ${bas}</section>`;
   }
 
@@ -62,13 +68,14 @@
         return { ...m, pct: Math.round(100 * Math.min(1, pts / (qs.length * 3))) }; });
       document.body.classList.add('double');
       return `<div class="col"><section class="trajet">
-          <h1>${profil.prenom ? `Salut ${esc(profil.prenom)}` : 'Prêt à réviser ?'}</h1>
-          <div class="champ-neuro"><canvas id="neuro" role="img" aria-label="${vues.length} questions vues sur ${total}, une lumière par question"></canvas><div>${vivant()}<b>${vues.length}</b><span>sur ${total} questions</span></div></div>
+          ${saluts()}<h1>${profil.prenom ? `Salut ${esc(profil.prenom)}` : 'Prêt à réviser ?'}</h1>
+          <div class="champ-neuro"><canvas id="neuro" role="img" aria-label="${vues.length} questions vues sur ${total}, une lumière par question"></canvas><div>${vivant()}</div></div>
+          <p class="compte"><b>${vues.length}</b> sur ${total} questions</p>
           <div class="route" aria-hidden="true">${[...Array(7)].map((_, i) => `<i style="--p:${Math.max(0, Math.min(100, 100 * (vues.length - i * pas) / pas))}%"></i>`).join('')}</div>
           <div class="ligne"><b>${vues.length >= total ? 'Trajet terminé' : `Étape ${etape} sur 7`}</b><span class="doux">Aujourd'hui ${auj} sur ${pas}</span></div>
           <button class="btn plein large" data-a="quiz" data-v="${vues.length >= total ? '' : 'trajet'}">${vues.length >= total ? 'Consolider mes acquis' : vues.length ? 'Continuer le trajet' : 'Commencer le trajet'}</button></section>
         ${carteNotifs(n)}
-        <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div></section></div>
+        <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div><div class="rang"><b>${rang(st.xp).nom}</b><div class="jauge" aria-hidden="true"><i style="width:${rang(st.xp).pct}%"></i></div><small>${rang(st.xp).suivant ? `Encore ${rang(st.xp).reste} XP pour devenir « ${rang(st.xp).suivant} »` : 'Tu es tout en haut. Respect.'}</small></div></section></div>
         <div class="col">${carteQuestion(f, { haut: 'Question flash', bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${f.qid}">Défier sur WhatsApp</button></div>` })}
         ${bandeauInstall()}
         <section class="groupe"><h2>Ta maîtrise par matière</h2><div class="liste">${niveaux.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><div class="jauge" style="margin-top:8px" role="img" aria-label="Maîtrise ${m.pct} %"><i style="width:${m.pct}%"></i></div></span><small>${m.pct} %</small></button>`).join('')}</div></section></div>`;
@@ -86,7 +93,7 @@
       document.body.classList.add('focus');
       $('#vue').classList.add('plein-ecran');
       return `<div class="tete"><a class="rond" href="#/" aria-label="Fermer">${ico('croix')}</a><span class="chapo">Question flash</span></div>
-        ${vivant(f.choix === null ? 'attentif' : '')}
+        ${vivant()}
         ${carteQuestion(f, { bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${qid}">Défier sur WhatsApp</button></div>` })}
         ${f.choix === null ? `<button class="btn" data-a="defi" data-v="${qid}">${ico('partage')}Partager le défi sur WhatsApp</button>` : ''}`;
     },
@@ -219,7 +226,8 @@
     async bienvenue() {
       document.body.classList.add('focus');
       return `<div class="ligne" style="padding-top:16px"><b style="font:500 1.3rem var(--titre)">Cortex</b></div>
-        ${vivant('attentif')}
+        ${vivant()}
+        ${saluts()}
         <h1 style="font-size:2.5rem">Révise ton droit depuis l'écran verrouillé</h1>
         <div class="qcm"><div class="demo"><div class="de"><img src="icons/icon-192.png" alt="">Cortex, maintenant</div><b>Un tribunal rend un arrêt ou un jugement ?</b><div class="duo"><button data-a="demo" data-v="0">Un arrêt</button><button data-a="demo" data-v="1">Un jugement</button></div></div><p id="demo">Essaie : c'est exactement ce que tu recevras dans la journée.</p></div>
         <form class="groupe" data-f="demarrer"><label class="champ">Ton prénom<input type="text" name="prenom" maxlength="40" autocomplete="given-name" required></label>
@@ -249,7 +257,7 @@
     const x = c.getContext('2d'); x.scale(d, d);
     const rang = Object.fromEntries(E.matieres.map((m, i) => [m.id, i]));
     const qs = [...E.questions].sort((a, b) => rang[a.matiere] - rang[b.matiere]);
-    const pts = [...Array(N)].map((_, i) => { const a = i * 2.399963, r = Math.sqrt(.33 + .67 * (i + .5) / N); return { a: a % (2 * Math.PI), r }; }).sort((p, q) => p.a - q.a);
+    const pts = Orbe.points(N);
     const couleurs = { vide: k('--point'), juste: k('--or'), sur: k('--lumiere'), faux: k('--ko') };
     const image = (t) => {
       x.clearRect(0, 0, cote, cote);
@@ -321,7 +329,7 @@
     const bas = ex ? `<div class="rangee">${s.i ? '<button class="btn second" data-a="avant">Précédente</button>' : ''}<button class="btn" data-a="${der ? 'rendre' : 'apres'}">${der ? 'Rendre ma copie' : it.choix === null ? 'Passer' : 'Suivante'}</button></div>`
       : it.choix === null ? '' : `<button class="btn" data-a="apres">${der ? 'Voir mon score' : 'Question suivante'}</button>`;
     return `<div class="tete"><button class="rond" data-a="quitter" aria-label="Quitter">${ico('croix')}</button><h2 style="flex:1">${esc(s.titre)}</h2>${ex ? `<span class="jeton">${ico('chrono')}<span id="chrono">${reste(s)}</span></span>` : ''}</div>
-      ${ex ? '' : vivant(it.choix === null ? 'attentif' : '')}
+      ${ex ? '' : vivant()}
       ${carteQuestion(it, { haut: `${s.i + 1} sur ${s.items.length}`, bas, examen: ex, jauge: 100 * (s.i + (it.choix !== null)) / s.items.length })}`;
   }
   function resultat(s) {
@@ -425,7 +433,7 @@
   };
   const allerA = (h) => (location.hash === h ? afficher() : (location.hash = h));
   const ACTIONS = {
-    async repondre(v) {
+    async repondre(v, b) {
       const o = Number(v), r = route()[0], s = E.session, serie = (r === 'quiz' || r === 'examen') && s && !s.fini;
       const it = serie ? s.items[s.i] : E.flash, ex = serie && s.type === 'examen';
       if (ex) { it.choix = o; return afficher(true); }
@@ -433,7 +441,8 @@
       it.choix = o;
       const jeton = !serie && it.jeton && it.jeton !== 'lien' ? it.jeton : undefined;
       it.gain = (await Core.repondre({ qid: it.qid, juste: o === question(it.qid).bonne, source: serie ? 'quiz' : 'flash', jeton })).gain;
-      humeur(o === question(it.qid).bonne ? 'juste' : 'faux');
+      if (o === question(it.qid).bonne) { it.combo = ++E.combo; it.bravo = BRAVOS[Math.floor(Math.random() * BRAVOS.length)]; } else E.combo = 0;
+      humeur(it.combo ? 'juste' : 'faux', b);
       await afficher(true);
     },
     async flashSuivante() { const [q] = await Core.choisir([], 1, [E.flash.qid]); E.flash = poser(q); if (route()[0] === 'flash') { E.flash.jeton = 'lien'; location.replace('#/flash/' + q.id); } else afficher(true); },
@@ -498,7 +507,8 @@
     theme(v) { localStorage.setItem('droitci_theme', v); document.documentElement.dataset.theme = v; afficher(true); },
     exporter,
     async installer() { E.invite.prompt(); await E.invite.userChoice; E.invite = null; afficher(true); },
-    demo(v) { humeur(v === '1' ? 'juste' : 'faux'); $('#demo').innerHTML = v === '1' ? '<b>Exact ! +10 XP.</b> Un tribunal rend un jugement, une cour rend un arrêt.' : '<b>Raté !</b> Un tribunal rend un jugement. L\'arrêt vient d\'une cour.'; },
+    orbe() { if (Orbe.calme) return; Orbe.eclater(); const [t, n] = Bienvenue.hasard(); toast(`${t} (${n})`); },
+    demo(v, b) { humeur(v === '1' ? 'juste' : 'faux', b); $('#demo').innerHTML = v === '1' ? '<b>Exact ! +10 XP.</b> Un tribunal rend un jugement, une cour rend un arrêt.' : '<b>Raté !</b> Un tribunal rend un jugement. L\'arrêt vient d\'une cour.'; },
   };
   const FORMULAIRES = {
     async demarrer(d, f, bouton) {
@@ -551,7 +561,7 @@
     const vue = $('#vue');
     vue.innerHTML = html;
     if (sobre !== true) { scrollTo(0, 0); vue.classList.remove('entre'); void vue.offsetWidth; vue.classList.add('entre'); vue.focus({ preventScroll: true }); }
-    entourage(); dessiner(sobre !== true);
+    Orbe.placer(); entourage(); dessiner(sobre !== true);
   }
   const proteger = (p) => Promise.resolve(p).catch((e) => { console.error(e); toast("Quelque chose n'a pas marché. Réessaie."); });
   addEventListener('hashchange', () => { if (E.session?.fini) E.session = null; proteger(afficher()); });
@@ -565,9 +575,10 @@
 
   /* ---------- Démarrage ---------- */
   async function reprendreAncienneVersion() { // fiches enregistrées par la première version de Cortex
+    if (await DB.lire('ancienne')) return; // même origine que l'ancien site : on copie une fois, sans rien lui retirer
     let l; try { l = JSON.parse(localStorage.getItem('droitci_submissions') || '[]'); } catch { l = []; }
     for (const x of l) await DB.put('mesfiches', { id: 'p' + x.id, titre: x.title, matiere: { 'Introduction au droit': 'intro', 'Droit civil': 'personnes', 'Histoire du droit': 'histoire', 'Droit constitutionnel': 'consti', 'Relations internationales': 'ri', 'Anglais juridique': 'anglais' }[x.subject] || 'methodo', texte: x.content || `Fichier : ${x.fileName}`, le: x.id });
-    localStorage.removeItem('droitci_submissions');
+    await DB.ecrire('ancienne', 1);
   }
   async function battre() { // minuteur local, tant que l'app vit (premier plan ou arrière-plan)
     const s = E.session;

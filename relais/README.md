@@ -6,7 +6,7 @@ Aucun navigateur ne laisse une app web fermée se réveiller seule à heure fixe
 
 ## Installation
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mhyre94/droitci/tree/main/relais)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mhyre94/cortex/tree/main/relais)
 
 1. Touche le bouton, puis crée un compte Cloudflare gratuit ou connecte-toi.
 2. Relie ton compte GitHub quand la page le demande : Cloudflare y copie ce dossier dans un nouveau dépôt.

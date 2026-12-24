@@ -1,12 +1,12 @@
 /* Service Worker de Cortex : hors-ligne + réponses depuis la notification.
    Si tu AJOUTES un fichier à l'app, mets-le dans FICHIERS et change VERSION.
    Pour modifier un fichier existant, rien à faire : il se met à jour tout seul. */
-const VERSION = 'v6';
+const VERSION = 'v1';
 importScripts('js/config.js', 'js/db.js', 'js/core.js');
 
-const CACHE = 'droitci-' + VERSION;
+const CACHE = 'cortex-' + VERSION;
 const FICHIERS = [
-  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/core.js', 'js/app.js', 'fonts/display.woff2', 'fonts/sans.woff2',
+  './', 'manifest.json', 'css/app.css', 'js/config.js', 'js/db.js', 'js/core.js', 'js/orbe.js', 'js/ouverture.js', 'js/app.js', 'fonts/display.woff2', 'fonts/sans.woff2',
   'data/questions.json', 'data/fiches.json', 'data/ateliers.json', 'data/lexique.json', 'data/examens.json',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png',
 ];
@@ -23,7 +23,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('droitci-') && k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('cortex-') && k !== CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });
