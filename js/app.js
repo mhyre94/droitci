@@ -71,6 +71,7 @@
         <section class="carte"><div class="ligne"><h2 class="pousse">${st.serie ? `Série de ${pl(st.serie, 'jour')}` : 'Ta semaine'}</h2><span class="doux">${st.xp} XP</span></div><div class="semaine">${sem}</div></section></div>
         <div class="col">${carteQuestion(f, { haut: 'Question flash', bas: f.choix === null ? '' : `<div class="rangee"><button class="btn" data-a="flashSuivante">Question suivante</button><button class="btn second" data-a="defi" data-v="${f.qid}">Défier sur WhatsApp</button></div>` })}
         ${bandeauInstall()}
+        <section class="groupe"><h2>Même sans Internet</h2><div class="liste"><a class="item" href="#/monstre"><span><b>Le monstre</b><small>Complète la phrase avant qu'il la mange</small></span>${self.Monstre ? Monstre.icone() : ico('suite')}</a></div></section>
         <section class="groupe"><h2>Ta maîtrise par matière</h2><div class="liste">${niveaux.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><div class="jauge" style="margin-top:8px" role="img" aria-label="Maîtrise ${m.pct} %"><i style="width:${m.pct}%"></i></div></span><small>${m.pct} %</small></button>`).join('')}</div></section></div>`;
     },
 
@@ -130,7 +131,11 @@
           <div class="liste"><button class="item phare" data-a="quiz" data-v="trajet"><span><b>Continuer le trajet</b><small>Uniquement des questions jamais vues</small></span>${ico('suite')}</button><button class="item" data-a="quiz" data-v=""><span><b>Mélange intelligent</b><small>Tes erreurs d'abord, puis du nouveau</small></span>${ico('suite')}</button>
           ${erreurs ? `<button class="item" data-a="quiz" data-v="erreurs"><span><b>Revoir mes erreurs</b><small>${pl(erreurs, 'question')} à corriger</small></span>${ico('suite')}</button>` : ''}
           ${E.matieres.map((m) => `<button class="item" data-a="quiz" data-v="${m.id}"><span><b>${esc(m.nom)}</b><small>${pl(E.questions.filter((q) => q.matiere === m.id).length, 'question')}</small></span>${ico('suite')}</button>`).join('')}</div></section>
+        <section class="groupe"><h2>Jeu rapide</h2><div class="liste"><a class="item" href="#/monstre"><span><b>Le monstre</b><small>Complète la phrase avant qu'il la mange</small></span>${self.Monstre ? Monstre.icone() : ico('suite')}</a></div></section>
         <section class="groupe"><h2>Examens blancs chronométrés</h2><div class="liste">${await listeExamens()}</div></section>`;
+    },
+    async monstre() {
+      return self.Monstre ? Monstre.vue(E, () => { const v = $('#vue'); if (v) v.innerHTML = Monstre.rendu(); }) : tete('Le monstre', '#/quiz');
     },
     async examen(id) {
       const x = E.examens.find((e) => e.id === id), s = E.session;
@@ -531,7 +536,7 @@
 
   /* ---------- Navigation ---------- */
   const route = () => { const [v, ...p] = location.hash.replace(/^#\/?/, '').split('/'); return [v || 'accueil', ...p.map((x) => { try { return decodeURIComponent(x); } catch { return x; } })]; };
-  const ONGLETS = [['', 'Accueil', 'accueil', ['accueil']], ['fiches', 'Fiches', 'livre', ['fiches', 'fiche', 'ecrire']], ['quiz', "S'entraîner", 'cible', ['quiz', 'examen']], ['methodo', 'Méthodo', 'plume', ['methodo']], ['lexique', 'Lexique', 'loupe', ['lexique']]];
+  const ONGLETS = [['', 'Accueil', 'accueil', ['accueil']], ['fiches', 'Fiches', 'livre', ['fiches', 'fiche', 'ecrire']], ['quiz', "S'entraîner", 'cible', ['quiz', 'examen', 'monstre']], ['methodo', 'Méthodo', 'plume', ['methodo']], ['lexique', 'Lexique', 'loupe', ['lexique']]];
   async function entourage() {
     const st = await Core.stats(), v = route()[0];
     $('#haut').innerHTML = `<a class="marque" href="#/"><img src="icons/logo.svg" alt="">Cortex</a>${st.serie ? `<a class="jeton feu" href="#/historique" aria-label="Série de ${pl(st.serie, 'jour')}">${ico('feu')}${st.serie}</a>` : ''}${E.prem.premium ? '' : `<a class="jeton" href="#/premium">${ico('etoile')}Premium</a>`}<a class="rond" href="#/profil" aria-label="Mon profil">${ico('profil')}</a><span class="barre" aria-hidden="true"><i style="width:${Math.min(100, 100 * (st.jours[Core.cleJour()] || 0) / Math.ceil(E.questions.length / 7))}%"></i></span>`;
@@ -541,6 +546,7 @@
   /* sobre = même écran mis à jour : ni animation, ni retour en haut */
   async function afficher(sobre = false) {
     const moi = ++tour;
+    self.Monstre?.stopper?.();
     await viderAttente();
     let [v, ...p] = route();
     // Un ami qui ouvre un défi répond tout de suite ; l'inscription vient après.

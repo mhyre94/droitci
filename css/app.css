@@ -200,3 +200,124 @@ mark { background: var(--or); color: var(--sur-or); border-radius: 3px; }
 @keyframes ouv-entier { 0%, 11% { opacity: 1; } 12%, 99% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes ouv-pouls { 0%, 100% { transform: none; } 40% { transform: scale(1.07, .95); } }
 @keyframes ouv-fin { to { opacity: 0; } }
+
+/* ---------- Jeu « Le monstre » (classes préfixées m- pour ne rien mélanger) ---------- */
+.m-ecran { display: grid; gap: 16px; min-width: 0; }
+.m-barre { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-width: 0; padding: 0 2px; }
+.m-vague { font-family: var(--titre); font-size: 1.05rem; font-weight: 600; color: var(--encre); white-space: nowrap; }
+.m-points { display: flex; align-items: center; gap: 7px; }
+.m-points i { width: 9px; height: 9px; border-radius: 50%; background: var(--trait); transition: transform .25s, background .25s, box-shadow .25s; }
+.m-points i.fait { background: #34d399; }
+.m-points i.actif { background: #4ec2b1; transform: scale(1.25); box-shadow: 0 0 10px #4ec2b188; }
+.m-coeurs { display: flex; align-items: center; gap: 5px; font-size: 1.15rem; line-height: 1; }
+.m-coeur { color: var(--trait); transition: transform .25s, color .25s; }
+.m-coeur.on { color: #f43f5e; text-shadow: 0 0 10px #f43f5e66; }
+
+.m-carte {
+  position: relative; background: var(--carte); border: 1px solid var(--trait);
+  border-radius: 26px; padding: 20px 18px 24px; display: grid; gap: 12px;
+  box-shadow: 0 14px 32px -18px #0009, inset 0 1px 0 #ffffff14;
+  overflow: visible; min-width: 0;
+}
+[data-vague="1"] .m-carte { border-color: #7c3aed55; box-shadow: 0 16px 34px -20px #7c3aed66; }
+[data-vague="2"] .m-carte { border-color: #06b6d466; box-shadow: 0 16px 34px -20px #06b6d466; }
+[data-vague="3"] .m-carte { border-color: #f59e0b66; box-shadow: 0 16px 34px -20px #f59e0b66; }
+[data-vague="4"] .m-carte { border-color: #ec489966; box-shadow: 0 16px 34px -20px #ec489966; }
+
+.m-intro { text-align: center; justify-items: center; gap: 14px; padding: 28px 20px 26px; }
+.m-vitrine { width: 112px; height: 104px; display: grid; place-items: center; }
+.m-record { font-size: .9rem; font-weight: 600; color: #4ec2b1; background: #4ec2b11a; padding: 5px 14px; border-radius: 99px; }
+.m-jouer { background: linear-gradient(135deg, #4ec2b1, #2ea89a); color: #052521; font-weight: 650; box-shadow: 0 10px 24px -8px #4ec2b1aa; }
+.m-jouer:hover { filter: brightness(1.07); }
+
+.m-matiere { font-size: .85rem; color: var(--doux); font-weight: 500; }
+.m-notion { font-family: var(--titre); font-size: 1.25rem; font-weight: 600; color: var(--encre); margin-top: -4px; }
+.m-zone { position: relative; min-height: 78px; padding: 6px 4px 4px; }
+.m-texte { font-size: 1.12rem; line-height: 1.95; color: var(--encre); word-spacing: 1px; }
+.m-mot { display: inline-block; white-space: nowrap; }
+.m-l { display: inline-block; transition: opacity .08s ease-out, transform .1s ease-out; }
+.m-l.m-esp { width: .28em; }
+.m-l.m-mange { opacity: 0; transform: scale(.35); }
+
+.m-trou {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 82px; min-height: 32px; padding: 0 12px; margin-right: 4px;
+  border-radius: 10px; background: #4ec2b122; border: 1.5px solid #4ec2b1;
+  color: #4ec2b1; font-weight: 650; vertical-align: middle;
+  transition: background .2s, border-color .2s, color .2s, transform .25s;
+}
+.m-trou.m-juste { background: #10b98133; border-color: #34d399; color: #34d399; transform: scale(1.06); }
+.m-trou.m-rate { background: #f43f5e2e; border-color: #fb7185; color: #fb7185; }
+
+/* Le monstre SVG et ses couleurs */
+.m-bestiole {
+  position: absolute; left: 0; top: 0; width: 56px; height: 52px;
+  pointer-events: none; z-index: 3; will-change: transform;
+  filter: drop-shadow(0 6px 12px #7c3aed66);
+}
+.m-svg { width: 100%; height: 100%; overflow: visible; }
+.m-svg .m-ombre { fill: #00000038; }
+.m-svg .m-corne { fill: #fbbf24; }
+.m-svg .m-corps { fill: #7c3aed; transition: fill .2s; }
+.m-svg .m-pied { fill: #5b21b6; animation: m-marche .28s ease-in-out infinite alternate; transform-origin: 41px 88px; }
+.m-svg .m-pied.p2 { animation-delay: -.14s; transform-origin: 69px 88px; }
+.m-svg .m-levre { fill: #18102b; }
+.m-svg .m-dent { fill: #ffffff; }
+.m-svg .m-oeil { fill: #ffffff; }
+.m-svg .m-pupille { fill: #111827; }
+.m-svg .m-reflet { fill: #ffffff; }
+.m-svg .m-machoire { transform-origin: 62px 56px; animation: m-mache .26s ease-in-out infinite alternate; }
+
+[data-vague="2"] .m-svg .m-corps { fill: #2563eb; }
+[data-vague="2"] .m-svg .m-pied { fill: #1d4ed8; }
+[data-vague="3"] .m-svg .m-corps { fill: #d97706; }
+[data-vague="3"] .m-svg .m-pied { fill: #b45309; }
+[data-vague="4"] .m-svg .m-corps { fill: #db2777; }
+[data-vague="4"] .m-svg .m-pied { fill: #9d174d; }
+
+.m-bestiole.m-furieux .m-svg .m-corps, .m-svg.m-furieux .m-corps { fill: #e11d48; }
+.m-bestiole.m-furieux .m-svg .m-pied, .m-svg.m-furieux .m-pied { fill: #9f1239; }
+.m-bestiole.m-furieux { filter: drop-shadow(0 0 18px #f43f5eaa); animation: m-bond .45s ease-out; }
+.m-bestiole.m-repousse { opacity: .25; transform: scale(.75) !important; transition: opacity .4s, transform .4s; }
+.m-svg.m-flotte { animation: m-flotte 2.6s ease-in-out infinite; }
+.m-svg.m-saute { animation: saute .85s ease-in-out infinite; }
+.m-svg.m-mini { width: 46px; height: 42px; flex: none; }
+
+@keyframes m-mache { 0% { transform: scaleY(1); } 100% { transform: scaleY(.62); } }
+@keyframes m-marche { 0% { transform: translateY(0); } 100% { transform: translateY(-3px); } }
+@keyframes m-flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes m-bond { 0%, 100% { scale: 1; } 35% { scale: 1.28; } }
+
+/* Particules et choix de mots (avec marge pour ne jamais couper les ombres) */
+.m-particules { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 4; }
+.m-miette {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  animation: m-miette .5s cubic-bezier(.2, .8, .3, 1) forwards;
+}
+@keyframes m-miette {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.2); }
+}
+
+.m-choix {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  padding: 6px 6px 18px; overflow: visible;
+}
+.m-btn {
+  min-height: 48px; padding: 10px 22px; border-radius: 999px;
+  background: var(--creux); border: 1px solid var(--trait);
+  color: var(--encre); font-weight: 550; font-size: 1rem;
+  box-shadow: 0 8px 18px -6px #00000075;
+  transition: transform .14s, background .18s, border-color .18s, box-shadow .18s;
+}
+.m-btn:hover:not([disabled]) { border-color: #4ec2b1; transform: translateY(-2px); box-shadow: 0 10px 22px -6px #4ec2b155; }
+.m-btn:active:not([disabled]) { transform: scale(.95); }
+.m-btn.bon { background: #10b981; border-color: #34d399; color: #042f21; box-shadow: 0 10px 22px -6px #10b981aa; }
+.m-btn.faux { background: #881337; border-color: #fb7185; color: #ffe4e6; animation: secoue .42s; }
+
+@media (max-width: 390px) {
+  .m-carte { padding: 16px 14px 20px; border-radius: 22px; }
+  .m-texte { font-size: 1.02rem; line-height: 1.9; }
+  .m-btn { padding: 9px 18px; font-size: .95rem; }
+}
+
